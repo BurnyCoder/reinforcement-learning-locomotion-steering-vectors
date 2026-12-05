@@ -3,6 +3,9 @@
 Sources: comparison rank (1 + #{controls >= observed}) / (k + 1), Phipson & Smyth (2010).
 Interpreting the rank as a p-value additionally requires a justified exchangeability null.
 https://doi.org/10.2202/1544-6115.1585 ; Holm (1979) https://www.jstor.org/stable/4615733 ;
+Efron (1987) BCa bootstrap https://doi.org/10.1080/01621459.1987.10478410 ;
+Wilcoxon (1945) signed-rank test https://doi.org/10.2307/3001968 ;
+Owen (2007) pigeonhole two-way bootstrap https://doi.org/10.1214/07-AOAS122 (conservatively bounds crossed interaction variance);
 SciPy 1.14 bootstrap, permutation_test (one sample flips signs) and wilcoxon
 https://docs.scipy.org/doc/scipy-1.14.1/reference/stats.html ; NumPy SeedSequence
 https://numpy.org/doc/1.26/reference/random/bit_generators/generated/numpy.random.SeedSequence.html
@@ -80,7 +83,7 @@ def paired_tests(differences, seed: int, resamples: int = 10_000) -> dict:
 
 
 def two_way_bootstrap(matrix, seed: int, resamples: int = 10_000) -> dict:
-    """Local: resample rows and columns independently. Global: propagate direction and seed uncertainty into a grand mean."""
+    """Local: resample rows and columns independently (Owen 2007 pigeonhole bootstrap). Global: propagate direction and seed uncertainty into a grand mean; slightly conservative on the row-column interaction variance term."""
     m = np.asarray(matrix, dtype=float)  # Rows = directions, columns = seeds.
     if m.ndim != 2:
         raise ValueError("expected a directions × seeds matrix")  # Both factors are required.
