@@ -39,6 +39,9 @@ def main() -> int:
     logging.info("Wrote NeurIPS adversarial review: %s", review_path)
 
     # Hard integrity assertions on raw recomputation & live replay.
+    raw_val = report["raw"]["ant_validation"]
+    if raw_val["onset_mismatches"] != 0 or raw_val["max_abs_effect_diff"] > 1e-12 or not raw_val["selection_rule_matches_saved"]:
+        raise AssertionError(f"Validation / selection mismatch: {raw_val}")
     raw_conf = report["raw"]["ant_confirmation"]
     for cond, entry in raw_conf.items():
         if not entry["onset_all_equal"] or entry["saved_effect_diff"] > 1e-12 or entry["saved_ci_max_diff"] > 1e-12:

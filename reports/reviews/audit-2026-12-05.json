@@ -3,6 +3,14 @@
   "audit_date": "2026-12-05",
   "scope": "Independent first-principles audit of Ant world-Y steering (raw data, live frozen checkpoint, MuJoCo physics, mechanistic decomposition, null-model geometry, HalfCheetah records, and links).",
   "raw": {
+    "ant_validation": {
+      "n_validation_conditions": 88,
+      "n_seeds": 10,
+      "onset_mismatches": 0,
+      "max_abs_effect_diff": 0.0,
+      "n_eligible_primary": 2,
+      "selection_rule_matches_saved": true
+    },
     "ant_confirmation": {
       "lateral__-0.1000": {
         "onset_all_equal": true,
@@ -55,6 +63,49 @@
           "negative_pairs": 1,
           "zero_pairs": 0
         },
+        "excluding_prefix_only_n29": {
+          "n": 29,
+          "mean": 0.41625382183960097,
+          "median": 0.4184076254458136,
+          "sd": 0.2488102377837985,
+          "percentile_ci": [
+            0.32237651394945604,
+            0.5005775512124717
+          ],
+          "bca_ci": [
+            0.31389607034594574,
+            0.4942399638559465
+          ],
+          "sign_flip_p": 0.0003999200159968006,
+          "wilcoxon_p": 6.295740604400635e-07,
+          "positive_pairs": 28,
+          "negative_pairs": 1,
+          "zero_pairs": 0
+        },
+        "both_arms_survive_n23": {
+          "n": 23,
+          "mean": 0.43362042316557636,
+          "median": 0.4184076254458136,
+          "sd": 0.1856458825538409,
+          "percentile_ci": [
+            0.3599893892641047,
+            0.5080757096839963
+          ],
+          "bca_ci": [
+            0.3580091957738108,
+            0.507381608541975
+          ],
+          "sign_flip_p": 0.0003999200159968006,
+          "wilcoxon_p": 2.384185791015625e-07,
+          "positive_pairs": 23,
+          "negative_pairs": 0,
+          "zero_pairs": 0
+        },
+        "trimmed_10pct_mean": 0.42381505442788203,
+        "leave_one_out_range": [
+          0.38785605684490715,
+          0.43096087831304764
+        ],
         "failing_episode_details": [
           {
             "seed": 520004,
@@ -368,6 +419,7 @@
         "seed": 20261205
       },
       "p2_itt_rank": 0.06,
+      "p2_y_displacement_rank": 0.06,
       "p2_matched_horizon_rank": 0.04,
       "clean_randoms_le2_fail_count": 45,
       "clean_randoms_beating_lateral": [],
@@ -1078,7 +1130,7 @@
     "files_checked": 55,
     "broken_local": [],
     "forbidden_urls": [],
-    "external_url_count": 226,
+    "external_url_count": 225,
     "external_urls": {
       "http://127.0.0.1:8765": [
         "docs/ant-publication.md"
@@ -1781,10 +1833,6 @@
         "reports/ant-classic-005-findings.md",
         "reports/documentation-audit.md",
         "reports/paper.md"
-      ],
-      "https://huggingface.co/farama-minari/Ant-v5-SAC-medium/tree/{{checkpoint_revision}}": [
-        "docs/publication/findings.md.in",
-        "docs/publication/model-use.md.in"
       ],
       "https://huggingface.co/farama-minari/HalfCheetah-v5-TQC-medium": [
         "reports/hc-running-002-findings.md"

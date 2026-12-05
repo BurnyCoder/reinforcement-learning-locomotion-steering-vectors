@@ -93,6 +93,7 @@ def _specificity(evidence: dict, path: Path) -> Path:
     named_specs = (
         ("lateral", "Primary (lateral)", BLUE, "o"),
         ("turning", "Other label (turning)", ORANGE, "s"),
+        ("heading_parallel", "Heading parallel", "#2a9d8f", "*"),
         ("heading_axis_renorm", "Heading axis renorm", GREEN, "P"),
         ("heading_orthogonal_renorm", "Orthogonal renorm", "#8e3a80", "D"),
     )
