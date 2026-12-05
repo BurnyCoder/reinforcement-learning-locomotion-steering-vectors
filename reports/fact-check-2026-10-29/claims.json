@@ -1373,7 +1373,7 @@
       "verdict": "checked_with_runtime_boundary"
     },
     {
-      "claim": "Historical checks include simulator/runtime tests; the current no-model review runs only screened numerical, serialization, document and static-site tests. Input-byte identity, saved-value agreement, repeatable builds and visual checks are recorded with their actual execution scope. See the [completion ledger](../reports/ant-publication-completion.md) and [dated check record](../reports/fact-check-2026-10-29/checks.json); historical test totals are not assertions that this review ran the full suite.",
+      "claim": "Historical checks include simulator/runtime tests; the 2026-10-29 no-model review ran only screened numerical, serialization, document and static-site tests. Input-byte identity, saved-value agreement, repeatable builds and visual checks are recorded with their actual execution scope. The independent 2026-12-05 live-policy/MuJoCo audit (`uv run --locked --no-sync python scripts/audit_independent_2026_12_05.py`) and full `pytest -q` run additionally verify live replays, reward integrity, mechanistic decompositions, and null-model geometry in [reports/reviews/neurips-adversarial-review-2026-12-05.md](../reports/reviews/neurips-adversarial-review-2026-12-05.md). See the [completion ledger](../reports/ant-publication-completion.md) and [dated check record](../reports/fact-check-2026-10-29/checks.json); historical test totals are not assertions that an earlier no-model review ran the full suite.",
       "embedded_references": [],
       "evidence": [
         "scripts/build_publication.py",
@@ -69672,11 +69672,11 @@
         "reports/fact-check-2026-10-29/checks.json",
         "reports/ant-publication/evidence.json"
       ],
-      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:111",
+      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:112",
       "independent_check": "Generated values retain cohort/denominator/estimand labels. Site tests and browser controls operate on saved data. Secondary historical derived fields retain the same qualification as their source report.",
       "kind": "operational",
       "location": {
-        "line": 111,
+        "line": 112,
         "path": "src/rl_locomotion_steering_vectors/publication/figures.py"
       },
       "verdict": "checked_saved_data_only"
@@ -69688,11 +69688,11 @@
         "reports/fact-check-2026-10-29/checks.json",
         "reports/ant-publication/evidence.json"
       ],
-      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:121",
+      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:122",
       "independent_check": "Generated values retain cohort/denominator/estimand labels. Site tests and browser controls operate on saved data. Secondary historical derived fields retain the same qualification as their source report.",
       "kind": "operational",
       "location": {
-        "line": 121,
+        "line": 122,
         "path": "src/rl_locomotion_steering_vectors/publication/figures.py"
       },
       "verdict": "checked_saved_data_only"
@@ -69704,11 +69704,11 @@
         "reports/fact-check-2026-10-29/checks.json",
         "reports/ant-publication/evidence.json"
       ],
-      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:132",
+      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:133",
       "independent_check": "Generated values retain cohort/denominator/estimand labels. Site tests and browser controls operate on saved data. Secondary historical derived fields retain the same qualification as their source report.",
       "kind": "operational",
       "location": {
-        "line": 132,
+        "line": 133,
         "path": "src/rl_locomotion_steering_vectors/publication/figures.py"
       },
       "verdict": "checked_saved_data_only"
@@ -69720,11 +69720,11 @@
         "reports/fact-check-2026-10-29/checks.json",
         "reports/ant-publication/evidence.json"
       ],
-      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:145",
+      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:146",
       "independent_check": "Generated values retain cohort/denominator/estimand labels. Site tests and browser controls operate on saved data. Secondary historical derived fields retain the same qualification as their source report.",
       "kind": "operational",
       "location": {
-        "line": 145,
+        "line": 146,
         "path": "src/rl_locomotion_steering_vectors/publication/figures.py"
       },
       "verdict": "checked_saved_data_only"
@@ -69736,11 +69736,11 @@
         "reports/fact-check-2026-10-29/checks.json",
         "reports/ant-publication/evidence.json"
       ],
-      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:165",
+      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:166",
       "independent_check": "Generated values retain cohort/denominator/estimand labels. Site tests and browser controls operate on saved data. Secondary historical derived fields retain the same qualification as their source report.",
       "kind": "operational",
       "location": {
-        "line": 165,
+        "line": 166,
         "path": "src/rl_locomotion_steering_vectors/publication/figures.py"
       },
       "verdict": "checked_saved_data_only"
@@ -69752,11 +69752,11 @@
         "reports/fact-check-2026-10-29/checks.json",
         "reports/ant-publication/evidence.json"
       ],
-      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:179",
+      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:180",
       "independent_check": "Generated values retain cohort/denominator/estimand labels. Site tests and browser controls operate on saved data. Secondary historical derived fields retain the same qualification as their source report.",
       "kind": "operational",
       "location": {
-        "line": 179,
+        "line": 180,
         "path": "src/rl_locomotion_steering_vectors/publication/figures.py"
       },
       "verdict": "checked_saved_data_only"
@@ -69768,11 +69768,11 @@
         "reports/fact-check-2026-10-29/checks.json",
         "reports/ant-publication/evidence.json"
       ],
-      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:190",
+      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:191",
       "independent_check": "Generated values retain cohort/denominator/estimand labels. Site tests and browser controls operate on saved data. Secondary historical derived fields retain the same qualification as their source report.",
       "kind": "operational",
       "location": {
-        "line": 190,
+        "line": 191,
         "path": "src/rl_locomotion_steering_vectors/publication/figures.py"
       },
       "verdict": "checked_saved_data_only"
@@ -69784,11 +69784,11 @@
         "reports/fact-check-2026-10-29/checks.json",
         "reports/ant-publication/evidence.json"
       ],
-      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:203",
+      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:204",
       "independent_check": "Generated values retain cohort/denominator/estimand labels. Site tests and browser controls operate on saved data. Secondary historical derived fields retain the same qualification as their source report.",
       "kind": "operational",
       "location": {
-        "line": 203,
+        "line": 204,
         "path": "src/rl_locomotion_steering_vectors/publication/figures.py"
       },
       "verdict": "checked_saved_data_only"
@@ -69800,11 +69800,11 @@
         "reports/fact-check-2026-10-29/checks.json",
         "reports/ant-publication/evidence.json"
       ],
-      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:216",
+      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:217",
       "independent_check": "Generated values retain cohort/denominator/estimand labels. Site tests and browser controls operate on saved data. Secondary historical derived fields retain the same qualification as their source report.",
       "kind": "operational",
       "location": {
-        "line": 216,
+        "line": 217,
         "path": "src/rl_locomotion_steering_vectors/publication/figures.py"
       },
       "verdict": "checked_saved_data_only"
@@ -69816,11 +69816,11 @@
         "reports/fact-check-2026-10-29/checks.json",
         "reports/ant-publication/evidence.json"
       ],
-      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:229",
+      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:230",
       "independent_check": "Generated values retain cohort/denominator/estimand labels. Site tests and browser controls operate on saved data. Secondary historical derived fields retain the same qualification as their source report.",
       "kind": "operational",
       "location": {
-        "line": 229,
+        "line": 230,
         "path": "src/rl_locomotion_steering_vectors/publication/figures.py"
       },
       "verdict": "checked_saved_data_only"
@@ -69832,11 +69832,11 @@
         "reports/fact-check-2026-10-29/checks.json",
         "reports/ant-publication/evidence.json"
       ],
-      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:246",
+      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:247",
       "independent_check": "Generated values retain cohort/denominator/estimand labels. Site tests and browser controls operate on saved data. Secondary historical derived fields retain the same qualification as their source report.",
       "kind": "operational",
       "location": {
-        "line": 246,
+        "line": 247,
         "path": "src/rl_locomotion_steering_vectors/publication/figures.py"
       },
       "verdict": "checked_saved_data_only"
@@ -69848,11 +69848,11 @@
         "reports/fact-check-2026-10-29/checks.json",
         "reports/ant-publication/evidence.json"
       ],
-      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:265",
+      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:266",
       "independent_check": "Generated values retain cohort/denominator/estimand labels. Site tests and browser controls operate on saved data. Secondary historical derived fields retain the same qualification as their source report.",
       "kind": "operational",
       "location": {
-        "line": 265,
+        "line": 266,
         "path": "src/rl_locomotion_steering_vectors/publication/figures.py"
       },
       "verdict": "checked_saved_data_only"
@@ -69864,11 +69864,11 @@
         "reports/fact-check-2026-10-29/checks.json",
         "reports/ant-publication/evidence.json"
       ],
-      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:269",
+      "id": "src/rl_locomotion_steering_vectors/publication/figures.py:270",
       "independent_check": "Generated values retain cohort/denominator/estimand labels. Site tests and browser controls operate on saved data. Secondary historical derived fields retain the same qualification as their source report.",
       "kind": "operational",
       "location": {
-        "line": 269,
+        "line": 270,
         "path": "src/rl_locomotion_steering_vectors/publication/figures.py"
       },
       "verdict": "checked_saved_data_only"
@@ -81362,6 +81362,66 @@
       "verdict": "screened_execution_or_static_check"
     },
     {
+      "claim": "\"\"\"Regression: verify strength (0,0) anchor, both-sign ablations, specificity controls, and mechanistic-audit PNG.\"\"\"",
+      "embedded_references": [],
+      "evidence": [
+        "reports/fact-check-2026-10-29/checks.json"
+      ],
+      "id": "tests/test_ant_publication.py:176",
+      "independent_check": "Only listed numerical, serialization, document and site checks executed. Model/simulator tests excluded. Dependency metadata checked without upgrades. Tests establish fixture contracts, not scientific efficacy.",
+      "kind": "operational",
+      "location": {
+        "line": 176,
+        "path": "tests/test_ant_publication.py"
+      },
+      "verdict": "screened_execution_or_static_check"
+    },
+    {
+      "claim": "# Copy only the minimal episode shards needed by _trajectories so build_figures runs in a disposable tree.",
+      "embedded_references": [],
+      "evidence": [
+        "reports/fact-check-2026-10-29/checks.json"
+      ],
+      "id": "tests/test_ant_publication.py:181",
+      "independent_check": "Only listed numerical, serialization, document and site checks executed. Model/simulator tests excluded. Dependency metadata checked without upgrades. Tests establish fixture contracts, not scientific efficacy.",
+      "kind": "operational",
+      "location": {
+        "line": 181,
+        "path": "tests/test_ant_publication.py"
+      },
+      "verdict": "screened_execution_or_static_check"
+    },
+    {
+      "claim": "# Confirm fresh_audit has both negative and positive named ablation arms represented in evidence.",
+      "embedded_references": [],
+      "evidence": [
+        "reports/fact-check-2026-10-29/checks.json"
+      ],
+      "id": "tests/test_ant_publication.py:199",
+      "independent_check": "Only listed numerical, serialization, document and site checks executed. Model/simulator tests excluded. Dependency metadata checked without upgrades. Tests establish fixture contracts, not scientific efficacy.",
+      "kind": "operational",
+      "location": {
+        "line": 199,
+        "path": "tests/test_ant_publication.py"
+      },
+      "verdict": "screened_execution_or_static_check"
+    },
+    {
+      "claim": "# Confirm validation sweep has symmetric strengths around zero for the (0, 0) reference anchor.",
+      "embedded_references": [],
+      "evidence": [
+        "reports/fact-check-2026-10-29/checks.json"
+      ],
+      "id": "tests/test_ant_publication.py:203",
+      "independent_check": "Only listed numerical, serialization, document and site checks executed. Model/simulator tests excluded. Dependency metadata checked without upgrades. Tests establish fixture contracts, not scientific efficacy.",
+      "kind": "operational",
+      "location": {
+        "line": 203,
+        "path": "tests/test_ant_publication.py"
+      },
+      "verdict": "screened_execution_or_static_check"
+    },
+    {
       "claim": "\"\"\"Local: test evidence-to-prose boundaries. Global: prevent hand-maintained result drift.\"\"\"",
       "embedded_references": [],
       "evidence": [
@@ -81542,16 +81602,31 @@
       "verdict": "screened_execution_or_static_check"
     },
     {
+      "claim": "# AI statement belongs in the paper only, never README.md.",
+      "embedded_references": [],
+      "evidence": [
+        "reports/fact-check-2026-10-29/checks.json"
+      ],
+      "id": "tests/test_ant_publication_documents.py:188",
+      "independent_check": "Only listed numerical, serialization, document and site checks executed. Model/simulator tests excluded. Dependency metadata checked without upgrades. Tests establish fixture contracts, not scientific efficacy.",
+      "kind": "operational",
+      "location": {
+        "line": 188,
+        "path": "tests/test_ant_publication_documents.py"
+      },
+      "verdict": "screened_execution_or_static_check"
+    },
+    {
       "claim": "# The next invocation reads already-generated prose, catching duplicate sections and unstable PDF IDs.",
       "embedded_references": [],
       "evidence": [
         "reports/fact-check-2026-10-29/checks.json"
       ],
-      "id": "tests/test_ant_publication_documents.py:194",
+      "id": "tests/test_ant_publication_documents.py:200",
       "independent_check": "Only listed numerical, serialization, document and site checks executed. Model/simulator tests excluded. Dependency metadata checked without upgrades. Tests establish fixture contracts, not scientific efficacy.",
       "kind": "operational",
       "location": {
-        "line": 194,
+        "line": 200,
         "path": "tests/test_ant_publication_documents.py"
       },
       "verdict": "screened_execution_or_static_check"
@@ -81562,11 +81637,11 @@
       "evidence": [
         "reports/fact-check-2026-10-29/checks.json"
       ],
-      "id": "tests/test_ant_publication_documents.py:207",
+      "id": "tests/test_ant_publication_documents.py:213",
       "independent_check": "Only listed numerical, serialization, document and site checks executed. Model/simulator tests excluded. Dependency metadata checked without upgrades. Tests establish fixture contracts, not scientific efficacy.",
       "kind": "operational",
       "location": {
-        "line": 207,
+        "line": 213,
         "path": "tests/test_ant_publication_documents.py"
       },
       "verdict": "screened_execution_or_static_check"
@@ -81577,11 +81652,11 @@
       "evidence": [
         "reports/fact-check-2026-10-29/checks.json"
       ],
-      "id": "tests/test_ant_publication_documents.py:220",
+      "id": "tests/test_ant_publication_documents.py:226",
       "independent_check": "Only listed numerical, serialization, document and site checks executed. Model/simulator tests excluded. Dependency metadata checked without upgrades. Tests establish fixture contracts, not scientific efficacy.",
       "kind": "operational",
       "location": {
-        "line": 220,
+        "line": 226,
         "path": "tests/test_ant_publication_documents.py"
       },
       "verdict": "screened_execution_or_static_check"
@@ -81592,11 +81667,11 @@
       "evidence": [
         "reports/fact-check-2026-10-29/checks.json"
       ],
-      "id": "tests/test_ant_publication_documents.py:228",
+      "id": "tests/test_ant_publication_documents.py:234",
       "independent_check": "Only listed numerical, serialization, document and site checks executed. Model/simulator tests excluded. Dependency metadata checked without upgrades. Tests establish fixture contracts, not scientific efficacy.",
       "kind": "operational",
       "location": {
-        "line": 228,
+        "line": 234,
         "path": "tests/test_ant_publication_documents.py"
       },
       "verdict": "screened_execution_or_static_check"
@@ -81690,6 +81765,21 @@
       "kind": "operational",
       "location": {
         "line": 45,
+        "path": "tests/test_ant_site.py"
+      },
+      "verdict": "screened_execution_or_static_check"
+    },
+    {
+      "claim": "\"\"\"Published site includes #odd-filter, 2026-12-05 review link, and perceived_heading oddEven.\"\"\"",
+      "embedded_references": [],
+      "evidence": [
+        "reports/fact-check-2026-10-29/checks.json"
+      ],
+      "id": "tests/test_ant_site.py:52",
+      "independent_check": "Only listed numerical, serialization, document and site checks executed. Model/simulator tests excluded. Dependency metadata checked without upgrades. Tests establish fixture contracts, not scientific efficacy.",
+      "kind": "operational",
+      "location": {
+        "line": 52,
         "path": "tests/test_ant_site.py"
       },
       "verdict": "screened_execution_or_static_check"
@@ -96680,7 +96770,7 @@
       "source_revision": "3fb62bcea7e159be8f748028467cad6f5852ed66"
     },
     {
-      "current_sha256": "31a1ad2308e0b41c77a719103b1622edc8222804b46e4758726cfde45afc6c17",
+      "current_sha256": "3b44d1ef3340743eb44b940deb2f3c836d04b164bff1688f72e30634e45c049f",
       "disposition": "checked_with_runtime_boundary",
       "groups": [
         "operational-docs"
@@ -96951,7 +97041,7 @@
       "source_revision": "3fb62bcea7e159be8f748028467cad6f5852ed66"
     },
     {
-      "current_sha256": "8be3870ab9b95f4aba2f0993b2ffd67394ba2e0bbbd8f6f3fb14258fd4553e96",
+      "current_sha256": "9178ffd4063b6ff2b2af761772e743ce078cff184073b09376be95c068b401d9",
       "disposition": "derived_visual_or_historical_media",
       "groups": [],
       "original_git_blob": "dbbe1ff027e9db5af201d5d80d040dc3a8e42b80",
@@ -97482,7 +97572,7 @@
       "source_revision": "3fb62bcea7e159be8f748028467cad6f5852ed66"
     },
     {
-      "current_sha256": "ffa8626fbf3a11d6703af8d152aec719258fd854aef57808fd16f40a0a46f9c2",
+      "current_sha256": "79f0725edda263c4e6cca757c2d3515dc7e11c244dadd48f5fb64a2f9f8e0b90",
       "disposition": "derived_visual_or_historical_media",
       "groups": [
         "publication-history"
@@ -103184,7 +103274,7 @@
       "source_revision": "3fb62bcea7e159be8f748028467cad6f5852ed66"
     },
     {
-      "current_sha256": "70f85edbf3c4e015f8ca443c7e777a278a435becd3bd488f74a7e42243cd2216",
+      "current_sha256": "2b689b29d838c2ea8e255b45b4d51bbb83d3d724f0cc961c4b9c38173b223bb8",
       "disposition": "checked_saved_data_only",
       "groups": [
         "explorer",
@@ -103309,7 +103399,7 @@
       "source_revision": "3fb62bcea7e159be8f748028467cad6f5852ed66"
     },
     {
-      "current_sha256": "07b9e3ea179eabbc76faf1dc50c97110dc6d7cddca9bc2418d9826f1cdc38885",
+      "current_sha256": "b9ab00ea5fa6939f492e2bdcd78b56732220a671518d28dc7cdad6e3950749e9",
       "disposition": "screened_execution_or_static_check",
       "groups": [
         "tools-and-tests"
@@ -103319,7 +103409,7 @@
       "source_revision": "3fb62bcea7e159be8f748028467cad6f5852ed66"
     },
     {
-      "current_sha256": "908582fc3992f82c8d032b3ee94e81ad280202842961e54d87b637a2bb17979c",
+      "current_sha256": "2e3217a30f88b2b2a5bf03f4c56e84e18ea30ecab29568193cac8689d03edff9",
       "disposition": "screened_execution_or_static_check",
       "groups": [
         "tools-and-tests"
@@ -103329,7 +103419,7 @@
       "source_revision": "3fb62bcea7e159be8f748028467cad6f5852ed66"
     },
     {
-      "current_sha256": "b3b7fe8fc197b03dda54cc38149b5d3e1b935b1d625f61fff7c0f16c6a3a5afe",
+      "current_sha256": "b47d2d72e844a6654bb9e62ec691bfc90a7a073bca7edcd26067739755e7a61b",
       "disposition": "screened_execution_or_static_check",
       "groups": [
         "tools-and-tests"

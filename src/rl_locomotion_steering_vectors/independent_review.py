@@ -349,7 +349,7 @@ def check_markdown_links(
             for match in LINK_RE.finditer(line):
                 target = match.group(1).strip()
                 if target.startswith(("http://", "https://", "mailto:", "#")):
-                    if target.startswith(("http://", "https://")):
+                    if target.startswith(("http://", "https://")) and "{{" not in target and "}}" not in target:
                         clean_url = target.rstrip(".,;:")
                         external_urls.setdefault(clean_url, [])
                         if rel_file not in external_urls[clean_url]:
@@ -464,6 +464,38 @@ def audit_ant_and_hc_raw(root: Path) -> dict[str, Any]:
     manifest = json.loads((root / "reports/ant-classic-005/manifest.json").read_text(encoding="utf-8"))
     saved_audit = json.loads((root / "reports/ant-classic-005-independent-audit/audit.json").read_text(encoding="utf-8"))
 
+    # 0. Ant 005 validation (88 conditions, 10 seeds): verify raw means and selection rule against selection.json.
+    val_seeds = manifest["seed_splits"]["validation"]
+    base_val = {s: _fast_npz_summary(ant_run / "episodes/validation/baseline" / f"{s}.npz") for s in val_seeds}
+    selection = json.loads((root / "reports/ant-classic-005/selection.json").read_text(encoding="utf-8"))
+    val_max_diff = 0.0
+    val_onset_mismatches = 0
+    for row in results["validation"]:
+        cond = f"{row['vector']}__{row['alpha']:+.4f}"
+        arm = {s: _fast_npz_summary(ant_run / "episodes/validation" / cond / f"{s}.npz") for s in val_seeds}
+        if not all(base_val[s]["onset_hash"] == arm[s]["onset_hash"] for s in val_seeds):
+            val_onset_mismatches += 1
+        key = "yaw_rate" if row["behavior"] == "turning" else "y_velocity"
+        val_diff = float(np.mean([arm[s][key] - base_val[s][key] for s in val_seeds]))
+        val_max_diff = max(val_max_diff, abs(val_diff - row["effect"]["effect"]))
+    # Independently check selection rule: largest eligible primary |effect|, preferring smaller |alpha| within 5%.
+    elig_prim = [r for r in results["validation"] if r["vector"] == r["behavior"] and r["effect"]["gate"]]
+    sel_match = False
+    if elig_prim:
+        best_abs = max(abs(r["effect"]["effect"]) for r in elig_prim)
+        within_5pct = [r for r in elig_prim if abs(r["effect"]["effect"]) >= 0.95 * best_abs]
+        recomputed_choice = min(within_5pct, key=lambda r: (abs(r["alpha"]), -abs(r["effect"]["effect"])))
+        saved_choice = next(c for c in selection["conditions"] if c["role"] == "candidate")
+        sel_match = (recomputed_choice["vector"] == saved_choice["vector"] and abs(recomputed_choice["alpha"] - saved_choice["alpha"]) < 1e-12)
+    val_check = {
+        "n_validation_conditions": len(results["validation"]),
+        "n_seeds": len(val_seeds),
+        "onset_mismatches": val_onset_mismatches,
+        "max_abs_effect_diff": val_max_diff,
+        "n_eligible_primary": len(elig_prim),
+        "selection_rule_matches_saved": sel_match,
+    }
+
     # 1. Ant 005 confirmation (30 pairs): verify exact metrics, failures, prefix-only, and ITT / matched-horizon estimands.
     conf_seeds = manifest["seed_splits"]["confirmation"]
     base_conf = {s: _fast_npz_summary(ant_run / "episodes/confirmation/baseline" / f"{s}.npz") for s in conf_seeds}
@@ -504,13 +536,20 @@ def audit_ant_and_hc_raw(root: Path) -> dict[str, Any]:
             "x_distance_retention_pct": 100.0 * float(np.mean([arm[s]["x_velocity_itt"] for s in conf_seeds])) / float(np.mean([base_conf[s]["x_velocity_itt"] for s in conf_seeds])),
         }
         if cond == "lateral__-0.1000":
-            # Detailed per-seed table for all failing episodes in either arm + matched horizon.
+            # Detailed per-seed table for all failing episodes in either arm + alternative estimands.
             common_diffs = []
             for s in conf_seeds:
                 n_common = min(len(base_conf[s]["yv_post"]), len(arm[s]["yv_post"]))
                 if n_common > 0:
                     common_diffs.append(float(arm[s]["yv_post"][:n_common].mean() - base_conf[s]["yv_post"][:n_common].mean()))
             conf_checks[cond]["matched_horizon_n29"] = _paired_ci_and_tests(np.array(common_diffs), seed=AUDIT_SEED, resamples=5000)
+            non_prefix = np.array([arm[s]["y_velocity"] - base_conf[s]["y_velocity"] for s in conf_seeds if not base_conf[s]["prefix_only"] and not arm[s]["prefix_only"]])
+            both_surv = np.array([arm[s]["y_velocity"] - base_conf[s]["y_velocity"] for s in conf_seeds if base_conf[s]["failure"] == 0 and arm[s]["failure"] == 0])
+            loo_means = [(diffs_vy.sum() - diffs_vy[i]) / (len(diffs_vy) - 1) for i in range(len(diffs_vy))]
+            conf_checks[cond]["excluding_prefix_only_n29"] = _paired_ci_and_tests(non_prefix, seed=AUDIT_SEED, resamples=5000)
+            conf_checks[cond]["both_arms_survive_n23"] = _paired_ci_and_tests(both_surv, seed=AUDIT_SEED, resamples=5000)
+            conf_checks[cond]["trimmed_10pct_mean"] = float(stats.trim_mean(diffs_vy, 0.1))
+            conf_checks[cond]["leave_one_out_range"] = [float(min(loo_means)), float(max(loo_means))]
             conf_checks[cond]["failing_episode_details"] = [
                 {
                     "seed": s,
@@ -540,6 +579,7 @@ def audit_ant_and_hc_raw(root: Path) -> dict[str, Any]:
     per_dir_odd: dict[str, np.ndarray] = {}
     per_dir_even: dict[str, np.ndarray] = {}
     per_dir_odd_itt: dict[str, np.ndarray] = {}
+    per_dir_odd_disp: dict[str, np.ndarray] = {}
     per_dir_odd_matched: dict[str, np.ndarray] = {}
     per_dir_failures: dict[str, list[int]] = {}
     per_dir_minus: dict[str, np.ndarray] = {}
@@ -558,6 +598,9 @@ def audit_ant_and_hc_raw(root: Path) -> dict[str, Any]:
         dm_itt = np.array([m_arm[s]["y_velocity_itt"] - base_fresh[s]["y_velocity_itt"] for s in fresh_seeds])
         dp_itt = np.array([p_arm[s]["y_velocity_itt"] - base_fresh[s]["y_velocity_itt"] for s in fresh_seeds])
         per_dir_odd_itt[name] = (dp_itt - dm_itt) / 2.0
+        dm_disp = np.array([m_arm[s]["y_displacement"] - base_fresh[s]["y_displacement"] for s in fresh_seeds])
+        dp_disp = np.array([p_arm[s]["y_displacement"] - base_fresh[s]["y_displacement"] for s in fresh_seeds])
+        per_dir_odd_disp[name] = (dp_disp - dm_disp) / 2.0
         matched_odds = []
         for s in fresh_seeds:
             nc = min(len(base_fresh[s]["yv_post"]), len(m_arm[s]["yv_post"]), len(p_arm[s]["yv_post"]))
@@ -590,9 +633,10 @@ def audit_ant_and_hc_raw(root: Path) -> dict[str, Any]:
     shuf_odd_mat = np.stack([per_dir_odd[n] for n in shuffle_names])
     shuf_even_mat = np.stack([per_dir_even[n] for n in shuffle_names])
 
-    # Alternative P2 ranks: ITT fixed-horizon, matched-horizon, and low-failure randoms (<= 2 failures per arm like lateral).
+    # Alternative P2 ranks: ITT fixed-horizon, Y-displacement, matched-horizon, and low-failure randoms (<= 2 failures/arm).
     p2_fragility = bootstrap_rank_fragility(per_dir_odd["lateral"], rand_odd_mat, threshold=0.05, resamples=10_000, seed=AUDIT_SEED)
     p2_itt_rank = float((1 + int(np.sum(np.abs([per_dir_odd_itt[n].mean() for n in random_names]) >= abs(per_dir_odd_itt["lateral"].mean())))) / (len(random_names) + 1))
+    p2_disp_rank = float((1 + int(np.sum(np.abs([per_dir_odd_disp[n].mean() for n in random_names]) >= abs(per_dir_odd_disp["lateral"].mean())))) / (len(random_names) + 1))
     p2_matched_rank = float((1 + int(np.sum(np.abs([per_dir_odd_matched[n].mean() for n in random_names]) >= abs(per_dir_odd_matched["lateral"].mean())))) / (len(random_names) + 1))
     clean_rands = [n for n in random_names if max(per_dir_failures[n]) <= 2]
     clean_shufs = [n for n in shuffle_names if max(per_dir_failures[n]) <= 2]
@@ -651,6 +695,7 @@ def audit_ant_and_hc_raw(root: Path) -> dict[str, Any]:
         hc_checks[hc_name] = entry
 
     return {
+        "ant_validation": val_check,
         "ant_confirmation": conf_checks,
         "fresh_audit": {
             "n_arms": 1 + 2 * len(dir_names) + 2,
@@ -668,6 +713,7 @@ def audit_ant_and_hc_raw(root: Path) -> dict[str, Any]:
             "perception_even_mean": float(((perc_dp + perc_dm) / 2.0).mean()),
             "p2_fragility": p2_fragility,
             "p2_itt_rank": p2_itt_rank,
+            "p2_y_displacement_rank": p2_disp_rank,
             "p2_matched_horizon_rank": p2_matched_rank,
             "clean_randoms_le2_fail_count": len(clean_rands),
             "clean_randoms_beating_lateral": clean_rand_beating,

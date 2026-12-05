@@ -170,3 +170,37 @@ def test_download_retries_are_bounded_and_redirect_details_are_not_exposed(tmp_p
     assert len(calls) == 3 and "public/episode.npz" in str(caught.value)
     assert "secret" not in str(caught.value) and "signed.example" not in str(caught.value)
     assert list((tmp_path / ".cache/ant-inputs").iterdir()) == []
+
+
+def test_publication_figures_anchor_zero_include_both_signs_and_mechanistic_audit(tmp_path):
+    """Regression: verify strength (0,0) anchor, both-sign ablations, specificity controls, and mechanistic-audit PNG."""
+    from rl_locomotion_steering_vectors.publication.figures import build_figures
+
+    root = Path(__file__).resolve().parents[1]
+    evidence = json.loads((root / "reports/ant-publication/evidence.json").read_text(encoding="utf-8"))
+    # Copy only the minimal episode shards needed by _trajectories so build_figures runs in a disposable tree.
+    for cohort_id, names in (
+        ("validation", ("baseline", "lateral__-0.1000", "turning__-0.1000", "lateral_random1__-0.1000")),
+        ("fresh_audit", ("baseline", "lateral__-0.1000", "turning__-0.1000", "heading_parallel__-0.1000", "heading_orthogonal__-0.1000", "perceived_heading__-0.160876rad")),
+    ):
+        for name in names:
+            rel = Path(f"site/data/episodes/{cohort_id}--{name}.json")
+            target = tmp_path / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((root / rel).read_bytes())
+    paths = build_figures(evidence, tmp_path)
+    names = {p.name for p in paths}
+    assert {
+        "confirmation.png", "ablations.png", "strength-response.png", "specificity.png",
+        "reward.png", "trajectories.png", "architecture.png", "mechanistic-audit.png",
+    } == names
+    for p in paths:
+        assert p.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+    # Confirm fresh_audit has both negative and positive named ablation arms represented in evidence.
+    fresh = next(c for c in evidence["cohorts"] if c["id"] == "fresh_audit")
+    orth_arms = [r for r in fresh["conditions"] if r["vector"] == "heading_orthogonal_renorm"]
+    assert {r["alpha"] for r in orth_arms} == {-0.1, 0.1}
+    # Confirm validation sweep has symmetric strengths around zero for the (0, 0) reference anchor.
+    val = next(c for c in evidence["cohorts"] if c["id"] == "validation")
+    lat_alphas = sorted(r["alpha"] for r in val["conditions"] if r["vector"] == "lateral")
+    assert lat_alphas[0] < 0.0 < lat_alphas[-1]

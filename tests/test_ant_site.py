@@ -48,6 +48,21 @@ class AntSiteTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "length"):
             check_arm(arm, warmup=100, context="fixture")
 
+    def test_published_site_exposes_odd_filter_review_link_and_perceived_heading_odd_even(self):
+        """Published site includes #odd-filter, 2026-12-05 review link, and perceived_heading oddEven."""
+        site = Path(__file__).resolve().parents[1] / "site"
+        html = (site / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="odd-filter"', html)
+        self.assertIn("neurips-adversarial-review-2026-12-05.md", html)
+        evidence = load_json(site / "data/ant005.json")
+        fresh = next(c for c in evidence["cohorts"] if c["id"] == "fresh_audit")
+        ph = [r for r in fresh["conditions"] if r["vector"] == "perceived_heading"]
+        self.assertEqual(len(ph), 2)
+        for row in ph:
+            self.assertIsNotNone(row["oddEven"])
+            self.assertEqual(row["alpha_unit"], "radians")
+        self.assertEqual(evidence["independent_review"]["audit_date"], "2026-12-05")
+
 
 if __name__ == "__main__":
     unittest.main()
