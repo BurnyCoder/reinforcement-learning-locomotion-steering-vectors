@@ -165,6 +165,62 @@ def source_context(root: Path, evidence: dict) -> dict:
         clipping_rows.append([label, value["states_saturated"], value["states"], number(value["fraction"] * 100, 2) + "%"])
     context["clipping_table"] = markdown_table(["Saved cohort", "States with clipped planar wrench component", "Post-onset states", "Pooled fraction"], clipping_rows)
     context["evidence_json"] = "[generated evidence](" + GIT + "reports/ant-publication/evidence.json)"
+    # Bind 2026-12-05 independent audit diagnostics directly from saved evidence so zero prose numbers are hand-typed.
+    review = evidence["independent_review"]
+    p2_frag = review["p2_fragility"]
+    shuf_even = review["shuffled_even_summary"]
+    wrench_h1 = review["unclipped_wrench_h1"]
+    wrench_act = review["unclipped_wrench_action"]
+    jac = review["jacobian_decomposition"]
+    manifold = review["activation_manifold"]
+    ols = review["multi_axis_ols"]
+    gait = review["baseline_gait_asymmetry"]
+    context.update(
+        review_date=review["audit_date"],
+        review_url=GIT + "reports/reviews/neurips-adversarial-review-2026-12-05.md",
+        conf_itt_mean=number(review["confirmation_itt"]["y_velocity_itt_mean"], 3, True),
+        conf_itt_ci=interval(review["confirmation_itt"]["y_velocity_itt_ci95"]),
+        conf_xdist_ret=number(review["confirmation_itt"]["x_distance_retention_pct"], 2),
+        p2_exceed_pct=number(p2_frag["prob_gt_threshold"] * 100, 2),
+        p2_boot_ci=interval([p2_frag["quantiles"]["q025"], p2_frag["quantiles"]["q975"]], 2),
+        p2_itt_rank=number(review["p2_itt_rank"], 2),
+        p2_mh_rank=number(review["p2_matched_horizon_rank"], 2),
+        clean_rand_n=review["clean_randoms_le2_fail_count"],
+        clean_rand_beat=len(review["clean_randoms_beating_lateral"]),
+        clean_shuf_n=review["clean_shuffles_le2_fail_count"],
+        clean_shuf_beat=len(review["clean_shuffles_beating_lateral"]),
+        pr_dim=number(manifold["participation_ratio"], 2),
+        pc50_var_pct=number(manifold["cumulative_variance"]["50"] * 100, 2),
+        pc50_lat_pct=number(manifold["named_vectors"]["lateral"]["pc_energy"]["50"] * 100, 2),
+        pc50_turn_pct=number(manifold["named_vectors"]["turning"]["pc_energy"]["50"] * 100, 2),
+        pc50_shuf_pct=number(manifold["shuffled_group"]["pc50_mean"] * 100, 2),
+        pc50_rand_pct=number(manifold["random_group"]["pc50_mean"] * 100, 2),
+        neg_relu_lat_pct=number(manifold["named_vectors"]["lateral"]["neg_post_relu_fraction"] * 100, 2),
+        shuf_even_mean=number(shuf_even["mean"], 3, True),
+        shuf_even_ci=interval(shuf_even["two_way_ci95"]),
+        shuf_even_pos=shuf_even["positive_directions"],
+        wrench_diff_n=f"{wrench_h1['n_states_differing']:,}",
+        wrench_states_n=f"{wrench_h1['n_states']:,}",
+        wrench_diff_pct=number(wrench_h1["fraction_differing"] * 100, 2),
+        wrench_h1_rel_pct=number(wrench_h1["activation_relative_mean_diff"] * 100, 2),
+        wrench_act_rel_pct=number(wrench_act["activation_relative_mean_diff"] * 100, 2),
+        wrench_h1_cos=number(wrench_h1["mean_shift_cosine"], 4),
+        wrench_act_cos=number(wrench_act["mean_shift_cosine"], 4),
+        jensen_ratio=number(jac["blocks"]["all"]["jensen_ratio"], 2),
+        bias_cancel_ratio=number(review["action_bias_check"]["jensen_cancellation_ratio"], 2),
+        g_quat_vel_cos=number(jac["pairwise_cosines"]["quat__vs__vel"], 3, True),
+        g_cfrc_pct=number(100 * jac["blocks"]["cfrc"]["mean_norm"] / jac["blocks"]["all"]["mean_norm"], 2),
+        lat_cos_quat=number(jac["blocks"]["quat"]["cosines"]["lateral"], 3, True),
+        lat_cos_vel=number(jac["blocks"]["vel"]["cosines"]["lateral"], 3, True),
+        turn_cos_quat=number(jac["blocks"]["quat"]["cosines"]["turning"], 3, True),
+        turn_cos_vel=number(jac["blocks"]["vel"]["cosines"]["turning"], 3, True),
+        turn_cos_omega=number(review["feature_gradients"]["omega_z"]["cos_turning"], 3, True),
+        shuf_ols_r2=number(ols["shuffled19_g_quat_g_vel_g_omega"]["in_sample_r2"], 3),
+        shuf_ols_loo_r2=number(ols["shuffled19_g_quat_g_vel_g_omega"]["loo_r2"], 3),
+        rand_ols_loo_r2=number(ols["random99_g_yaw_g_omega"]["loo_r2"], 3),
+        base_yaw_deg=number(gait["circular_mean_yaw_deg"], 2, True),
+        base_travel_deg=number(gait["mean_travel_angle_deg"], 2, True),
+    )
     return context
 
 
@@ -200,7 +256,13 @@ def render_documents(root: Path, evidence: dict, output_root: Path | None = None
     outputs["reports/ant-classic-005-findings.md"] = template("findings.md.in")
     outputs["reports/ant-classic-005-independent-audit.md"] = template("independent.md.in")
     outputs["reports/ant-publication-completion.md"] = template("completion.md.in")
-    paper = read("reports/paper.md").replace("Author: Libor Burian", "Author: Libor “Burny” Burian")
+    paper = re.sub(
+        r"^Author: Libor (?:“Burny” )?Burian.*$",
+        "Author: Libor “Burny” Burian · Hypercurious Lab · burian.lib@gmail.com",
+        read("reports/paper.md"),
+        count=1,
+        flags=re.MULTILINE,
+    )
     paper = replace_section(paper, "## Abstract", "## 1. Research question", template("abstract.md.in"))
     paper = replace_section(paper, "## 4. HalfCheetah:", "## 5. Ant:", template("paper-halfcheetah.md.in"))
     paper = replace_section(paper, "## 5. Ant:", "## 9. Reproducibility", template("paper-ant.md.in"))

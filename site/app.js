@@ -162,21 +162,26 @@ function renderEffects() {
 
 function renderOddEven() {
   const magnitude = Math.abs(state.condition.alpha);
+  const mode = $("odd-filter")?.value || "nonrandom";
   const seen = new Set();
   const rows = state.cohort.conditions.filter((condition) => {
     if (!condition.oddEven || !finite(mean(condition.oddEven.odd)) || !finite(mean(condition.oddEven.even))) return false;
-    if (condition.alpha_unit !== state.condition.alpha_unit) return false;
-    if (finite(state.condition.alpha) && finite(condition.alpha) && Math.abs(Math.abs(condition.alpha) - magnitude) > 1e-8) return false;
+    const sameUnit = condition.alpha_unit === state.condition.alpha_unit;
+    if (sameUnit && finite(state.condition.alpha) && finite(condition.alpha) && Math.abs(Math.abs(condition.alpha) - magnitude) > 1e-8) return false;
+    if (!sameUnit && state.cohort.id !== "fresh_audit") return false;
+    const isSelected = condition.vector === state.condition.vector;
+    if (mode === "named" && !isSelected && (condition.kind === "random" || condition.kind === "shuffled")) return false;
+    if (mode === "nonrandom" && !isSelected && condition.kind === "random") return false;
     const key = `${condition.vector}:${Math.abs(condition.alpha)}`;
     if (seen.has(key)) return false;
     seen.add(key); return true;
   });
   if (!rows.length) {
-    emptyChart("odd-chart", "No saved odd/even summary is available for this selection. Choose a validation or audit activation condition to inspect signed responses.");
+    emptyChart("odd-chart", "No saved odd/even summary is available for this selection. Choose a validation or audit condition to inspect signed responses.");
     $("odd-note").textContent = "Only decompositions present in the generated evidence are shown. A single selected confirmation arm cannot determine its odd and even components; no missing outcome is imputed.";
     return;
   }
-  const width = 1050, left = 230, right = 24, top = 30, bottom = 50, rowHeight = 28;
+  const width = 1050, left = 270, right = 24, top = 30, bottom = 50, rowHeight = 28;
   const height = top + rows.length * rowHeight + bottom;
   const range = extent(rows.flatMap((condition) => [mean(condition.oddEven.odd), mean(condition.oddEven.even)]), true);
   const scale = (value) => left + (value - range[0]) / (range[1] - range[0]) * (width - left - right);
@@ -188,19 +193,22 @@ function renderOddEven() {
   line(svg, scale(0), top - 7, scale(0), height - bottom + 3, { class: "chart-zero" });
   rows.forEach((condition, index) => {
     const y = top + index * rowHeight + 11;
-    const fullLabel = `${condition.vector} · |α| ${number(Math.abs(condition.alpha), 3)}`;
-    const label = svgNode("text", { x: left - 12, y: y + 3, class: "chart-text", "text-anchor": "end" }, fullLabel.length > 36 ? `${fullLabel.slice(0, 35)}…` : fullLabel);
+    const selected = condition.vector === state.condition.vector;
+    if (selected) svg.append(svgNode("rect", { x: 0, y: y - 12, width, height: 24, fill: "#e6f3ed", rx: 4 }));
+    const magLabel = condition.alpha_unit === "radians" ? `|δ| ${number(Math.abs(condition.alpha), 3)} rad` : `|α| ${number(Math.abs(condition.alpha), 3)}`;
+    const fullLabel = `${condition.vector} · ${magLabel}`;
+    const label = svgNode("text", { x: left - 12, y: y + 3, class: "chart-text", "text-anchor": "end", "font-weight": selected ? 700 : 400 }, fullLabel.length > 42 ? `${fullLabel.slice(0, 41)}…` : fullLabel);
     label.append(svgNode("title", {}, fullLabel)); svg.append(label);
     ["odd", "even"].forEach((key, position) => {
       const value = mean(condition.oddEven[key]);
-      const circle = svgNode("circle", { cx: scale(value), cy: y + (position ? 3 : -3), r: 3.5, fill: COLOR[key] });
+      const circle = svgNode("circle", { cx: scale(value), cy: y + (position ? 3 : -3), r: selected ? 4.5 : 3.5, fill: COLOR[key] });
       circle.append(svgNode("title", {}, `${fullLabel}: ${key} ${signed(value)} m/s`)); svg.append(circle);
     });
   });
   text(svg, left, 13, "● Odd: sign-dependent", { fill: COLOR.odd });
   text(svg, left + 175, 13, "● Even: shared by both signs", { fill: COLOR.even });
   text(svg, (left + width - right) / 2, height - 4, "Component of world-Y response (m/s)", { class: "chart-unit", "text-anchor": "middle" });
-  $("odd-note").textContent = `${rows.length} saved signed pairs at the selected magnitude. Odd = (response at +α − response at −α) / 2; even = (response at +α + response at −α) / 2, with each response relative to baseline. Point estimates alone do not establish significance.`;
+  $("odd-note").textContent = `${rows.length} saved signed pairs shown (${mode}). Odd = (response at +strength − response at −strength) / 2; even = (response at +strength + response at −strength) / 2, relative to baseline. Point estimates alone do not establish significance.`;
 }
 
 function pointsFor(arm, xKey, yKey) {
@@ -386,6 +394,7 @@ async function initialize() {
     $("vector-select").addEventListener("change", () => selectCondition());
     $("condition-select").addEventListener("change", () => selectCondition($("condition-select").value));
     $("comparison-select").addEventListener("change", renderEffects);
+    $("odd-filter")?.addEventListener("change", renderOddEven);
     $("seed-select").addEventListener("change", renderEpisode);
     selectCohort();
   } catch (error) {

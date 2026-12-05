@@ -46,18 +46,18 @@ Original Ant's protocol first enters Git after diagnostics began. The later audi
 
 ## Claim ledger and limits
 
-The [claim ledger](claims.json) inventories **693 original and added source files** and **5979 prose/comment blocks**, linking locations, evidence, check scope and disposition. File coverage includes derived images/PDFs, recorded JSON, logs and source. Classification is conservative: a source citation does not automatically verify a claim; a group disposition applies only to its stated checks. Any uncovered block remains explicitly unresolved.
+The [claim ledger](claims.json) inventories **693 original and added source files** and **6028 prose/comment blocks**, linking locations, evidence, check scope and disposition. File coverage includes derived images/PDFs, recorded JSON, logs and source. Classification is conservative: a source citation does not automatically verify a claim; a group disposition applies only to its stated checks. Any uncovered block remains explicitly unresolved.
 
 | Claim-block disposition | Blocks |
 | --- | ---: |
-| checked_and_qualified | 289 |
-| checked_saved_data_only | 70 |
-| checked_with_runtime_boundary | 145 |
-| corrected_and_qualified | 381 |
+| checked_and_qualified | 292 |
+| checked_saved_data_only | 83 |
+| checked_with_runtime_boundary | 146 |
+| corrected_and_qualified | 409 |
 | qualified | 52 |
 | qualified_correspondence | 167 |
 | qualified_historical_record | 1238 |
-| recomputed_with_limits | 537 |
+| recomputed_with_limits | 541 |
 | screened_execution_or_static_check | 1361 |
 | source_checked_runtime_unverified | 201 |
 | static_check_only | 1538 |
