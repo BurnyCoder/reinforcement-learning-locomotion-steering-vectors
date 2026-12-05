@@ -47,11 +47,12 @@ def _comparison(rows: list[dict], title: str, path: Path) -> Path:
         if interval is not None:
             axis.hlines(index, interval[0], interval[1], color=color, linewidth=1.5)
     labels = [f"{row['label']}  ·  failures {row['metrics']['failures']}/{row['n_pairs']}" for row in rows]
-    axis.set(yticks=range(len(rows)), yticklabels=labels, xlabel="Paired change in world-Y velocity (m/s)", title=title)
+    axis.set(yticks=range(len(rows)), yticklabels=labels, xlabel="Paired change in world-Y velocity (m/s)")
     axis.invert_yaxis()
     axis.axvline(0, color=GRAY, linewidth=.8, linestyle="--")
     axis.grid(axis="x", alpha=.18)
     axis.tick_params(axis="y", labelsize=8)
+    figure.suptitle(title, fontsize=11.5)
     figure.supxlabel("95% intervals; exact methods and all conditions in evidence.json. Failed episodes remain included.", fontsize=8)
     return _save(figure, path)
 
@@ -59,64 +60,82 @@ def _comparison(rows: list[dict], title: str, path: Path) -> Path:
 def _strength(evidence: dict, path: Path) -> Path:
     """Keep label families apart while plotting the same measured world coordinate."""
     rows = _cohort(evidence, "validation")["conditions"]
-    figure, axes = plt.subplots(1, 2, figsize=(10, 4.2), layout="constrained", sharey=True)
+    figure, axes = plt.subplots(1, 2, figsize=(10, 4.3), layout="constrained", sharey=True)
     for axis, family in zip(axes, ("lateral", "turning")):
         vectors = sorted({row["vector"] for row in rows if row["vector"].startswith(family)})
         for vector in vectors:
             points = sorted((row for row in rows if row["vector"] == vector), key=lambda row: row["alpha"])
-            line, = axis.plot([row["alpha"] for row in points], [row["pairedEffect"]["mean"] for row in points], ".-", linewidth=1.2, label=vector)
+            # Anchor each curve at the exact unsteered reference (0, 0) so linear segments do not imply a nonzero intercept at alpha=0.
+            xs = [row["alpha"] for row in points if row["alpha"] < 0] + [0.0] + [row["alpha"] for row in points if row["alpha"] > 0]
+            ys = [row["pairedEffect"]["mean"] for row in points if row["alpha"] < 0] + [0.0] + [row["pairedEffect"]["mean"] for row in points if row["alpha"] > 0]
+            line, = axis.plot(xs, ys, ".-", linewidth=1.2, label=vector)
             for row in points:
                 interval = row["pairedEffect"]["ci95"]
                 axis.vlines(row["alpha"], interval[0], interval[1], color=line.get_color(), alpha=.35)
         axis.axhline(0, color=GRAY, linewidth=.8, linestyle="--")
+        axis.axvline(0, color=GRAY, linewidth=.6, linestyle=":")
         axis.set(xlabel="Activation strength (bias uses its own scale)", title=f"{family.capitalize()} extraction family")
         axis.legend(fontsize=7, frameon=False)
         axis.grid(alpha=.15)
     axes[0].set_ylabel("Paired world-Y velocity change (m/s)")
-    figure.suptitle("Original validation: strength selection data, not held-out confirmation")
+    figure.suptitle("Original validation: strength selection data (anchored at exact α=0 reference), not held-out confirmation")
     return _save(figure, path)
 
 
 def _specificity(evidence: dict, path: Path) -> Path:
     """Show all random/shuffle controls and mechanism directions on one common scale."""
     table = evidence["audit"]["fresh"]["directions"]
-    figure, axes = plt.subplots(1, 2, figsize=(9.6, 4), layout="constrained")
+    figure, axes = plt.subplots(1, 2, figsize=(10.2, 4.3), layout="constrained")
     randoms = [item for name, item in table.items() if name.startswith("random")]
     shuffled = [item for name, item in table.items() if name.startswith("shuffled")]
     axes[0].hist([abs(item["odd"]) for item in randoms], bins=16, color=GRAY, edgecolor="white", label=f"Random directions (n={len(randoms)})")
-    axes[0].plot([abs(item["odd"]) for item in shuffled], [-.5] * len(shuffled), "|", color=ORANGE, label=f"Shuffled labels (n={len(shuffled)})")
-    for name, label, color in (("lateral", "Primary", BLUE), ("turning", "Other label", ORANGE), ("heading_axis_renorm", "Heading axis", GREEN)):
-        axes[0].axvline(abs(table[name]["odd"]), color=color, label=label)
-        axes[1].scatter(table[name]["odd"], table[name]["even"], color=color, label=label, s=35)
-    axes[1].scatter([item["odd"] for item in randoms], [item["even"] for item in randoms], color=GRAY, s=10, alpha=.6, label="Random")
-    axes[1].scatter([item["odd"] for item in shuffled], [item["even"] for item in shuffled], edgecolors=ORANGE, facecolors="none", marker="^", s=18, label="Shuffled")
+    axes[0].plot([abs(item["odd"]) for item in shuffled], [-.5] * len(shuffled), "|", color=ORANGE, markersize=7, label=f"Shuffled labels (n={len(shuffled)})")
+    named_specs = (
+        ("lateral", "Primary (lateral)", BLUE, "o"),
+        ("turning", "Other label (turning)", ORANGE, "s"),
+        ("heading_axis_renorm", "Heading axis renorm", GREEN, "P"),
+        ("heading_orthogonal_renorm", "Orthogonal renorm", "#8e3a80", "D"),
+    )
+    for name, label, color, marker in named_specs:
+        if name not in table:
+            continue
+        axes[0].axvline(abs(table[name]["odd"]), color=color, linewidth=1.5, linestyle="--" if "orthogonal" in name else "-", label=label)
+        axes[1].scatter(table[name]["odd"], table[name]["even"], color=color, marker=marker, label=label, s=42, zorder=5)
+    axes[1].scatter([item["odd"] for item in randoms], [item["even"] for item in randoms], color=GRAY, s=11, alpha=.6, label="Random (n=99)")
+    axes[1].scatter([item["odd"] for item in shuffled], [item["even"] for item in shuffled], edgecolors=ORANGE, facecolors="none", marker="^", s=22, label="Shuffled (n=19)")
     axes[0].set(xlabel="Absolute odd world-Y response (m/s)", ylabel="Direction count")
+    axes[0].set_xlim(right=max(abs(item["odd"]) for item in table.values()) * 1.08)
     axes[1].set(xlabel="Odd world-Y response (m/s)", ylabel="Even world-Y response (m/s)")
     axes[1].axhline(0, color=GRAY, linewidth=.7)
     axes[1].axvline(0, color=GRAY, linewidth=.7)
+    # Place legends cleanly in top-right / upper-left empty quadrants so no line or data point is obscured.
+    axes[0].legend(fontsize=7, loc="upper right", framealpha=0.92, edgecolor="#d4dce2")
+    axes[1].legend(fontsize=7, loc="upper left", framealpha=0.92, edgecolor="#d4dce2")
     for axis in axes:
-        axis.legend(fontsize=7, frameon=False)
         axis.grid(alpha=.12)
-    figure.suptitle("Fresh audit: sign-dependent response and sign-independent drift")
+    figure.suptitle("Fresh audit: sign-dependent response and sign-independent drift (including orthogonal ablation)")
     return _save(figure, path)
 
 
 def _reward(evidence: dict, path: Path) -> Path:
     """Plot recorded rewards and the actual available-episode count, with no post-failure fill."""
     figure, axes = plt.subplots(2, 2, figsize=(10, 5.2), layout="constrained", height_ratios=[3, 1], sharex="col")
+    dt = evidence["metadata"]["dt"]
     for column, cohort_id in enumerate(("confirmation", "fresh_audit")):
         rows = _cohort(evidence, cohort_id)["conditions"]
         chosen = [row for row in rows if row["id"] in ("baseline", "lateral__-0.1000", "heading_parallel__-0.1000", "lateral_shuffled__-0.2000") or (row["kind"] == "perception" and row["alpha"] < 0)]
         for row in chosen:
             windows = row["reward_windows"]
-            seconds = [point["start"] * evidence["metadata"]["dt"] for point in windows]
+            seconds = [point["start"] * dt for point in windows]
+            counts = [point["n"] for point in windows]
             line, = axes[0, column].plot(seconds, [point["mean"] for point in windows], ".-", linewidth=1.4, color=_color(row), label=row["label"])
-            axes[1, column].step(seconds, [point["n"] for point in windows], where="post", color=line.get_color())
+            # Extend the post-step count to the final window's end time so the last 100-step bin is visible.
+            axes[1, column].step(seconds + [windows[-1]["end"] * dt], counts + [counts[-1]], where="post", color=line.get_color())
         axes[0, column].set(title=_cohort(evidence, cohort_id)["label"], ylabel="Original reward / recorded transition")
         axes[0, column].legend(fontsize=7, frameon=False)
-        axes[1, column].set(xlabel="Window start (simulation seconds)", ylabel="Episodes")
+        axes[1, column].set(xlabel="Simulation time (s; reward plotted at 100-step window start)", ylabel="Episodes")
         for axis in axes[:, column]:
-            axis.axvline(evidence["metadata"]["warmup"] * evidence["metadata"]["dt"], color=GRAY, linestyle="--", linewidth=.8)
+            axis.axvline(evidence["metadata"]["warmup"] * dt, color=GRAY, linestyle="--", linewidth=.8)
             axis.grid(alpha=.15)
     figure.suptitle("Evaluation reward, not training curves · equal available-episode means in 100-step windows")
     return _save(figure, path)
@@ -156,12 +175,109 @@ def _architecture(path: Path) -> Path:
     return _save(figure, path)
 
 
+def _mechanistic_audit(evidence: dict, path: Path) -> Path:
+    """Visualize independent 2026-12-05 mechanistic & null-model findings from saved review JSON."""
+    rev = evidence["independent_review"]
+    bl = rev["jacobian_decomposition"]["blocks"]
+    fg = rev["feature_gradients"]
+    man = rev["activation_manifold"]
+    p2f = rev["p2_fragility"]
+    r_even = rev["random_even_summary"]
+    s_even = rev["shuffled_even_summary"]
+
+    figure, axes = plt.subplots(2, 2, figsize=(10.5, 6.8), layout="constrained")
+
+    # Panel A: Observation-block Jacobian cosines with lateral vs. turning.
+    ax = axes[0, 0]
+    block_labels = ["all\n(g_yaw)", "quat\nobs[1:5]", "vel\nobs[13:15]", "cfrc\nobs[27:]", "omega_z\nobs[18]"]
+    lat_cos = [bl["all"]["cosines"]["lateral"], bl["quat"]["cosines"]["lateral"], bl["vel"]["cosines"]["lateral"], bl["cfrc"]["cosines"]["lateral"], fg["omega_z"]["cos_lateral"]]
+    turn_cos = [bl["all"]["cosines"]["turning"], bl["quat"]["cosines"]["turning"], bl["vel"]["cosines"]["turning"], bl["cfrc"]["cosines"]["turning"], fg["omega_z"]["cos_turning"]]
+    x = np.arange(len(block_labels))
+    ax.bar(x - 0.18, lat_cos, width=0.35, color=BLUE, label="lateral")
+    ax.bar(x + 0.18, turn_cos, width=0.35, color=ORANGE, label="turning")
+    ax.axhline(0, color=GRAY, linewidth=0.8)
+    ax.set(xticks=x, xticklabels=block_labels, ylabel="Cosine with first-ReLU gradient", ylim=(-0.85, 1.05), title="A. Observation-block alignment (cos(g_quat, g_vel) = -0.52)")
+    ax.legend(fontsize=7.5, frameon=False, loc="lower right")
+    ax.grid(axis="y", alpha=0.15)
+
+    # Panel B: Activation-manifold top-50 PC energy (on-manifold vs. isotropic randoms).
+    ax = axes[0, 1]
+    groups = ["lateral", "turning", "heading\nparallel", "heading\north.", "shuffled\n(n=19)", "random\n(n=99)"]
+    pc50 = [
+        100 * man["named_vectors"]["lateral"]["pc_energy"]["50"],
+        100 * man["named_vectors"]["turning"]["pc_energy"]["50"],
+        100 * man["named_vectors"]["heading_parallel"]["pc_energy"]["50"],
+        100 * man["named_vectors"]["heading_orthogonal"]["pc_energy"]["50"],
+        100 * man["shuffled_group"]["pc50_mean"],
+        100 * man["random_group"]["pc50_mean"],
+    ]
+    bar_colors = [BLUE, ORANGE, GREEN, "#8e3a80", "#a25578", GRAY]
+    bars = ax.bar(np.arange(len(groups)), pc50, color=bar_colors, width=0.6)
+    # Show min-max range for shuffled and isotropic random ensembles, placing labels above whisker tops.
+    shuf_max = 100 * man["shuffled_group"]["pc50_max"]
+    rand_max = 100 * man["random_group"]["pc50_max"]
+    ax.errorbar([4, 5], [pc50[4], pc50[5]],
+                yerr=[[pc50[4] - 100 * man["shuffled_group"]["pc50_min"], pc50[5] - 100 * man["random_group"]["pc50_min"]],
+                      [shuf_max - pc50[4], rand_max - pc50[5]]],
+                fmt="none", ecolor="#222222", capsize=3, linewidth=1.2)
+    label_tops = [pc50[0], pc50[1], pc50[2], pc50[3], shuf_max, rand_max]
+    for bar, val, top in zip(bars, pc50, label_tops):
+        ax.text(bar.get_x() + bar.get_width() / 2, top + 2.2, f"{val:.1f}%", ha="center", va="bottom", fontsize=7.5)
+    ax.set(xticks=np.arange(len(groups)), xticklabels=groups, ylabel="Vector energy in top-50 PCs (%)", ylim=(0, 114), title=f"B. Activation manifold (PR = {man['participation_ratio']:.1f}/256)")
+    ax.grid(axis="y", alpha=0.15)
+
+    # Panel C: P2 comparison-rank fragility across estimands & 10,000 seed resamples.
+    ax = axes[1, 0]
+    y_pos = np.arange(3)
+    ranks = [p2f["observed_rank"], rev["p2_matched_horizon_rank"], rev["p2_itt_rank"]]
+    labels = ["Recorded |odd|\n(95% seed boot CI)", "Matched-horizon\n|odd|", "ITT fixed-horizon\n|odd|"]
+    ax.plot(ranks, y_pos, "o", color=BLUE, markersize=6)
+    ax.hlines(0, p2f["quantiles"]["q025"], p2f["quantiles"]["q975"], color=BLUE, linewidth=2.2, label="95% bootstrap CI")
+    ax.hlines(0, p2f["quantiles"]["q25"], p2f["quantiles"]["q75"], color=BLUE, linewidth=5.0, alpha=0.45, label="IQR (25%–75%)")
+    ax.axvline(0.05, color="#b22222", linestyle="--", linewidth=1.2, label="0.05 threshold")
+    for idx, val in enumerate(ranks):
+        offset_y = 0.28 if idx == 0 else -0.22
+        ax.text(val + 0.003, idx + offset_y, f"{val:.2f}", fontsize=8, color="#1a2634", va="center")
+    ax.set(yticks=y_pos, yticklabels=labels, xlabel="Comparison rank vs. 99 isotropic randoms", xlim=(0.0, 0.12), ylim=(-0.5, 2.45), title=f"C. P2 fragility: P(rank > 0.05) = {100 * p2f['prob_gt_threshold']:.1f}%")
+    ax.invert_yaxis()
+    ax.legend(fontsize=7, frameon=False, loc="lower right")
+    ax.grid(axis="x", alpha=0.15)
+
+    # Panel D: On-manifold shuffled-19 vs. off-manifold isotropic random-99 even drift.
+    ax = axes[1, 1]
+    ev_means = [r_even["mean"], s_even["mean"]]
+    ev_cis = [r_even["two_way_ci95"], s_even["two_way_ci95"]]
+    ev_labels = [f"Random (n=99)\n{r_even['positive_directions']}/99 > 0", f"Shuffled (n=19)\n{s_even['positive_directions']}/19 > 0"]
+    for idx, (m, ci, col) in enumerate(zip(ev_means, ev_cis, (GRAY, ORANGE))):
+        ax.plot(m, idx, "o", color=col, markersize=6)
+        ax.hlines(idx, ci[0], ci[1], color=col, linewidth=2.2)
+        ax.text(m, idx - 0.22, f"{m:+.3f} [{ci[0]:+.3f}, {ci[1]:+.3f}]", ha="center", fontsize=7.5)
+    ax.axvline(0, color=GRAY, linestyle="--", linewidth=0.9)
+    ax.set(yticks=[0, 1], yticklabels=ev_labels, xlabel="Sign-independent even world-Y shift (m/s, two-way 95% CI)", ylim=(-0.6, 1.5), title="D. On-manifold positive even drift missed by S2")
+    ax.invert_yaxis()
+    ax.grid(axis="x", alpha=0.15)
+
+    figure.suptitle("Independent 2026-12-05 audit: observation-block structure, manifold mismatch, P2 fragility & even drift")
+    return _save(figure, path)
+
+
 def build_figures(evidence: dict, output_root: Path) -> list[Path]:
     """Build the complete Ant figure set from the shared data and episode shards."""
     folder = output_root / "reports/ant-publication/figures"
     confirmation = _cohort(evidence, "confirmation")["conditions"]
     fresh = _cohort(evidence, "fresh_audit")["conditions"]
-    ablations = [row for row in fresh if row["kind"] in ("baseline", "primary", "other_label", "ablation", "perception") and row["alpha"] <= 0]
-    paths = [_comparison(confirmation, "Original confirmation: locked conditions and their costs", folder / "confirmation.png"), _comparison(ablations, "Fresh audit: primary, other-label and mechanism interventions", folder / "ablations.png"), _strength(evidence, folder / "strength-response.png"), _specificity(evidence, folder / "specificity.png"), _reward(evidence, folder / "reward.png"), _trajectories(evidence, output_root, folder / "trajectories.png"), _architecture(folder / "architecture.png")]
+    # Show both negative and positive named audit arms so positive-arm failures (e.g. heading_orthogonal_renorm +0.1) remain visible.
+    ablations = [row for row in fresh if row["kind"] in ("baseline", "primary", "other_label", "ablation", "perception")]
+    paths = [
+        _comparison(confirmation, "Original confirmation: locked conditions and their costs", folder / "confirmation.png"),
+        _comparison(ablations, "Fresh audit: primary, other-label and mechanism interventions (both signs)", folder / "ablations.png"),
+        _strength(evidence, folder / "strength-response.png"),
+        _specificity(evidence, folder / "specificity.png"),
+        _reward(evidence, folder / "reward.png"),
+        _trajectories(evidence, output_root, folder / "trajectories.png"),
+        _architecture(folder / "architecture.png"),
+    ]
+    if evidence.get("independent_review"):
+        paths.append(_mechanistic_audit(evidence, folder / "mechanistic-audit.png"))
     evidence["figures"] = [{"path": path.relative_to(output_root).as_posix(), "name": path.stem} for path in paths]
     return paths

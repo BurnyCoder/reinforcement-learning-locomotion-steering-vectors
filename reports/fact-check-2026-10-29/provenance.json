@@ -12182,12 +12182,12 @@
       "limitation": "Git dates do not prove push time or absence of unrecorded prior observations"
     },
     "reports/ant-classic-005-preregistration.md": {
-      "current_sha256": "53f5ac019476ac50414d32692a3564496a20652917b6dc3fdee469022096845b",
+      "current_sha256": "ae528f9400b3fbca21212aaf0ca2df9dbd0564afd00ccf890a0aa792d002913c",
       "first_git_record": "23774522cd6fbd69a986c8a09b18b55266918372|2026-09-08T01:57:51+02:00|2026-09-08T01:57:51+02:00",
       "limitation": "Git dates do not prove push time or absence of unrecorded prior observations"
     },
     "reports/hc-height-speed-004-preregistration.md": {
-      "current_sha256": "851ae526e6ac51f9f9c9ac1160e8f094a0207984dabfce5d2074b0ccb527bcc2",
+      "current_sha256": "f623266fdc6da5218189a248308510709abf2bc37d9aee260324e19026050d40",
       "first_git_record": "23774522cd6fbd69a986c8a09b18b55266918372|2026-09-08T01:57:51+02:00|2026-09-08T01:57:51+02:00",
       "limitation": "Git dates do not prove push time or absence of unrecorded prior observations"
     }

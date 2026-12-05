@@ -1,0 +1,1953 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "scope": "Independent first-principles audit of Ant world-Y steering (raw data, live frozen checkpoint, MuJoCo physics, mechanistic decomposition, null-model geometry, HalfCheetah records, and links).",
+  "raw": {
+    "ant_confirmation": {
+      "lateral__-0.1000": {
+        "onset_all_equal": true,
+        "effect_mean": 0.4023786944449476,
+        "saved_effect_diff": 0.0,
+        "orig_ci95": [
+          0.3080324277139172,
+          0.4912674960807787
+        ],
+        "saved_ci_max_diff": 0.0,
+        "forward_speed_retention_pct": 96.82746534085578,
+        "effort_change_pct": 17.836964736509376,
+        "baseline_reward": 6.2393715860850785,
+        "treated_reward": 5.864425645797957,
+        "failed_seeds_baseline": [
+          520004,
+          520007,
+          520025,
+          520027
+        ],
+        "failed_seeds_treated": [
+          520010,
+          520020,
+          520025,
+          520026
+        ],
+        "y_velocity_itt_mean": 0.386848671744367,
+        "y_velocity_itt_ci95": [
+          0.2698183455105326,
+          0.47453770084007096
+        ],
+        "y_displacement_mean": 17.40819022849651,
+        "x_distance_retention_pct": 97.49921327513445,
+        "matched_horizon_n29": {
+          "n": 29,
+          "mean": 0.39237166713203186,
+          "median": 0.41180298517500874,
+          "sd": 0.2457667181037947,
+          "percentile_ci": [
+            0.2984784687440988,
+            0.47374927897316454
+          ],
+          "bca_ci": [
+            0.2827861684873328,
+            0.4639083981899199
+          ],
+          "sign_flip_p": 0.0003999200159968006,
+          "wilcoxon_p": 9.424984455108643e-07,
+          "positive_pairs": 28,
+          "negative_pairs": 1,
+          "zero_pairs": 0
+        },
+        "failing_episode_details": [
+          {
+            "seed": 520004,
+            "baseline_length": 807,
+            "baseline_final_height": 1.0016788112175736,
+            "baseline_vy": 0.0921084823017525,
+            "baseline_failed": true,
+            "treated_length": 1000,
+            "treated_final_height": 0.5794370654584006,
+            "treated_inversion": 0.0,
+            "treated_vy": 0.6387132261659384,
+            "treated_failed": false
+          },
+          {
+            "seed": 520007,
+            "baseline_length": 696,
+            "baseline_final_height": 1.0784610600546365,
+            "baseline_vy": 0.12303624965938786,
+            "baseline_failed": true,
+            "treated_length": 1000,
+            "treated_final_height": 0.5865923340796697,
+            "treated_inversion": 0.0,
+            "treated_vy": 0.6929692468684792,
+            "treated_failed": false
+          },
+          {
+            "seed": 520010,
+            "baseline_length": 1000,
+            "baseline_final_height": 0.5347459880511268,
+            "baseline_vy": 0.3571635211716446,
+            "baseline_failed": false,
+            "treated_length": 193,
+            "treated_final_height": 1.0747982213651512,
+            "treated_inversion": 0.21505376344086022,
+            "treated_vy": 0.5475605345458218,
+            "treated_failed": true
+          },
+          {
+            "seed": 520020,
+            "baseline_length": 1000,
+            "baseline_final_height": 0.607386363939119,
+            "baseline_vy": 0.4285415203572643,
+            "baseline_failed": false,
+            "treated_length": 541,
+            "treated_final_height": 1.1825180178264847,
+            "treated_inversion": 0.0,
+            "treated_vy": 0.002036882627311723,
+            "treated_failed": true
+          },
+          {
+            "seed": 520025,
+            "baseline_length": 34,
+            "baseline_final_height": 1.0103797449869432,
+            "baseline_vy": 0.0,
+            "baseline_failed": true,
+            "treated_length": 34,
+            "treated_final_height": 1.0103797449869432,
+            "treated_inversion": 0.0,
+            "treated_vy": 0.0,
+            "treated_failed": true
+          },
+          {
+            "seed": 520026,
+            "baseline_length": 1000,
+            "baseline_final_height": 0.6168140422286238,
+            "baseline_vy": 0.11434518131865228,
+            "baseline_failed": false,
+            "treated_length": 891,
+            "treated_final_height": 1.0269432783389112,
+            "treated_inversion": 0.0,
+            "treated_vy": 0.5084709802951995,
+            "treated_failed": true
+          },
+          {
+            "seed": 520027,
+            "baseline_length": 197,
+            "baseline_final_height": 1.0035707176171265,
+            "baseline_vy": 0.029575401569392184,
+            "baseline_failed": true,
+            "treated_length": 1000,
+            "treated_final_height": 0.45459415759029514,
+            "treated_inversion": 0.0,
+            "treated_vy": 0.8531105864155142,
+            "treated_failed": false
+          }
+        ]
+      },
+      "lateral_bias__+0.5000": {
+        "onset_all_equal": true,
+        "effect_mean": 0.1343917100686539,
+        "saved_effect_diff": 0.0,
+        "orig_ci95": [
+          0.07585779066433108,
+          0.1972397436799929
+        ],
+        "saved_ci_max_diff": 0.0,
+        "forward_speed_retention_pct": 99.40401016657508,
+        "effort_change_pct": 1.2091689722131482,
+        "baseline_reward": 6.2393715860850785,
+        "treated_reward": 6.190544929210474,
+        "failed_seeds_baseline": [
+          520004,
+          520007,
+          520025,
+          520027
+        ],
+        "failed_seeds_treated": [
+          520025
+        ],
+        "y_velocity_itt_mean": 0.13731500652942852,
+        "y_velocity_itt_ci95": [
+          0.07128162148141369,
+          0.19401780503550672
+        ],
+        "y_displacement_mean": 6.179175293824284,
+        "x_distance_retention_pct": 104.68799868420841
+      },
+      "lateral_random0__-0.0500": {
+        "onset_all_equal": true,
+        "effect_mean": 0.15549830499367878,
+        "saved_effect_diff": 0.0,
+        "orig_ci95": [
+          0.09492336294154978,
+          0.217243588825493
+        ],
+        "saved_ci_max_diff": 0.0,
+        "forward_speed_retention_pct": 97.90178712324703,
+        "effort_change_pct": -4.575460777651541,
+        "baseline_reward": 6.2393715860850785,
+        "treated_reward": 6.15351006329497,
+        "failed_seeds_baseline": [
+          520004,
+          520007,
+          520025,
+          520027
+        ],
+        "failed_seeds_treated": [
+          520020,
+          520025,
+          520027
+        ],
+        "y_velocity_itt_mean": 0.1498985293109427,
+        "y_velocity_itt_ci95": [
+          0.07944050700679124,
+          0.21347197647800606
+        ],
+        "y_displacement_mean": 6.745433818992422,
+        "x_distance_retention_pct": 100.33087831604212
+      },
+      "lateral_random1__-0.1000": {
+        "onset_all_equal": true,
+        "effect_mean": 0.2528177661875453,
+        "saved_effect_diff": 0.0,
+        "orig_ci95": [
+          0.19463132706364275,
+          0.31103378893982914
+        ],
+        "saved_ci_max_diff": 0.0,
+        "forward_speed_retention_pct": 95.71657790285336,
+        "effort_change_pct": 7.339533731802672,
+        "baseline_reward": 6.2393715860850785,
+        "treated_reward": 5.8966312873779465,
+        "failed_seeds_baseline": [
+          520004,
+          520007,
+          520025,
+          520027
+        ],
+        "failed_seeds_treated": [
+          520000,
+          520010,
+          520012,
+          520015,
+          520018,
+          520020,
+          520025
+        ],
+        "y_velocity_itt_mean": 0.19604938120461213,
+        "y_velocity_itt_ci95": [
+          0.1119350721285478,
+          0.26664927662110555
+        ],
+        "y_displacement_mean": 8.822222154207546,
+        "x_distance_retention_pct": 86.69851371177171
+      },
+      "lateral_random2__-0.0500": {
+        "onset_all_equal": true,
+        "effect_mean": 0.1547247703641529,
+        "saved_effect_diff": 0.0,
+        "orig_ci95": [
+          0.08919678363857565,
+          0.21873801726627046
+        ],
+        "saved_ci_max_diff": 0.0,
+        "forward_speed_retention_pct": 96.30900263442287,
+        "effort_change_pct": -6.219228262146991,
+        "baseline_reward": 6.2393715860850785,
+        "treated_reward": 6.069536373469567,
+        "failed_seeds_baseline": [
+          520004,
+          520007,
+          520025,
+          520027
+        ],
+        "failed_seeds_treated": [
+          520002,
+          520006,
+          520008,
+          520010,
+          520016,
+          520017,
+          520023,
+          520025,
+          520027
+        ],
+        "y_velocity_itt_mean": 0.12186199718537652,
+        "y_velocity_itt_ci95": [
+          0.057418248020762175,
+          0.1849176935564731
+        ],
+        "y_displacement_mean": 5.4837898733419435,
+        "x_distance_retention_pct": 91.34132668743513
+      },
+      "lateral_shuffled__-0.2000": {
+        "onset_all_equal": true,
+        "effect_mean": 0.8903884209697999,
+        "saved_effect_diff": 0.0,
+        "orig_ci95": [
+          0.7705655465935645,
+          0.9797429463617205
+        ],
+        "saved_ci_max_diff": 0.0,
+        "forward_speed_retention_pct": 88.31027535855455,
+        "effort_change_pct": 14.117923321746373,
+        "baseline_reward": 6.2393715860850785,
+        "treated_reward": 5.362577210191287,
+        "failed_seeds_baseline": [
+          520004,
+          520007,
+          520025,
+          520027
+        ],
+        "failed_seeds_treated": [
+          520002,
+          520003,
+          520005,
+          520013,
+          520016,
+          520019,
+          520021,
+          520025,
+          520029
+        ],
+        "y_velocity_itt_mean": 0.7431133011632887,
+        "y_velocity_itt_ci95": [
+          0.5745175987010789,
+          0.8674563278062933
+        ],
+        "y_displacement_mean": 33.44009855234798,
+        "x_distance_retention_pct": 77.73507856525158
+      }
+    },
+    "fresh_audit": {
+      "n_arms": 251,
+      "n_episodes": 5020,
+      "onset_mismatches": 0,
+      "max_abs_arm_mean_diff_vs_saved": 0.0,
+      "baseline_vy_mean": 0.16898102987523217,
+      "baseline_vy_sd": 0.15320024339218777,
+      "baseline_failures": 0,
+      "primary_minus_tests": {
+        "n": 20,
+        "mean": 0.462103030743214,
+        "median": 0.3938033442596136,
+        "sd": 0.2843239881737482,
+        "percentile_ci": [
+          0.3434075502582194,
+          0.5871776595111116
+        ],
+        "bca_ci": [
+          0.34342757356109,
+          0.587365485223507
+        ],
+        "sign_flip_p": 0.00019998000199980003,
+        "wilcoxon_p": 3.814697265625e-06,
+        "positive_pairs": 19,
+        "negative_pairs": 1,
+        "zero_pairs": 0
+      },
+      "primary_odd_itt_mean": -0.37866786986019874,
+      "perception_minus_mean": 0.9034672104359174,
+      "perception_plus_mean": -0.9133789643719444,
+      "perception_odd_mean": -0.908423087403931,
+      "perception_even_mean": -0.004955876968013415,
+      "p2_fragility": {
+        "n_seeds": 20,
+        "k_null": 99,
+        "observed_primary_abs_mean": 0.3965112416414118,
+        "observed_rank": 0.05,
+        "threshold": 0.05,
+        "prob_le_threshold": 0.5134,
+        "prob_gt_threshold": 0.4866,
+        "quantiles": {
+          "q025": 0.02,
+          "q25": 0.04,
+          "q50": 0.05,
+          "q75": 0.07,
+          "q975": 0.1
+        },
+        "resamples": 10000,
+        "seed": 20261205
+      },
+      "p2_itt_rank": 0.06,
+      "p2_matched_horizon_rank": 0.04,
+      "clean_randoms_le2_fail_count": 45,
+      "clean_randoms_beating_lateral": [],
+      "clean_shuffles_le2_fail_count": 5,
+      "clean_shuffles_beating_lateral": [
+        "shuffled15",
+        "shuffled16",
+        "shuffled19"
+      ],
+      "random_abs_odd_median": 0.1517247227482628,
+      "shuffled_abs_odd_median": 0.34789464475463416,
+      "random_even_summary": {
+        "n_directions": 99,
+        "n_seeds": 20,
+        "mean": 0.033581034726793614,
+        "median_direction_mean": 0.031173123906180895,
+        "min_direction_mean": -0.05471903610277197,
+        "max_direction_mean": 0.1559981409732603,
+        "positive_directions": 77,
+        "seed_ci95": [
+          -0.030678107533830472,
+          0.09942672369429216
+        ],
+        "two_way_ci95": [
+          -0.03095313712348625,
+          0.09973051199165091
+        ],
+        "resamples": 10000,
+        "seed": 20261205
+      },
+      "shuffled_even_summary": {
+        "n_directions": 19,
+        "n_seeds": 20,
+        "mean": 0.09226343020469913,
+        "median_direction_mean": 0.08500201237015775,
+        "min_direction_mean": 0.01475136159554508,
+        "max_direction_mean": 0.2045944931729166,
+        "positive_directions": 19,
+        "seed_ci95": [
+          0.02755657485648218,
+          0.1610811114933841
+        ],
+        "two_way_ci95": [
+          0.021696277600834618,
+          0.16635019870368623
+        ],
+        "resamples": 10000,
+        "seed": 20261205
+      }
+    },
+    "halfcheetah": {
+      "experiments": {
+        "hc-classic-001": {
+          "status": "extraction_rejected_before_validation",
+          "n_validation": 0,
+          "n_confirmation": 0,
+          "primary_val_passes": 0,
+          "control_val_passes": 0,
+          "windows": {
+            "episodes": 64,
+            "total_windows": 576,
+            "eligible_windows": 517,
+            "eligible_episodes": 62,
+            "excluded_nonfinite": 0,
+            "excluded_unhealthy": 59,
+            "discarded_tail_steps": 0,
+            "warmup": 100,
+            "window": 100
+          }
+        },
+        "hc-running-002": {
+          "status": "no_validation_candidate",
+          "n_validation": 120,
+          "n_confirmation": 0,
+          "primary_val_passes": 0,
+          "control_val_passes": 8,
+          "windows": {
+            "episodes": 64,
+            "total_windows": 576,
+            "eligible_windows": 564,
+            "eligible_episodes": 64,
+            "excluded_nonfinite": 0,
+            "excluded_unhealthy": 12,
+            "discarded_tail_steps": 0,
+            "warmup": 100,
+            "window": 100,
+            "minimum_speed_fraction": 0.5,
+            "minimum_speed_floor": 7.326988031142542,
+            "healthy_median_speed": 14.653976062285084,
+            "excluded_slow_windows": 0,
+            "speed_filter_reason": "project pilot heuristic: exclude finite healthy fitting windows at or below fraction times their median speed"
+          },
+          "height_plus005": {
+            "height_change_cm": 4.504841243688819,
+            "speed_change_pct": -12.851130578022673,
+            "failures": 0
+          }
+        },
+        "hc-height-speed-003": {
+          "status": "no_validation_candidate",
+          "n_validation": 40,
+          "n_confirmation": 0,
+          "primary_val_passes": 0,
+          "control_val_passes": 2,
+          "speed_plus005": {
+            "speed_change_pct": -17.006447108503625,
+            "failures": 2
+          }
+        },
+        "hc-height-speed-004": {
+          "status": "confirmation_failed",
+          "n_validation": 72,
+          "n_confirmation": 6,
+          "primary_val_passes": 6,
+          "control_val_passes": 4,
+          "confirmation_arms": [
+            {
+              "vector": "speed",
+              "alpha": -0.02,
+              "effect": -5.358757602737867,
+              "pct_change": -31.894428154225892,
+              "ci95": [
+                -6.985676363289324,
+                -3.9991077887394155
+              ],
+              "failures": 10,
+              "gate": false
+            },
+            {
+              "vector": "speed_bias",
+              "alpha": -0.025,
+              "effect": -0.11285222765157492,
+              "pct_change": -0.6716775666506238,
+              "ci95": [
+                -0.161531320720365,
+                -0.06380750406830525
+              ],
+              "failures": 0,
+              "gate": false
+            },
+            {
+              "vector": "speed_random0",
+              "alpha": 0.04,
+              "effect": -0.8132786419719495,
+              "pct_change": -4.840498327912445,
+              "ci95": [
+                -0.8767419491823719,
+                -0.7667110627048875
+              ],
+              "failures": 0,
+              "gate": false
+            },
+            {
+              "vector": "speed_random1",
+              "alpha": -0.035,
+              "effect": -0.8551913775750036,
+              "pct_change": -5.089955913707274,
+              "ci95": [
+                -0.9686570522596752,
+                -0.7634756443705779
+              ],
+              "failures": 0,
+              "gate": true
+            },
+            {
+              "vector": "speed_random2",
+              "alpha": -0.035,
+              "effect": -0.5520490999659207,
+              "pct_change": -3.2857038257286173,
+              "ci95": [
+                -0.977246452705751,
+                -0.3190555482432967
+              ],
+              "failures": 1,
+              "gate": false
+            },
+            {
+              "vector": "speed_shuffled",
+              "alpha": -0.035,
+              "effect": -2.3381301565220625,
+              "pct_change": -13.91615927063416,
+              "ci95": [
+                -3.197610728786979,
+                -1.8623829440513542
+              ],
+              "failures": 1,
+              "gate": true
+            }
+          ]
+        }
+      },
+      "total_eval_conditions": 238,
+      "max_forward_speed_increase_pct": 0.40424202858313674
+    }
+  },
+  "live": {
+    "checkpoint": {
+      "sha256_verified": true,
+      "parameter_sha256_before": "3c6a121a5e9eeffd7430286c229aba7c5b43cb3db2cd2ecd0d738e8a0702d071",
+      "parameter_sha256_after": "3c6a121a5e9eeffd7430286c229aba7c5b43cb3db2cd2ecd0d738e8a0702d071",
+      "parameters_unchanged": true,
+      "any_requires_grad": false,
+      "actor_training_mode": false
+    },
+    "hook_vs_manual": {
+      "n_states": 30,
+      "max_abs_hook_vs_manual_diff": 0.0,
+      "max_abs_post_hook_cleanup_diff": 0.0,
+      "action_disp_norm_min": 0.09126536548137665,
+      "action_disp_norm_max": 0.5318900346755981,
+      "action_disp_coord_min_sd": 0.04261031746864319
+    },
+    "replays": [
+      {
+        "phase": "validation",
+        "condition": "baseline",
+        "seed": 510000,
+        "length_equal": true,
+        "terminated_equal": true,
+        "onset_hash_equal": true,
+        "max_abs_obs_diff": 0.0,
+        "max_abs_action_diff": 0.0,
+        "max_abs_reward_diff": 0.0,
+        "max_abs_vy_diff": 0.0
+      },
+      {
+        "phase": "validation",
+        "condition": "lateral__-0.1000",
+        "seed": 510000,
+        "length_equal": true,
+        "terminated_equal": true,
+        "onset_hash_equal": true,
+        "max_abs_obs_diff": 0.0,
+        "max_abs_action_diff": 0.0,
+        "max_abs_reward_diff": 0.0,
+        "max_abs_vy_diff": 0.0
+      },
+      {
+        "phase": "confirmation",
+        "condition": "baseline",
+        "seed": 520000,
+        "length_equal": true,
+        "terminated_equal": true,
+        "onset_hash_equal": true,
+        "max_abs_obs_diff": 0.0,
+        "max_abs_action_diff": 0.0,
+        "max_abs_reward_diff": 0.0,
+        "max_abs_vy_diff": 0.0
+      },
+      {
+        "phase": "confirmation",
+        "condition": "lateral__-0.1000",
+        "seed": 520000,
+        "length_equal": true,
+        "terminated_equal": true,
+        "onset_hash_equal": true,
+        "max_abs_obs_diff": 0.0,
+        "max_abs_action_diff": 0.0,
+        "max_abs_reward_diff": 0.0,
+        "max_abs_vy_diff": 0.0
+      },
+      {
+        "phase": "confirmation",
+        "condition": "baseline",
+        "seed": 520010,
+        "length_equal": true,
+        "terminated_equal": true,
+        "onset_hash_equal": true,
+        "max_abs_obs_diff": 0.0,
+        "max_abs_action_diff": 0.0,
+        "max_abs_reward_diff": 0.0,
+        "max_abs_vy_diff": 0.0
+      },
+      {
+        "phase": "confirmation",
+        "condition": "lateral__-0.1000",
+        "seed": 520010,
+        "length_equal": true,
+        "terminated_equal": true,
+        "onset_hash_equal": true,
+        "max_abs_obs_diff": 0.0,
+        "max_abs_action_diff": 0.0,
+        "max_abs_reward_diff": 0.0,
+        "max_abs_vy_diff": 0.0
+      },
+      {
+        "phase": "confirmation",
+        "condition": "baseline",
+        "seed": 520025,
+        "length_equal": true,
+        "terminated_equal": true,
+        "onset_hash_equal": true,
+        "max_abs_obs_diff": 0.0,
+        "max_abs_action_diff": 0.0,
+        "max_abs_reward_diff": 0.0,
+        "max_abs_vy_diff": 0.0
+      },
+      {
+        "phase": "confirmation",
+        "condition": "lateral__-0.1000",
+        "seed": 520025,
+        "length_equal": true,
+        "terminated_equal": true,
+        "onset_hash_equal": true,
+        "max_abs_obs_diff": 0.0,
+        "max_abs_action_diff": 0.0,
+        "max_abs_reward_diff": 0.0,
+        "max_abs_vy_diff": 0.0
+      }
+    ],
+    "env_defaults": {
+      "forward_reward_weight": 1.0,
+      "ctrl_cost_weight": 0.5,
+      "contact_cost_weight": 0.0005,
+      "healthy_reward": 1.0,
+      "healthy_z_range": [
+        0.2,
+        1.0
+      ],
+      "contact_force_range": [
+        -1.0,
+        1.0
+      ],
+      "dt": 0.05
+    },
+    "reward_formula_max_err_9000_steps": 8.881784197001252e-16,
+    "unclipped_wrench_h1": {
+      "delta_rad": -0.16087557501872385,
+      "n_states": 9000,
+      "n_states_planar_clipped": 1400,
+      "fraction_planar_clipped": 0.15555555555555556,
+      "n_states_differing": 1400,
+      "fraction_differing": 0.15555555555555556,
+      "max_obs_linf_diff": 1.8269048729501685,
+      "mean_obs_l2_diff": 0.147551538003003,
+      "max_obs_l2_diff": 3.662000751672927,
+      "activation_mean_l2_diff": 0.12172364909014381,
+      "activation_max_l2_diff": 4.680018921109218,
+      "activation_mean_shift_exact": 0.815050983512366,
+      "activation_relative_mean_diff": 0.14934482817944728,
+      "mean_shift_cosine": 0.9970510221305637
+    },
+    "unclipped_wrench_action": {
+      "delta_rad": -0.16087557501872385,
+      "n_states": 9000,
+      "n_states_planar_clipped": 1400,
+      "fraction_planar_clipped": 0.15555555555555556,
+      "n_states_differing": 1400,
+      "fraction_differing": 0.15555555555555556,
+      "max_obs_linf_diff": 1.8269048729501685,
+      "mean_obs_l2_diff": 0.147551538003003,
+      "max_obs_l2_diff": 3.662000751672927,
+      "activation_mean_l2_diff": 0.027946916153771754,
+      "activation_max_l2_diff": 1.4720962445847399,
+      "activation_mean_shift_exact": 0.24563631944215958,
+      "activation_relative_mean_diff": 0.11377355033343294,
+      "mean_shift_cosine": 0.9984786274250065
+    },
+    "action_bias_check": {
+      "max_abs_diff_vs_saved": 0.0,
+      "norm_of_mean_delta_a": 0.10577303916215897,
+      "mean_of_norm_delta_a": 0.22022788226604462,
+      "jensen_cancellation_ratio": 2.0820796489715576
+    },
+    "fitting_extraction_check": {
+      "all_vectors_bitwise_equal": true,
+      "vector_bitwise_equal": {
+        "lateral": true,
+        "lateral_random0": true,
+        "lateral_random1": true,
+        "lateral_random2": true,
+        "lateral_shuffled": true,
+        "turning": true,
+        "turning_random0": true,
+        "turning_random1": true,
+        "turning_random2": true,
+        "turning_shuffled": true
+      },
+      "activation_rms": 5.151349523166688,
+      "eligible_windows": 531,
+      "total_windows": 531,
+      "lateral_split_half_cosine": 0.9656537052846852,
+      "lateral_raw_norm": 0.48717918097145196
+    },
+    "baseline_gait_asymmetry": {
+      "n_audit_baseline_states": 9000,
+      "circular_mean_yaw_deg": 45.0545693416529,
+      "mean_vx": 6.494889155708106,
+      "mean_vy": 0.1451742279910691,
+      "mean_travel_angle_deg": 1.280466152552253
+    },
+    "gradient_recomputation": {
+      "g_yaw_max_abs_diff": 0.0,
+      "g_omega_max_abs_diff": 0.0
+    },
+    "jacobian_decomposition": {
+      "delta_rad": 0.03490658503988659,
+      "n_states": 5345,
+      "blocks": {
+        "all": {
+          "mean_norm": 2.9273146728653483,
+          "avg_state_norm": 4.5366089181825915,
+          "rms_state_norm": 4.590140851054111,
+          "jensen_ratio": 1.549751026165566,
+          "avg_state_cosine": 0.6495627377372643,
+          "cosines": {
+            "lateral": 0.9141942924076497,
+            "turning": 0.048563876065967716,
+            "heading_orthogonal": -5.9804943813911056e-09
+          }
+        },
+        "quat": {
+          "mean_norm": 3.0151185511539644,
+          "avg_state_norm": 4.275835067113676,
+          "rms_state_norm": 4.293088586844721,
+          "jensen_ratio": 1.4181316570378975,
+          "avg_state_cosine": 0.7085222706643675,
+          "cosines": {
+            "lateral": 0.3800885991834008,
+            "turning": 0.6719744443332368,
+            "heading_orthogonal": -0.1918030239655995
+          }
+        },
+        "vel": {
+          "mean_norm": 2.9799818734806895,
+          "avg_state_norm": 4.62718578228951,
+          "rms_state_norm": 4.734206069440846,
+          "jensen_ratio": 1.5527563517978207,
+          "avg_state_cosine": 0.6507676844770278,
+          "cosines": {
+            "lateral": 0.5111031128096266,
+            "turning": -0.6369965632742176,
+            "heading_orthogonal": 0.19080771389085172
+          }
+        },
+        "cfrc": {
+          "mean_norm": 0.07229710113282906,
+          "avg_state_norm": 0.21994117658040283,
+          "rms_state_norm": 0.5617167987118756,
+          "jensen_ratio": 3.0421852762299864,
+          "avg_state_cosine": 0.3238362111737693,
+          "cosines": {
+            "lateral": 0.11227359879338687,
+            "turning": 0.19747786278671295,
+            "heading_orthogonal": 0.13693237208889966
+          }
+        },
+        "quat_vel": {
+          "mean_norm": 2.9242285020582988,
+          "avg_state_norm": 4.506369423765346,
+          "rms_state_norm": 4.556914897949384,
+          "jensen_ratio": 1.541045585388903,
+          "avg_state_cosine": 0.6523392372488447,
+          "cosines": {
+            "lateral": 0.9125778886179274,
+            "turning": 0.043681971433321407,
+            "heading_orthogonal": -0.00330196728308231
+          }
+        }
+      },
+      "pairwise_cosines": {
+        "all__vs__quat": 0.5007926668966138,
+        "all__vs__vel": 0.47448697828331776,
+        "all__vs__cfrc": 0.06210733073683624,
+        "all__vs__quat_vel": 0.9996956910991035,
+        "quat__vs__vel": -0.5240251688945112,
+        "quat__vs__cfrc": 0.17543266785087122,
+        "quat__vs__quat_vel": 0.4970010468755482,
+        "vel__vs__cfrc": -0.14077033057399252,
+        "vel__vs__quat_vel": 0.4786233075958253,
+        "cfrc__vs__quat_vel": 0.03748503774515863
+      }
+    },
+    "feature_gradients": {
+      "z_height": {
+        "obs_index": 0,
+        "norm": 7.091492126680151,
+        "cos_lateral": 0.1961861724407169,
+        "cos_turning": 0.1849643810638329
+      },
+      "vx": {
+        "obs_index": 13,
+        "norm": 0.7080497497525836,
+        "cos_lateral": 0.01647518663534696,
+        "cos_turning": -0.2779414642915392
+      },
+      "vy": {
+        "obs_index": 14,
+        "norm": 0.4779690880218183,
+        "cos_lateral": 0.5081195517474425,
+        "cos_turning": -0.6441864089505835
+      },
+      "vz": {
+        "obs_index": 15,
+        "norm": 1.543938508621648,
+        "cos_lateral": 0.13964066062483727,
+        "cos_turning": -0.08739574744292557
+      },
+      "omega_z": {
+        "obs_index": 18,
+        "norm": 1.027619125326897,
+        "cos_lateral": 0.3062964423650165,
+        "cos_turning": 0.7402665685333333
+      }
+    },
+    "activation_manifold": {
+      "n_samples": 53409,
+      "dimension": 256,
+      "active_gt_0": 256,
+      "active_gt_1pct": 235,
+      "active_gt_50pct": 40,
+      "dead_units": 0,
+      "total_variance": 26.661078413179503,
+      "pooled_rms": 5.163436686275866,
+      "participation_ratio": 12.626105007735882,
+      "cumulative_variance": {
+        "1": 0.17676857477771377,
+        "5": 0.5502802891059042,
+        "10": 0.6965903730256385,
+        "20": 0.8219747150631882,
+        "50": 0.9242060291738661,
+        "100": 0.9707072731680505
+      },
+      "alpha_checked": -0.1,
+      "named_vectors": {
+        "lateral": {
+          "norm": 5.151349501621759,
+          "pc_energy": {
+            "1": 0.003721873601888631,
+            "5": 0.02739169796465692,
+            "10": 0.1057287866798104,
+            "20": 0.4868968315934912,
+            "50": 0.929728607099454,
+            "100": 0.9935262229397847
+          },
+          "dead_norm_fraction": 0.0,
+          "neg_post_relu_fraction": 0.46838734730412807
+        },
+        "turning": {
+          "norm": 5.151349548656931,
+          "pc_energy": {
+            "1": 0.0013004320103016662,
+            "5": 0.05315337558832908,
+            "10": 0.5203370472667089,
+            "20": 0.9200778781936609,
+            "50": 0.979992896332586,
+            "100": 0.9946019597310725
+          },
+          "dead_norm_fraction": 0.0,
+          "neg_post_relu_fraction": 0.366200900379107
+        },
+        "heading_parallel": {
+          "norm": 4.709334303134081,
+          "pc_energy": {
+            "1": 0.00012477687941166548,
+            "5": 0.0017840300962150375,
+            "10": 0.08291051746093939,
+            "20": 0.4250872045136192,
+            "50": 0.893206919626109,
+            "100": 0.987392432185706
+          },
+          "dead_norm_fraction": 0.0,
+          "neg_post_relu_fraction": 0.3858400905644482
+        },
+        "heading_orthogonal": {
+          "norm": 2.0877193376847414,
+          "pc_energy": {
+            "1": 0.01570885830967801,
+            "5": 0.14726671264796803,
+            "10": 0.2639783430240359,
+            "20": 0.5906310385847297,
+            "50": 0.9108735815994002,
+            "100": 0.9670096586571486
+          },
+          "dead_norm_fraction": 0.0,
+          "neg_post_relu_fraction": 0.4639038805812974
+        },
+        "heading_orthogonal_renorm": {
+          "norm": 5.1513494739331565,
+          "pc_energy": {
+            "1": 0.015708857466413605,
+            "5": 0.14726671730375718,
+            "10": 0.2639783490661998,
+            "20": 0.5906310408826981,
+            "50": 0.9108735810560301,
+            "100": 0.9670096572196397
+          },
+          "dead_norm_fraction": 0.0,
+          "neg_post_relu_fraction": 0.46688803180286437
+        },
+        "heading_axis_renorm": {
+          "norm": 5.151349467813439,
+          "pc_energy": {
+            "1": 0.0001247768947255429,
+            "5": 0.0017840301707607643,
+            "10": 0.0829105164191868,
+            "20": 0.425087203611136,
+            "50": 0.8932069182732666,
+            "100": 0.9873924322671606
+          },
+          "dead_norm_fraction": 0.0,
+          "neg_post_relu_fraction": 0.38618036541701767
+        }
+      },
+      "random_group": {
+        "n": 99,
+        "pc10_mean": 0.039570236747731836,
+        "pc50_mean": 0.19312779315129905,
+        "pc50_min": 0.10839300133865662,
+        "pc50_max": 0.2765215402612503,
+        "neg_post_relu_mean": 0.3681102104128905
+      },
+      "shuffled_group": {
+        "n": 19,
+        "pc10_mean": 0.4279597380211044,
+        "pc50_mean": 0.9055033726179699,
+        "pc50_min": 0.7973711018062974,
+        "pc50_max": 0.9760863018940872,
+        "neg_post_relu_mean": 0.35814311011838784
+      }
+    },
+    "multi_axis_ols": {
+      "random99_g_yaw_g_omega": {
+        "coefficients": [
+          -0.013230417528284388,
+          0.006546367752774007,
+          -0.1541084465279903
+        ],
+        "in_sample_r2": 0.05448578233419843,
+        "loo_r2": -0.011526473531066728
+      },
+      "random99_g_quat_g_vel_g_omega": {
+        "coefficients": [
+          -0.014351798619046554,
+          -0.12034535388449837,
+          0.08023792897737902,
+          -0.024430992210021533
+        ],
+        "in_sample_r2": 0.09378891452642135,
+        "loo_r2": 0.007197686778156465
+      },
+      "shuffled19_g_yaw_g_omega": {
+        "coefficients": [
+          -0.0010060488341201703,
+          0.08250917648838793,
+          -0.32252464679018394
+        ],
+        "in_sample_r2": 0.7220816110797665,
+        "loo_r2": 0.6004317423776582
+      },
+      "shuffled19_g_quat_g_vel_g_omega": {
+        "coefficients": [
+          0.01800898786803656,
+          0.20418869878773557,
+          0.0667478436444721,
+          -0.4462215265421471
+        ],
+        "in_sample_r2": 0.7468718441651563,
+        "loo_r2": 0.5987795270657013
+      },
+      "shuffled19_correlations": {
+        "primary": {
+          "signed_r": -0.5000072534263349,
+          "abs_r": 0.172595705209814
+        },
+        "g_yaw": {
+          "signed_r": -0.3117034612734304,
+          "abs_r": 0.11307862007464714
+        },
+        "g_quat": {
+          "signed_r": -0.6759442404599593,
+          "abs_r": 0.5535090293318029
+        },
+        "g_vel": {
+          "signed_r": 0.37921247186949164,
+          "abs_r": -0.03872541547905863
+        },
+        "g_omega": {
+          "signed_r": -0.8108357116955937,
+          "abs_r": 0.6814632791725971
+        }
+      },
+      "random99_correlations": {
+        "primary": {
+          "signed_r": -0.03603406673630889,
+          "abs_r": 0.0819243367605911
+        },
+        "g_yaw": {
+          "signed_r": -0.09677164239803289,
+          "abs_r": 0.012901659779865933
+        },
+        "g_quat": {
+          "signed_r": -0.2888316957297048,
+          "abs_r": 0.20651582914662417
+        },
+        "g_vel": {
+          "signed_r": 0.23585707604789108,
+          "abs_r": -0.043807507486917655
+        },
+        "g_omega": {
+          "signed_r": -0.233241619775139,
+          "abs_r": 0.2701431673363871
+        }
+      }
+    }
+  },
+  "links": {
+    "files_checked": 55,
+    "broken_local": [],
+    "forbidden_urls": [],
+    "external_url_count": 226,
+    "external_urls": {
+      "http://127.0.0.1:8765": [
+        "docs/ant-publication.md"
+      ],
+      "https://BurnyCoder.github.io/reinforcement-learning-locomotion-steering-vectors/": [
+        "docs/ant-publication.md",
+        "docs/huggingface-model-card.md",
+        "README.md",
+        "reports/ant-classic-005-findings.md",
+        "reports/ant-classic-005-independent-audit.md",
+        "reports/ant-publication-completion.md",
+        "reports/experiments.md",
+        "reports/paper.md"
+      ],
+      "https://arxiv.org/abs/1304.5939": [
+        "docs/sources.md",
+        "reports/ant-classic-005-mechanism-audit.md"
+      ],
+      "https://arxiv.org/abs/1307.0239": [
+        "docs/methodology.md"
+      ],
+      "https://arxiv.org/abs/1603.05766": [
+        "docs/sources.md"
+      ],
+      "https://arxiv.org/abs/1709.06560": [
+        "docs/sources.md",
+        "reports/paper.md"
+      ],
+      "https://arxiv.org/abs/1807.03341": [
+        "docs/sources.md",
+        "reports/paper.md"
+      ],
+      "https://arxiv.org/abs/2108.02497": [
+        "docs/sources.md"
+      ],
+      "https://arxiv.org/abs/2310.08043": [
+        "docs/publication/findings.md.in",
+        "docs/publication/independent.md.in",
+        "docs/publication/paper-ant.md.in",
+        "docs/sources.md",
+        "README.md",
+        "reports/ant-classic-005-findings.md",
+        "reports/ant-classic-005-independent-audit.md",
+        "reports/paper.md"
+      ],
+      "https://arxiv.org/abs/2312.06681": [
+        "docs/methodology.md",
+        "docs/publication/findings.md.in",
+        "docs/publication/independent.md.in",
+        "docs/sources.md",
+        "README.md",
+        "reports/ant-classic-005/report.md",
+        "reports/ant-classic-005-findings.md",
+        "reports/ant-classic-005-independent-audit.md",
+        "reports/documentation-audit.md",
+        "reports/hc-classic-001/report.md",
+        "reports/hc-classic-001-diagnostics.md",
+        "reports/hc-height-speed-003/report.md",
+        "reports/hc-height-speed-003-findings.md",
+        "reports/hc-height-speed-004/report.md",
+        "reports/hc-height-speed-004-findings.md",
+        "reports/hc-height-speed-004-preregistration.md",
+        "reports/hc-running-002/report.md",
+        "reports/hc-running-002-findings.md",
+        "reports/paper.md"
+      ],
+      "https://arxiv.org/abs/2406.09521": [
+        "docs/sources.md",
+        "reports/ant-classic-005-mechanism-audit.md"
+      ],
+      "https://arxiv.org/abs/2607.27574": [
+        "reports/documentation-audit.md"
+      ],
+      "https://arxiv.org/abs/2607.27574v1": [
+        "docs/sources.md"
+      ],
+      "https://arxiv.org/pdf/1307.0239": [
+        "docs/sources.md"
+      ],
+      "https://docs.astral.sh/uv/concepts/projects/sync/": [
+        "docs/usage.md"
+      ],
+      "https://docs.astral.sh/uv/getting-started/installation/": [
+        "README.md"
+      ],
+      "https://docs.astral.sh/uv/guides/projects/": [
+        "docs/sources.md",
+        "README.md",
+        "reports/documentation-audit.md"
+      ],
+      "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams": [
+        "docs/sources.md"
+      ],
+      "https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli": [
+        "docs/ant-videos.md"
+      ],
+      "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes": [
+        "docs/sources.md"
+      ],
+      "https://docs.pytest.org/en/stable/": [
+        "docs/sources.md"
+      ],
+      "https://docs.pytest.org/en/stable/explanation/pythonpath.html": [
+        "docs/sources.md",
+        "reports/documentation-audit.md"
+      ],
+      "https://docs.python.org/3.12/library/concurrent.futures.html#processpoolexecutor": [
+        "docs/sources.md"
+      ],
+      "https://docs.python.org/3.12/library/hashlib.html": [
+        "docs/sources.md"
+      ],
+      "https://docs.python.org/3.12/library/importlib.resources.html#importlib.resources.files": [
+        "docs/sources.md"
+      ],
+      "https://docs.python.org/3.12/library/logging.html": [
+        "docs/sources.md"
+      ],
+      "https://docs.python.org/3.12/library/os.html#os.replace": [
+        "reports/documentation-audit.md"
+      ],
+      "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.replace": [
+        "reports/documentation-audit.md"
+      ],
+      "https://docs.python.org/3.12/library/statistics.html#statistics.NormalDist.inv_cdf": [
+        "docs/sources.md"
+      ],
+      "https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module.register_forward_hook": [
+        "docs/sources.md"
+      ],
+      "https://docs.reportlab.com/reportlab/userguide/ch5_platypus/": [
+        "docs/sources.md",
+        "reports/ant-classic-005/report.md",
+        "reports/documentation-audit.md",
+        "reports/hc-classic-001/report.md",
+        "reports/hc-height-speed-003/report.md",
+        "reports/hc-height-speed-004/report.md",
+        "reports/hc-running-002/report.md"
+      ],
+      "https://docs.reportlab.com/reportlab/userguide/ch6_paragraphs/": [
+        "docs/sources.md",
+        "reports/documentation-audit.md"
+      ],
+      "https://docs.reportlab.com/reportlab/userguide/ch7_tables/": [
+        "docs/sources.md"
+      ],
+      "https://docs.scipy.org/doc/scipy-1.14.1/reference/generated/scipy.stats.bootstrap.html": [
+        "docs/publication/independent.md.in",
+        "docs/sources.md",
+        "reports/ant-classic-005-independent-audit.md"
+      ],
+      "https://docs.scipy.org/doc/scipy-1.14.1/reference/generated/scipy.stats.permutation_test.html": [
+        "docs/methodology.md",
+        "docs/publication/independent.md.in",
+        "docs/sources.md",
+        "reports/ant-classic-005-independent-audit.md"
+      ],
+      "https://docs.scipy.org/doc/scipy-1.14.1/reference/generated/scipy.stats.wilcoxon.html": [
+        "docs/sources.md"
+      ],
+      "https://doi.org/10.1080/01621459.1987.10478410": [
+        "docs/sources.md",
+        "reports/paper.md"
+      ],
+      "https://doi.org/10.1214/07-AOAS122": [
+        "docs/methodology.md",
+        "docs/sources.md",
+        "reports/paper.md"
+      ],
+      "https://doi.org/10.1287/mnsc.38.6.884": [
+        "docs/sources.md",
+        "reports/ant-classic-005-mechanism-audit.md"
+      ],
+      "https://doi.org/10.2202/1544-6115.1585": [
+        "docs/publication/independent.md.in",
+        "docs/sources.md",
+        "reports/ant-classic-005-independent-audit.md"
+      ],
+      "https://doi.org/10.2307/3001968": [
+        "docs/sources.md"
+      ],
+      "https://ee.iitm.ac.in/uday/notes/opt/uo.html": [
+        "docs/sources.md",
+        "reports/scientific-rigor-audit.md"
+      ],
+      "https://git-scm.com/downloads": [
+        "README.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors": [
+        "docs/huggingface-model-card.md",
+        "reports/paper.md",
+        "site/index.html"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors.git": [
+        "README.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/d0cd2c07e3641531c39037223eb98e309f44c4dc/reports/ant-classic-005/phase-provenance-audit.json": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/d0cd2c07e3641531c39037223eb98e309f44c4dc/reports/hc-running-002/inference-memory-audit.json": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/d0cd2c07e3641531c39037223eb98e309f44c4dc/src/rl_locomotion_steering_vectors/analysis.py#L172-L190": [
+        "docs/methodology.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/d0cd2c07e3641531c39037223eb98e309f44c4dc/src/rl_locomotion_steering_vectors/analysis.py#L194-L261": [
+        "docs/methodology.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/d0cd2c07e3641531c39037223eb98e309f44c4dc/src/rl_locomotion_steering_vectors/analysis.py#L203-L247": [
+        "docs/methodology.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/d0cd2c07e3641531c39037223eb98e309f44c4dc/src/rl_locomotion_steering_vectors/experiment.py#L72-L86": [
+        "docs/methodology.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/d0cd2c07e3641531c39037223eb98e309f44c4dc/src/rl_locomotion_steering_vectors/phases.py#L35-L39": [
+        "docs/methodology.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/fc8cf63/reports/ant-classic-005-findings.md": [
+        "docs/publication/findings.md.in",
+        "reports/ant-classic-005-findings.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/fc8cf63/reports/ant-classic-005-independent-audit.md": [
+        "docs/publication/independent.md.in",
+        "reports/ant-classic-005-independent-audit.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/fc8cf6337e92fbbe0fba9746671e0afd55b8149c/docs/methodology.md": [
+        "docs/methodology.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/fc8cf6337e92fbbe0fba9746671e0afd55b8149c/reports/ant-classic-005-causal-audit.md": [
+        "reports/ant-classic-005-causal-audit.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/fc8cf6337e92fbbe0fba9746671e0afd55b8149c/reports/ant-classic-005-diagnostics.md": [
+        "reports/ant-classic-005-diagnostics.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/fc8cf6337e92fbbe0fba9746671e0afd55b8149c/reports/ant-classic-005-independent-audit.md": [
+        "docs/ant-publication.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/fc8cf6337e92fbbe0fba9746671e0afd55b8149c/reports/ant-classic-005-mechanism-audit.md": [
+        "reports/ant-classic-005-mechanism-audit.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/fc8cf6337e92fbbe0fba9746671e0afd55b8149c/reports/ant-classic-005-y-shift-audit.md": [
+        "reports/ant-classic-005-y-shift-audit.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/docs/ant-publication.md": [
+        "docs/huggingface-model-card.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/docs/ant-videos.md": [
+        "docs/huggingface-model-card.md",
+        "docs/publication/model-use.md.in",
+        "docs/publication/paper-ant.md.in",
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/docs/methodology.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/docs/methodology.md#statistical-assumptions-and-rank-interpretation": [
+        "docs/huggingface-model-card.md",
+        "README.md",
+        "reports/ant-classic-005-findings.md",
+        "reports/ant-classic-005-independent-audit.md",
+        "reports/experiments.md",
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/docs/sources.md": [
+        "docs/huggingface-model-card.md",
+        "docs/publication/paper-appendix.md.in",
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/ant-classic-005-diagnostics.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/ant-classic-005-findings.md": [
+        "docs/huggingface-model-card.md",
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/ant-classic-005-independent-audit-preregistration.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/ant-classic-005-independent-audit.md": [
+        "docs/huggingface-model-card.md",
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/ant-classic-005-independent-audit/audit.json": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/ant-classic-005-mechanism-audit.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/ant-classic-005-mechanism-audit/mechanism-audit.json": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/ant-classic-005-preregistration.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/ant-classic-005-y-shift-audit.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/ant-classic-005-y-shift-audit/specificity-audit.json": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/ant-classic-005/README.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/ant-classic-005/results.json": [
+        "docs/huggingface-model-card.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/ant-publication-completion.md": [
+        "docs/huggingface-model-card.md",
+        "docs/publication/paper-appendix.md.in",
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/documentation-audit.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/experiments.md": [
+        "docs/huggingface-model-card.md",
+        "docs/publication/paper-halfcheetah.md.in",
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/fact-check-2026-10-22.md": [
+        "docs/huggingface-model-card.md",
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/fact-check-2026-10-29/kinematics-follow-up.md": [
+        "docs/huggingface-model-card.md",
+        "docs/publication/paper-appendix.md.in",
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/fact-check-2026-10-29/report.md": [
+        "docs/publication/paper-appendix.md.in",
+        "reports/ant-classic-005/report.md",
+        "reports/hc-classic-001/report.md",
+        "reports/hc-height-speed-003/report.md",
+        "reports/hc-height-speed-004/report.md",
+        "reports/hc-running-002/report.md",
+        "reports/paper.md",
+        "site/index.html"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/fact-check-2026-10-29/verification.json": [
+        "docs/publication/paper-halfcheetah.md.in",
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/hc-classic-001-diagnostics.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/hc-classic-001/README.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/hc-height-speed-003-findings.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/hc-height-speed-003/README.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/hc-height-speed-004-findings.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/hc-height-speed-004-preregistration.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/hc-height-speed-004/README.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/hc-running-002-findings.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/hc-running-002-validation-inspection.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/hc-running-002/README.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/paper.md": [
+        "docs/huggingface-model-card.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/paper.pdf": [
+        "docs/huggingface-model-card.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/reviews/audit-2026-12-05.json": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/reviews/neurips-adversarial-review-2026-12-05.md": [
+        "docs/huggingface-model-card.md",
+        "reports/paper.md",
+        "site/index.html"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/scientific-rigor-audit.md": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/scientific-rigor-audit/rigor-audit.json": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/src/rl_locomotion_steering_vectors/analysis.py": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/src/rl_locomotion_steering_vectors/analysis.py#L194": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/src/rl_locomotion_steering_vectors/experiment.py#L72": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/tests/test_analysis.py": [
+        "reports/paper.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/commit/23774522cd6fbd69a986c8a09b18b55266918372": [
+        "reports/ant-classic-005-preregistration.md",
+        "reports/hc-height-speed-004-preregistration.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/commit/6ec6a3b": [
+        "reports/documentation-audit.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/commit/6fb638125edb71625c13dc4d11130bdc4c239e98": [
+        "reports/hc-classic-001-diagnostics.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/commit/b4eb03ab3c4aa650a6fe2cf69d003a1703861fd0": [
+        "reports/documentation-audit.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/commit/bfd85a3": [
+        "reports/documentation-audit.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/commit/f58173562a6db548218903c63863688b50b4e89f": [
+        "reports/documentation-audit.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/pull/9": [
+        "reports/documentation-audit.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/tree/44e5a95d2570cff00f36059ca31b11b78edb10c0": [
+        "reports/documentation-audit.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/tree/d0cd2c07e3641531c39037223eb98e309f44c4dc": [
+        "reports/documentation-audit.md"
+      ],
+      "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/tree/main/reports": [
+        "site/index.html"
+      ],
+      "https://github.com/DLR-RM/stable-baselines3/blob/v2.4.1/stable_baselines3/sac/policies.py": [
+        "reports/documentation-audit.md"
+      ],
+      "https://github.com/DLR-RM/stable-baselines3/blob/v2.4.1/stable_baselines3/sac/policies.py#L147-L176": [
+        "docs/methodology.md",
+        "reports/ant-classic-005-causal-audit.md"
+      ],
+      "https://github.com/Farama-Foundation/Gymnasium/blob/v1.0.0/gymnasium/envs/mujoco/ant_v5.py": [
+        "docs/methodology.md",
+        "docs/publication/independent.md.in",
+        "docs/sources.md",
+        "reports/ant-classic-005-diagnostics.md",
+        "reports/ant-classic-005-independent-audit.md",
+        "reports/documentation-audit.md",
+        "reports/paper.md"
+      ],
+      "https://github.com/Farama-Foundation/Gymnasium/blob/v1.0.0/gymnasium/envs/mujoco/ant_v5.py#L230-L393": [
+        "reports/ant-classic-005-causal-audit.md"
+      ],
+      "https://github.com/Farama-Foundation/Gymnasium/blob/v1.0.0/gymnasium/envs/mujoco/ant_v5.py#L337-L371": [
+        "docs/methodology.md"
+      ],
+      "https://github.com/Farama-Foundation/Gymnasium/blob/v1.0.0/gymnasium/envs/mujoco/assets/half_cheetah.xml": [
+        "reports/hc-running-002-validation-inspection.md"
+      ],
+      "https://github.com/Farama-Foundation/Gymnasium/blob/v1.0.0/gymnasium/envs/mujoco/half_cheetah_v5.py": [
+        "docs/sources.md",
+        "reports/documentation-audit.md",
+        "reports/hc-classic-001-diagnostics.md",
+        "reports/hc-running-002/report.md",
+        "reports/paper.md"
+      ],
+      "https://github.com/Farama-Foundation/minari-dataset-generation-scripts/blob/e74f9d0524c6df014c5a9985d0804001b9ce40dc/scripts/mujoco/train.py#L135-L173": [
+        "docs/huggingface-model-card.md",
+        "docs/sources.md"
+      ],
+      "https://github.com/Farama-Foundation/minari-dataset-generation-scripts/blob/e74f9d0524c6df014c5a9985d0804001b9ce40dc/scripts/mujoco/upload_model.py#L23-L47": [
+        "docs/huggingface-model-card.md",
+        "docs/sources.md"
+      ],
+      "https://github.com/Stable-Baselines-Team/stable-baselines3-contrib/blob/v2.4.0/sb3_contrib/tqc/policies.py": [
+        "reports/documentation-audit.md"
+      ],
+      "https://github.com/Stable-Baselines-Team/stable-baselines3-contrib/blob/v2.4.0/sb3_contrib/tqc/policies.py#L146": [
+        "docs/pgs-adaptation.md"
+      ],
+      "https://github.com/Stable-Baselines-Team/stable-baselines3-contrib/blob/v2.4.0/sb3_contrib/tqc/policies.py#L146-L175": [
+        "docs/methodology.md"
+      ],
+      "https://github.com/Xmaster6y/policy-gradient-steering/blob/8b733320735751e21ed0f95a39ad2b62706d247f/src/policy_gradient_steering/football/core.py#L1146": [
+        "docs/pgs-adaptation.md"
+      ],
+      "https://github.com/Xmaster6y/policy-gradient-steering/blob/8b733320735751e21ed0f95a39ad2b62706d247f/src/policy_gradient_steering/football/core.py#L611": [
+        "docs/pgs-adaptation.md"
+      ],
+      "https://github.com/Xmaster6y/policy-gradient-steering/blob/8b733320735751e21ed0f95a39ad2b62706d247f/src/policy_gradient_steering/gridworld/core.py#L784": [
+        "docs/pgs-adaptation.md"
+      ],
+      "https://github.com/Xmaster6y/policy-gradient-steering/tree/8b733320735751e21ed0f95a39ad2b62706d247f": [
+        "docs/pgs-adaptation.md"
+      ],
+      "https://github.com/davidbau/baukit": [
+        "README.md"
+      ],
+      "https://github.com/davidbau/baukit/blob/9d51abd51ebf29769aecc38c4cbef459b731a36e/baukit/nethook.py": [
+        "docs/pgs-adaptation.md",
+        "docs/sources.md",
+        "README.md",
+        "reports/ant-classic-005/report.md",
+        "reports/documentation-audit.md",
+        "reports/hc-classic-001/report.md",
+        "reports/hc-height-speed-003/report.md",
+        "reports/hc-height-speed-003-findings.md",
+        "reports/hc-height-speed-004/report.md",
+        "reports/hc-height-speed-004-findings.md",
+        "reports/hc-height-speed-004-preregistration.md",
+        "reports/hc-running-002/report.md",
+        "reports/hc-running-002-findings.md",
+        "reports/paper.md"
+      ],
+      "https://github.com/davidbau/baukit/blob/9d51abd51ebf29769aecc38c4cbef459b731a36e/baukit/nethook.py#L50-L108": [
+        "docs/methodology.md"
+      ],
+      "https://github.com/davidbau/baukit/blob/9d51abd51ebf29769aecc38c4cbef459b731a36e/baukit/nethook.py#L65-L101": [
+        "reports/ant-classic-005-causal-audit.md"
+      ],
+      "https://github.com/davidbau/baukit/blob/9d51abd51ebf29769aecc38c4cbef459b731a36e/setup.cfg": [
+        "docs/sources.md"
+      ],
+      "https://github.com/davidbau/baukit/commit/9d51abd51ebf29769aecc38c4cbef459b731a36e": [
+        "docs/sources.md"
+      ],
+      "https://github.com/google-deepmind/mujoco/blob/3.1.5/src/render/render_gl3.c": [
+        "reports/documentation-audit.md"
+      ],
+      "https://github.com/google-deepmind/mujoco/blob/3.1.5/src/render/render_gl3.c#L105-L143": [
+        "docs/ant-videos.md"
+      ],
+      "https://github.com/ndif-team/nnsight/blob/87f4dadaae254c6d36e8820cc83a251623b8dda7/LICENSE": [
+        "docs/sources.md"
+      ],
+      "https://github.com/ndif-team/nnsight/blob/87f4dadaae254c6d36e8820cc83a251623b8dda7/docs/usage/edit.md": [
+        "docs/sources.md"
+      ],
+      "https://github.com/ndif-team/nnsight/blob/87f4dadaae254c6d36e8820cc83a251623b8dda7/src/nnsight/__init__.py#L178-L205": [
+        "docs/sources.md"
+      ],
+      "https://github.com/openai/spinningup/blob/master/docs/spinningup/rl_intro3.rst": [
+        "docs/pgs-adaptation.md"
+      ],
+      "https://github.com/stanfordnlp/pyvene/blob/9e333904dcf9e597ca76170010d17f4d4580de8d/LICENSE": [
+        "docs/sources.md"
+      ],
+      "https://github.com/stanfordnlp/pyvene/blob/9e333904dcf9e597ca76170010d17f4d4580de8d/pyvene/models/interventions.py": [
+        "docs/sources.md"
+      ],
+      "https://github.com/stanfordnlp/pyvene/tree/9e333904dcf9e597ca76170010d17f4d4580de8d": [
+        "docs/sources.md"
+      ],
+      "https://github.com/steering-vectors/steering-vectors/blob/5459bd1287be642ec75a4ab000dc833262bcb7f4/LICENSE": [
+        "docs/sources.md"
+      ],
+      "https://github.com/steering-vectors/steering-vectors/blob/5459bd1287be642ec75a4ab000dc833262bcb7f4/steering_vectors/steering_vector.py#L188-L212": [
+        "docs/sources.md"
+      ],
+      "https://github.com/steering-vectors/steering-vectors/blob/5459bd1287be642ec75a4ab000dc833262bcb7f4/steering_vectors/steering_vector.py#L99-L107": [
+        "docs/sources.md"
+      ],
+      "https://github.com/steering-vectors/steering-vectors/blob/5459bd1287be642ec75a4ab000dc833262bcb7f4/steering_vectors/train_steering_vector.py": [
+        "docs/sources.md"
+      ],
+      "https://github.com/steering-vectors/steering-vectors/tree/5459bd1287be642ec75a4ab000dc833262bcb7f4": [
+        "docs/sources.md"
+      ],
+      "https://github.com/user-attachments/assets/17286e19-c5a2-4ab9-96ab-f50444d494ca": [
+        "docs/ant-videos.md",
+        "docs/huggingface-model-card.md",
+        "README.md",
+        "reports/ant-classic-005/README.md"
+      ],
+      "https://github.com/user-attachments/assets/676ef6c8-ade4-4f85-a0b7-01d7fcdb86c9": [
+        "docs/ant-videos.md",
+        "docs/huggingface-model-card.md",
+        "README.md",
+        "reports/ant-classic-005/README.md"
+      ],
+      "https://github.com/user-attachments/assets/9e0719a6-c15b-474e-b74e-3c5e70954e2a": [
+        "docs/ant-videos.md",
+        "docs/huggingface-model-card.md",
+        "README.md",
+        "reports/ant-classic-005/README.md"
+      ],
+      "https://gymnasium.farama.org/": [
+        "README.md"
+      ],
+      "https://gymnasium.farama.org/environments/mujoco/ant/": [
+        "docs/sources.md",
+        "reports/ant-classic-005-preregistration.md",
+        "reports/paper.md",
+        "reports/scientific-rigor-audit.md"
+      ],
+      "https://gymnasium.farama.org/environments/mujoco/half_cheetah/": [
+        "docs/sources.md",
+        "reports/paper.md",
+        "reports/scientific-rigor-audit.md"
+      ],
+      "https://gymnasium.farama.org/environments/mujoco/half_cheetah/#episode-end": [
+        "docs/sources.md",
+        "reports/hc-height-speed-003-findings.md",
+        "reports/hc-height-speed-004-findings.md",
+        "reports/hc-running-002-findings.md"
+      ],
+      "https://huggingface.co/BurnyCoder/rl-locomotion-steering-vectors": [
+        "README.md"
+      ],
+      "https://huggingface.co/BurnyCoder/rl-locomotion-steering-vectors/blob/1cd00cfcce13bcb86f1c370a71889ce6d34c278e/experiments/ant-classic-005/vectors.npz": [
+        "docs/huggingface-model-card.md",
+        "docs/publication/model-use.md.in",
+        "reports/ant-classic-005/README.md"
+      ],
+      "https://huggingface.co/BurnyCoder/rl-locomotion-steering-vectors/commit/31987a0337761b098f9ff41ff062d5ce58be47f7": [
+        "reports/fact-check-2026-10-22.md"
+      ],
+      "https://huggingface.co/BurnyCoder/rl-locomotion-steering-vectors/commit/9fa4bb97ef2ad7cc50d2888146c68407bc850d7c": [
+        "reports/experiments.md",
+        "reports/paper.md"
+      ],
+      "https://huggingface.co/BurnyCoder/rl-locomotion-steering-vectors/resolve/865e68e9bf9eadc8b4efc20873e98f2d70e5e45a/experiments/ant-classic-005/videos/fixed-camera/lateral__-0.1000/seed-510000-preliminary-fixed-camera-paired.mp4": [
+        "docs/huggingface-model-card.md"
+      ],
+      "https://huggingface.co/BurnyCoder/rl-locomotion-steering-vectors/resolve/main/paper/paper.pdf": [
+        "docs/huggingface-model-card.md"
+      ],
+      "https://huggingface.co/BurnyCoder/rl-locomotion-steering-vectors/tree/1cd00cfcce13bcb86f1c370a71889ce6d34c278e/experiments/ant-classic-005": [
+        "docs/huggingface-model-card.md",
+        "docs/publication/model-use.md.in",
+        "reports/ant-classic-005/README.md",
+        "reports/documentation-audit.md"
+      ],
+      "https://huggingface.co/BurnyCoder/rl-locomotion-steering-vectors/tree/238bd2d9eba45fc1e69588f2beb2bbf15450f7b9/experiments/hc-height-speed-003": [
+        "reports/experiments.md",
+        "reports/hc-height-speed-003/README.md",
+        "reports/hc-height-speed-003-findings.md"
+      ],
+      "https://huggingface.co/BurnyCoder/rl-locomotion-steering-vectors/tree/76b99109e5c13a0d39064c866aa7c46efe16f26c": [
+        "reports/documentation-audit.md"
+      ],
+      "https://huggingface.co/BurnyCoder/rl-locomotion-steering-vectors/tree/865e68e9bf9eadc8b4efc20873e98f2d70e5e45a/experiments/ant-classic-005": [
+        "docs/ant-videos.md"
+      ],
+      "https://huggingface.co/BurnyCoder/rl-locomotion-steering-vectors/tree/865e68e9bf9eadc8b4efc20873e98f2d70e5e45a/experiments/ant-classic-005/videos": [
+        "reports/ant-classic-005/README.md"
+      ],
+      "https://huggingface.co/BurnyCoder/rl-locomotion-steering-vectors/tree/9fa4bb97ef2ad7cc50d2888146c68407bc850d7c/experiments/hc-running-002": [
+        "reports/hc-running-002/README.md"
+      ],
+      "https://huggingface.co/BurnyCoder/rl-locomotion-steering-vectors/tree/d4d4e76cc3e9f5408bc348c9c85ba714b818b55b/experiments/hc-height-speed-003": [
+        "reports/documentation-audit.md",
+        "reports/experiments.md",
+        "reports/hc-height-speed-003/README.md",
+        "reports/hc-height-speed-003-findings.md",
+        "reports/paper.md"
+      ],
+      "https://huggingface.co/BurnyCoder/rl-locomotion-steering-vectors/tree/dc0748d926dd9e9b038d14741ccada3d2f123673/experiments/hc-height-speed-004": [
+        "reports/documentation-audit.md",
+        "reports/experiments.md",
+        "reports/hc-height-speed-004/README.md",
+        "reports/hc-height-speed-004-findings.md",
+        "reports/paper.md"
+      ],
+      "https://huggingface.co/api/models/farama-minari/Ant-v5-SAC-medium/revision/de5978d34b0118341df2b0a30232c5d2bfcb148e": [
+        "docs/sources.md"
+      ],
+      "https://huggingface.co/collections/BurnyCoder/ant-locomotion-steering-evidence-6ae2900bb110a4be69bbfb0b": [
+        "docs/huggingface-model-card.md"
+      ],
+      "https://huggingface.co/docs/hub/model-cards#specifying-a-base-model": [
+        "docs/huggingface-model-card.md",
+        "reports/fact-check-2026-10-29/report.md"
+      ],
+      "https://huggingface.co/docs/huggingface_hub/": [
+        "README.md"
+      ],
+      "https://huggingface.co/docs/huggingface_hub/guides/cli": [
+        "docs/ant-videos.md"
+      ],
+      "https://huggingface.co/docs/huggingface_hub/guides/cli#hf-download": [
+        "reports/documentation-audit.md"
+      ],
+      "https://huggingface.co/docs/huggingface_hub/package_reference/hf_api#huggingface_hub.HfApi.model_info": [
+        "docs/sources.md"
+      ],
+      "https://huggingface.co/farama-minari/Ant-v5-SAC-medium": [
+        "docs/ant-publication.md",
+        "reports/ant-classic-005-preregistration.md"
+      ],
+      "https://huggingface.co/farama-minari/Ant-v5-SAC-medium/blob/de5978d34b0118341df2b0a30232c5d2bfcb148e/README.md": [
+        "reports/ant-classic-005-causal-audit.md"
+      ],
+      "https://huggingface.co/farama-minari/Ant-v5-SAC-medium/tree/de5978d34b0118341df2b0a30232c5d2bfcb148e": [
+        "docs/huggingface-model-card.md",
+        "docs/methodology.md",
+        "docs/sources.md",
+        "README.md",
+        "reports/ant-classic-005-findings.md",
+        "reports/documentation-audit.md",
+        "reports/paper.md"
+      ],
+      "https://huggingface.co/farama-minari/Ant-v5-SAC-medium/tree/{{checkpoint_revision}}": [
+        "docs/publication/findings.md.in",
+        "docs/publication/model-use.md.in"
+      ],
+      "https://huggingface.co/farama-minari/HalfCheetah-v5-TQC-medium": [
+        "reports/hc-running-002-findings.md"
+      ],
+      "https://huggingface.co/farama-minari/HalfCheetah-v5-TQC-medium/tree/b4ce04da6f246f06ae4c4258b8ab39624e6600b4": [
+        "docs/huggingface-model-card.md",
+        "docs/methodology.md",
+        "docs/sources.md",
+        "README.md",
+        "reports/documentation-audit.md",
+        "reports/hc-height-speed-003-findings.md",
+        "reports/hc-height-speed-004-findings.md",
+        "reports/paper.md"
+      ],
+      "https://imageio.readthedocs.io/en/stable/examples.html": [
+        "docs/sources.md"
+      ],
+      "https://imaging.mrc-cbu.cam.ac.uk/statswiki/FAQ/power/onesamp": [
+        "docs/sources.md"
+      ],
+      "https://jmlr.csail.mit.edu/papers/volume11/cawley10a/cawley10a.pdf": [
+        "docs/sources.md",
+        "reports/scientific-rigor-audit.md"
+      ],
+      "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.plot.html": [
+        "docs/sources.md"
+      ],
+      "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.savefig.html": [
+        "docs/sources.md"
+      ],
+      "https://matplotlib.org/stable/users/index.html": [
+        "reports/ant-classic-005/report.md",
+        "reports/hc-classic-001/report.md",
+        "reports/hc-height-speed-003/report.md",
+        "reports/hc-height-speed-004/report.md",
+        "reports/hc-running-002/report.md"
+      ],
+      "https://minari.farama.org/datasets/mujoco/ant/medium-v0/": [
+        "docs/sources.md"
+      ],
+      "https://minari.farama.org/datasets/mujoco/halfcheetah/medium-v0/": [
+        "docs/sources.md"
+      ],
+      "https://mujoco.readthedocs.io/en/3.1.5/APIreference/APIfunctions.html#mj-getstate": [
+        "docs/sources.md"
+      ],
+      "https://mujoco.readthedocs.io/en/3.1.5/APIreference/APIfunctions.html#mj-objectvelocity": [
+        "docs/sources.md"
+      ],
+      "https://mujoco.readthedocs.io/en/3.1.5/APIreference/APIfunctions.html#mjv-connector": [
+        "docs/sources.md"
+      ],
+      "https://mujoco.readthedocs.io/en/3.1.5/APIreference/APItypes.html": [
+        "docs/sources.md"
+      ],
+      "https://mujoco.readthedocs.io/en/3.1.5/APIreference/APItypes.html#mjcontact": [
+        "reports/hc-running-002-validation-inspection.md"
+      ],
+      "https://mujoco.readthedocs.io/en/3.1.5/computation/index.html": [
+        "docs/sources.md"
+      ],
+      "https://mujoco.readthedocs.io/en/3.1.5/computation/index.html#state": [
+        "reports/ant-classic-005-causal-audit.md"
+      ],
+      "https://mujoco.readthedocs.io/en/3.1.5/overview.html#floating-objects": [
+        "docs/sources.md",
+        "reports/fact-check-2026-10-22.md"
+      ],
+      "https://mujoco.readthedocs.io/en/3.1.5/python.html": [
+        "README.md"
+      ],
+      "https://mujoco.readthedocs.io/en/3.1.5/python.html#rendering": [
+        "docs/ant-videos.md",
+        "docs/sources.md",
+        "reports/ant-classic-005-causal-audit.md"
+      ],
+      "https://nnsight.net/getting-started/quickstart/": [
+        "docs/sources.md"
+      ],
+      "https://numpy.org/doc/1.26/reference/generated/numpy.arctan2.html": [
+        "docs/methodology.md"
+      ],
+      "https://numpy.org/doc/1.26/reference/generated/numpy.array_equal.html": [
+        "docs/sources.md"
+      ],
+      "https://numpy.org/doc/1.26/reference/generated/numpy.linalg.matrix_rank.html": [
+        "docs/sources.md",
+        "reports/scientific-rigor-audit.md"
+      ],
+      "https://numpy.org/doc/1.26/reference/generated/numpy.mean.html": [
+        "docs/sources.md"
+      ],
+      "https://numpy.org/doc/1.26/reference/generated/numpy.median.html": [
+        "docs/sources.md"
+      ],
+      "https://numpy.org/doc/1.26/reference/generated/numpy.ndarray.tobytes.html": [
+        "docs/sources.md"
+      ],
+      "https://numpy.org/doc/1.26/reference/generated/numpy.polyfit.html": [
+        "docs/methodology.md"
+      ],
+      "https://numpy.org/doc/1.26/reference/generated/numpy.quantile.html": [
+        "docs/sources.md",
+        "reports/documentation-audit.md"
+      ],
+      "https://numpy.org/doc/1.26/reference/generated/numpy.savez_compressed.html": [
+        "docs/sources.md"
+      ],
+      "https://numpy.org/doc/1.26/reference/generated/numpy.unwrap.html": [
+        "docs/sources.md"
+      ],
+      "https://numpy.org/doc/1.26/reference/random/generator.html": [
+        "docs/sources.md",
+        "reports/documentation-audit.md"
+      ],
+      "https://pillow.readthedocs.io/en/stable/reference/ImageDraw.html": [
+        "docs/sources.md"
+      ],
+      "https://pytorch.org/": [
+        "README.md"
+      ],
+      "https://sb3-contrib.readthedocs.io/en/v2.4.0/modules/tqc.html": [
+        "docs/sources.md",
+        "README.md",
+        "reports/paper.md"
+      ],
+      "https://stable-baselines3.readthedocs.io/en/v2.4.1/": [
+        "README.md"
+      ],
+      "https://stable-baselines3.readthedocs.io/en/v2.4.1/_modules/stable_baselines3/common/base_class.html#BaseAlgorithm.load": [
+        "reports/hc-running-002-findings.md",
+        "reports/paper.md"
+      ],
+      "https://stable-baselines3.readthedocs.io/en/v2.4.1/_modules/stable_baselines3/common/distributions.html#SquashedDiagGaussianDistribution": [
+        "docs/pgs-adaptation.md"
+      ],
+      "https://stable-baselines3.readthedocs.io/en/v2.4.1/guide/save_format.html": [
+        "docs/usage.md"
+      ],
+      "https://stable-baselines3.readthedocs.io/en/v2.4.1/modules/sac.html": [
+        "docs/sources.md",
+        "reports/paper.md"
+      ],
+      "https://turntrout.com/top-right-steering-vector": [
+        "docs/publication/findings.md.in",
+        "docs/publication/independent.md.in",
+        "docs/publication/paper-ant.md.in",
+        "docs/sources.md",
+        "reports/ant-classic-005-findings.md",
+        "reports/ant-classic-005-independent-audit.md",
+        "reports/paper.md"
+      ],
+      "https://turntrout.com/understanding-and-controlling-a-maze-solving-policy-network": [
+        "docs/sources.md"
+      ],
+      "https://ut-austin-rpl.github.io/amago/_modules/amago/envs/builtin/half_cheetah_v4_vel.html": [
+        "docs/sources.md"
+      ],
+      "https://www.jstor.org/stable/4615733": [
+        "docs/publication/independent.md.in",
+        "docs/sources.md",
+        "reports/ant-classic-005-independent-audit.md"
+      ]
+    }
+  }
+}

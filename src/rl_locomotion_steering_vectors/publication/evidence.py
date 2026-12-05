@@ -209,7 +209,9 @@ def build_evidence(root: Path, verified: dict, *, output_root: Path | None = Non
                     if not np.isclose(actual, value, atol=1e-12, rtol=1e-10):
                         raise ValueError(f"Saved metric disagrees with raw evidence: {cohort_id}/{name}/{key}")
             parts = fresh["directions"].get(vector) if cohort_id == "fresh_audit" else None
-            if parts:
+            if cohort_id == "fresh_audit" and vector == "perceived_heading":
+                parts = {"odd": fresh["M2"]["odd"]["mean"], "even": fresh["M2"]["even_mean"]}
+            if parts and vector in fresh["directions"]:
                 arm = 0 if float(strength) < 0 else 1
                 stored_arm = parts["minus_arm" if arm == 0 else "plus_arm"]
                 if not np.isclose(effect["mean"], stored_arm, atol=1e-12, rtol=1e-10) or metrics["failures"] != parts["failures"][arm]:
@@ -242,6 +244,30 @@ def build_evidence(root: Path, verified: dict, *, output_root: Path | None = Non
             fresh_clipping = _contact_clipping(baseline, warmup)
     fitting = _load_condition(root, root / "runs/ant-classic-005/episodes/fit/baseline", manifest["seed_splits"]["fit"], registered, observations=True)
     selected = next(item for item in selection["conditions"] if item["vector"] == "lateral" and item["role"] == "candidate")
+    review_path = root / "reports/reviews/audit-2026-12-05.json"
+    review_data = json.loads(review_path.read_text(encoding="utf-8")) if review_path.is_file() else None
+    limitations = [
+        "One frozen checkpoint; no evidence of training-seed or real-robot generalization",
+        "Heading-related evidence; exact equivalence/unique mediation unestablished; lateral-label specificity is unsupported",
+    ]
+    if review_data is not None:
+        # Format review bounds directly from saved audit JSON rather than hand-typed prose constants.
+        manifold = review_data["live"]["activation_manifold"]
+        p2_frag = review_data["raw"]["fresh_audit"]["p2_fragility"]
+        shuf_even = review_data["raw"]["fresh_audit"]["shuffled_even_summary"]
+        limitations.append(
+            f"On-manifold vs. isotropic null confound (top-50 PC energy "
+            f"{manifold['named_vectors']['lateral']['pc_energy']['50'] * 100:.1f}% vs. "
+            f"{manifold['random_group']['pc50_mean'] * 100:.1f}%); P2 rank {p2_frag['observed_rank']:.2f} has "
+            f"{p2_frag['prob_gt_threshold'] * 100:.1f}% bootstrap exceedance and ITT rank "
+            f"{review_data['raw']['fresh_audit']['p2_itt_rank']:.2f}; shuffled-19 even drift is "
+            f"{shuf_even['mean']:+.3f} m/s [{shuf_even['two_way_ci95'][0]:+.3f}, {shuf_even['two_way_ci95'][1]:+.3f}]"
+        )
+    limitations.extend([
+        "Original confirmation_failed is retained; later audit resets do not complete formal replication",
+        "Fresh audit consumed the convention-reserved application cohort",
+        "Additional publication intervals are descriptive and unadjusted; no new selection or simulation",
+    ])
     metadata = {
         "title": "Ant world-Y velocity steering", "status": original["status"],
         "coordinate": "world-Y ground-plane velocity (m/s)",
@@ -252,16 +278,11 @@ def build_evidence(root: Path, verified: dict, *, output_root: Path | None = Non
             "At endpoint t each displayed reward is the mean of the preceding block of up to 10 transitions; t=0 has no reward. "
             "Positions integrate original saved velocities at block endpoints. Curves stop at the recorded episode end; total_return sums all original rewards."
         ),
-        "limitations": [
-            "One frozen checkpoint; no evidence of training-seed or real-robot generalization",
-            "Heading-related evidence; exact equivalence/unique mediation unestablished; lateral-label specificity is unsupported",
-            "Original confirmation_failed is retained; later audit resets do not complete formal replication",
-            "Fresh audit consumed the convention-reserved application cohort",
-            "Additional publication intervals are descriptive and unadjusted; no new selection or simulation",
-        ],
+        "limitations": limitations,
         "source_links": [
             {"label": "Original numerical results", "url": REPO_URL + "/blob/main/reports/ant-classic-005/results.json"},
             {"label": "Independent audit and preregistration", "url": REPO_URL + "/blob/main/reports/ant-classic-005-independent-audit.md"},
+            {"label": "Independent 2026-12-05 NeurIPS-style adversarial review", "url": REPO_URL + "/blob/main/reports/reviews/neurips-adversarial-review-2026-12-05.md"},
             {"label": "Pinned steering vectors", "url": "https://huggingface.co/BurnyCoder/rl-locomotion-steering-vectors/blob/1cd00cfcce13bcb86f1c370a71889ce6d34c278e/experiments/ant-classic-005/vectors.npz"},
             {"label": "Fixed-camera paired video", "url": "https://github.com/user-attachments/assets/9e0719a6-c15b-474e-b74e-3c5e70954e2a"},
         ],
@@ -274,6 +295,33 @@ def build_evidence(root: Path, verified: dict, *, output_root: Path | None = Non
         "audit": audit, "fresh_audit": fresh, "directions": directions,
         "original_results": original, "original_manifest": manifest, "selection": selection,
     }
+    if review_data is not None:
+        # Retain compact verified summary fields from the independent 2026-12-05 audit without bloating site JSON.
+        evidence["independent_review"] = {
+            "audit_date": review_data["audit_date"],
+            "confirmation_itt": {
+                "y_velocity_itt_mean": review_data["raw"]["ant_confirmation"]["lateral__-0.1000"]["y_velocity_itt_mean"],
+                "y_velocity_itt_ci95": review_data["raw"]["ant_confirmation"]["lateral__-0.1000"]["y_velocity_itt_ci95"],
+                "x_distance_retention_pct": review_data["raw"]["ant_confirmation"]["lateral__-0.1000"]["x_distance_retention_pct"],
+            },
+            "p2_fragility": review_data["raw"]["fresh_audit"]["p2_fragility"],
+            "p2_itt_rank": review_data["raw"]["fresh_audit"]["p2_itt_rank"],
+            "p2_matched_horizon_rank": review_data["raw"]["fresh_audit"]["p2_matched_horizon_rank"],
+            "clean_randoms_le2_fail_count": review_data["raw"]["fresh_audit"]["clean_randoms_le2_fail_count"],
+            "clean_randoms_beating_lateral": review_data["raw"]["fresh_audit"]["clean_randoms_beating_lateral"],
+            "clean_shuffles_le2_fail_count": review_data["raw"]["fresh_audit"]["clean_shuffles_le2_fail_count"],
+            "clean_shuffles_beating_lateral": review_data["raw"]["fresh_audit"]["clean_shuffles_beating_lateral"],
+            "random_even_summary": review_data["raw"]["fresh_audit"]["random_even_summary"],
+            "shuffled_even_summary": review_data["raw"]["fresh_audit"]["shuffled_even_summary"],
+            "baseline_gait_asymmetry": review_data["live"]["baseline_gait_asymmetry"],
+            "unclipped_wrench_h1": review_data["live"]["unclipped_wrench_h1"],
+            "unclipped_wrench_action": review_data["live"]["unclipped_wrench_action"],
+            "action_bias_check": review_data["live"]["action_bias_check"],
+            "jacobian_decomposition": review_data["live"]["jacobian_decomposition"],
+            "feature_gradients": review_data["live"]["feature_gradients"],
+            "activation_manifold": review_data["live"]["activation_manifold"],
+            "multi_axis_ols": review_data["live"]["multi_axis_ols"],
+        }
     evidence["fitting"].update(contact_wrench_clipping=_contact_clipping(fitting, warmup), fresh_baseline_contact_wrench_clipping=fresh_clipping)
     evidence["metadata"]["source_links"].append({"label": "Pinned upstream Ant checkpoint", "url": "https://huggingface.co/farama-minari/Ant-v5-SAC-medium/tree/" + manifest["provenance"]["revision"]})
     if verified["revision"]:

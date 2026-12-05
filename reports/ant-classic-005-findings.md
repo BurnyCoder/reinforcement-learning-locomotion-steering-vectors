@@ -59,9 +59,11 @@ Projection ablations and the observation intervention support a heading-related 
 | fitting | 8444 | 53409 | 15.81% |
 | audit baseline | 2801 | 18000 | 15.56% |
 
-The clipping count is a new descriptive reduction of existing observations, not a fresh experiment. It does not estimate the clipping discrepancy's causal contribution. See the [generated independent-audit report](ant-classic-005-independent-audit.md) for ablations, alternative estimands, negative evidence and historical checks.
+The clipping count is a new descriptive reduction of existing observations, not a fresh experiment. An independent 2026-12-05 live-policy/MuJoCo audit further quantifies the exact `clip(R f)` vs. `clip(R clip(f))` difference across 9,000 post-onset audit baseline states: **1,400 (15.56%)** states differ, shifting mean relative `h1` displacement by **14.93%** and action displacement by **11.38%** (mean shift direction cosine 0.9971 / 0.9985). The same audit verifies zero replay/hook/reward-hacking defects and preserves the confirmation effect under fixed-horizon ITT (+0.387 m/s [0.270, 0.475]; 97.50% X-distance retention), while showing an on-manifold vs. isotropic null confound (92.97% vs. 19.31% top-50 PC energy; participation ratio 12.63/256), `P2` bootstrap fragility (48.66% > 0.05; ITT rank 0.06), positive on-manifold shuffled even drift (+0.092 m/s [0.022, 0.166]), closed-loop sign inversion, opposing quaternion/velocity sensitivities (cosine -0.524; multi-axis OLS LOO-R² 0.599 on shuffles vs. -0.012 on randoms), Jensen shrinkage (1.55×), and 46.84% post-ReLU negativity under `-0.1 * lateral`. See the [generated independent-audit report](ant-classic-005-independent-audit.md) and [2026-12-05 adversarial review](reviews/neurips-adversarial-review-2026-12-05.md) for full details.
 
 ![Mechanism ablations on the separate audit cohort.](ant-publication/figures/ablations.png)
+
+![Mechanistic and statistical diagnostics from the 2026-12-05 independent audit.](ant-publication/figures/mechanistic-audit.png)
 
 ![Evaluation reward from observed episode segments; no training curve is inferred.](ant-publication/figures/reward.png)
 
