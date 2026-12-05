@@ -1,5 +1,17 @@
 # RL locomotion steering vectors
 
+LLMs are increasingly trained using reinforcement learning (RL) from verifiable rewards instead of imitating human data, and that trend will continue.
+
+RL has potential to teach the model concepts and behaviors that no human thought about about before.
+
+How do we reverse engineer those? This might be important for future superhuman RL agents in coding, math, cybersecurity, robotics, etc.
+
+Here we do mechanistic interpretability and steering of models trained via reinforcement learning without any human data from just rewards.
+
+Starting with the simplest locomotion agents using the simplest methods.
+
+Here we find and add a steering vectors to policy's hidden activations to produce changes in behavior, such as sideways velocity. We collect unsteered rollouts, extract contrasting activation means, select intervention strengths on validation episodes, and check them on fresh paired episodes. We use Python + uv, PyTorch + Torchvision, Stable-Baselines3, Gymnasium + MuJoCo, Hugging Face Hub, NumPy, SciPy.
+
 Can a small change inside a frozen reinforcement-learning policy change how it moves, without retraining it? This project extracts a direction from contrasting hidden activations in unsteered rollouts, adds that direction during inference, and tests locomotion against baselines and controls. It uses **no behavioral cloning** and never updates the evaluated policy's weights.
 
 The method adapts [contrastive activation addition](https://arxiv.org/abs/2312.06681) to continuous control, building on [earlier interventions in RL maze policies](https://arxiv.org/abs/2310.08043). The contribution is a reproducible locomotion experiment and its evidence, not the invention of activation steering. The Python pipeline combines PyTorch, Stable-Baselines3, Baukit, Gymnasium and MuJoCo with saved-data reporting and an interactive evidence explorer. [Sources and adaptation boundaries](docs/sources.md).
