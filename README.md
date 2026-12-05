@@ -2,7 +2,7 @@
 
 LLMs are increasingly trained using reinforcement learning (RL) from verifiable rewards instead of imitating human data, and that trend will continue.
 
-RL has potential to teach the model concepts and behaviors that no human thought about about before.
+RL has potential to teach the model concepts and behaviors that no human thought about before.
 
 How do we reverse engineer those? This might be important for future superhuman RL agents in coding, math, cybersecurity, robotics, etc.
 
@@ -10,7 +10,9 @@ Here we do mechanistic interpretability and steering of models trained via reinf
 
 Starting with the simplest locomotion agents using the simplest methods.
 
-Here we find and add a steering vectors to policy's hidden activations to produce changes in behavior, such as sideways velocity. We collect unsteered rollouts, extract contrasting activation means, select intervention strengths on validation episodes, and check them on fresh paired episodes. We use Python + uv, PyTorch + Torchvision, Stable-Baselines3, Gymnasium + MuJoCo, Hugging Face Hub, NumPy, SciPy.
+Here we find and add steering vectors to the policy's hidden activations to produce changes in behavior, such as sideways velocity. 
+
+We collect unsteered rollouts, extract contrasting activation means, select intervention strengths on validation episodes, and check them on fresh paired episodes. We use Python + uv, PyTorch + Torchvision, Stable-Baselines3, Gymnasium + MuJoCo, Hugging Face Hub, NumPy, SciPy.
 
 Can a small change inside a frozen reinforcement-learning policy change how it moves, without retraining it? This project extracts a direction from contrasting hidden activations in unsteered rollouts, adds that direction during inference, and tests locomotion against baselines and controls. It uses **no behavioral cloning** and never updates the evaluated policy's weights.
 
