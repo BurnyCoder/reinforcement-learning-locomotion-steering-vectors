@@ -1,0 +1,22 @@
+2026-12-05 18:47:08,437Z INFO Independent audit started; log_dir=C:\Users\Happy\Documents\projects\rl-locomotion-steering-vectors\reports\reviews\logs
+2026-12-05 18:47:08,438Z INFO Starting independent raw data audit (Ant 005, fresh audit, HalfCheetah 001-004)
+2026-12-05 18:47:29,665Z INFO Starting independent live frozen-policy, hook, and MuJoCo physics audit
+2026-12-05 18:47:29,714Z INFO Preparing ant revision=de5978d34b0118341df2b0a30232c5d2bfcb148e
+2026-12-05 18:47:30,093Z INFO Prepared ant sha256=dea0e6dbb847776ac9e91dc8b7df5ba975742924eb55831d2da08a0abc786ca2 actor=Sequential(
+  (0): Linear(in_features=105, out_features=256, bias=True)
+  (1): ReLU()
+  (2): Linear(in_features=256, out_features=256, bias=True)
+  (3): ReLU()
+)
+2026-12-05 18:47:31,991Z INFO Episode model=ant seed=510000 alpha=0 deterministic=True length=1000 return=6177.625 terminated=False
+2026-12-05 18:47:33,733Z INFO Episode model=ant seed=510000 alpha=-0.1 deterministic=True length=1000 return=6146.010 terminated=False
+2026-12-05 18:47:35,407Z INFO Episode model=ant seed=520000 alpha=0 deterministic=True length=1000 return=6376.925 terminated=False
+2026-12-05 18:47:37,104Z INFO Episode model=ant seed=520000 alpha=-0.1 deterministic=True length=1000 return=6060.369 terminated=False
+2026-12-05 18:47:38,777Z INFO Episode model=ant seed=520010 alpha=0 deterministic=True length=1000 return=6133.977 terminated=False
+2026-12-05 18:47:39,178Z INFO Episode model=ant seed=520010 alpha=-0.1 deterministic=True length=193 return=844.685 terminated=True
+2026-12-05 18:47:39,255Z INFO Episode model=ant seed=520025 alpha=0 deterministic=True length=34 return=86.854 terminated=True
+2026-12-05 18:47:39,336Z INFO Episode model=ant seed=520025 alpha=-0.1 deterministic=True length=34 return=86.854 terminated=True
+2026-12-05 18:47:54,883Z INFO Starting repository markdown/template/HTML link audit
+2026-12-05 18:47:55,998Z INFO Wrote independent audit JSON: C:\Users\Happy\Documents\projects\rl-locomotion-steering-vectors\reports\reviews\audit-2026-12-05.json
+2026-12-05 18:47:55,998Z INFO All raw, live-checkpoint, hook, replay, reward, bias, and gradient integrity checks PASSED.
+2026-12-05 18:47:55,998Z INFO Link audit: files=55 broken_local=60 forbidden_urls=7 external_urls=224

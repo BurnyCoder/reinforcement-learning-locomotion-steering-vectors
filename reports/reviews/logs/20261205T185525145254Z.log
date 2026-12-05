@@ -1,0 +1,4 @@
+2026-12-05 18:55:25,146Z INFO Independent audit started; log_dir=C:\Users\Happy\Documents\projects\rl-locomotion-steering-vectors\reports\reviews\logs render_only=True
+2026-12-05 18:55:25,149Z INFO Wrote NeurIPS adversarial review: C:\Users\Happy\Documents\projects\rl-locomotion-steering-vectors\reports\reviews\neurips-adversarial-review-2026-12-05.md
+2026-12-05 18:55:25,151Z INFO All raw, live-checkpoint, hook, replay, reward, bias, and gradient integrity checks PASSED.
+2026-12-05 18:55:25,151Z INFO Link audit: files=55 broken_local=60 forbidden_urls=7 external_urls=224
