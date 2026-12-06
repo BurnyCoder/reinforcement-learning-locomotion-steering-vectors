@@ -14,6 +14,9 @@ import shutil
 
 GIT = "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/"
 SITE = "https://BurnyCoder.github.io/reinforcement-learning-locomotion-steering-vectors/"
+# Local: README sections filled from docs/publication/readme-<block>.md.in. Global: every README number
+# lives inside one of these blocks; hand-written prose and the camera videos stay outside them.
+README_BLOCKS = ("SUMMARY", "EXAMPLE", "RESULTS", "RUNS")
 
 
 def interpolate(template: str, context: dict) -> str:
@@ -37,6 +40,76 @@ def markdown_table(headers: list[str], rows: list[list]) -> str:
     return "\n".join([clean(headers), clean(["---"] * len(headers)), *(clean(row) for row in rows)])
 
 
+def arm_metrics(record: dict) -> dict:
+    """Local: reduce one confirmation record to displayed quantities. Global: tables and prose share one reduction.
+
+    Retention and effort change are None when the shared baseline is zero (undefined ratios).
+    """
+    effect = record["effect"]
+    baseline, treated, n = effect["baseline_means"], effect["treated_means"], effect["n_pairs"]
+    return {"label": f"{record['vector']} ({record['alpha']:+g})", "effect": effect["effect"],
+            "retention": 100 * treated["speed"] / baseline["speed"] if baseline["speed"] else None,
+            "effort": 100 * (treated["effort"] / baseline["effort"] - 1) if baseline["effort"] else None,
+            "baseline_failures": round(baseline["failure"] * n), "failures": round(treated["failure"] * n), "n": n}
+
+
+def percent(value: float | None, signed: bool = False) -> str:
+    """Render a percentage at the shared two-decimal precision, keeping undefined ratios explicit."""
+    return "undefined" if value is None else number(value, 2, signed) + "%"
+
+
+def plain_comparison(records: list[dict], primary: str = "lateral") -> str:
+    """Local: one plain-language bullet per control. Global: better/worse words are computed, never asserted.
+
+    Words compare the rounded values a reader sees, so differences hidden by rounding read as ties.
+    """
+    main = arm_metrics(next(record for record in records if record["vector"] == primary))
+
+    def word(left, right, digits, larger, smaller):
+        if left is None or right is None:
+            return "an undefined"  # A zero baseline makes the ratio undefined; do not rank it.
+        left, right = round(left, digits), round(right, digits)
+        return "the same" if left == right else larger if left > right else smaller
+
+    lines = []
+    for record in records:
+        if record["vector"] == primary:
+            continue  # The primary is the reference row of each comparison.
+        other = arm_metrics(record)
+        parts = [
+            f"{word(main['effect'], other['effect'], 3, 'larger', 'smaller')} world-Y shift ({number(main['effect'], 3, True)} vs {number(other['effect'], 3, True)} m/s)",
+            f"{word(main['retention'], other['retention'], 2, 'higher', 'lower')} forward-speed retention ({percent(main['retention'])} vs {percent(other['retention'])})",
+            f"{word(main['effort'], other['effort'], 2, 'more', 'less')} added effort ({percent(main['effort'], True)} vs {percent(other['effort'], True)} squared action)",
+            f"{word(main['failures'], other['failures'], 0, 'more', 'fewer')} treated failures ({main['failures']}/{main['n']} vs {other['failures']}/{other['n']})",
+        ]
+        lines.append(f"- **vs `{other['label']}`:** the primary has " + "; ".join(parts) + ".")
+    return "\n".join(lines)
+
+
+def example_table(root: Path, evidence: dict) -> str:
+    """Local: concrete per-episode outputs. Global: the same episodes and arms that trajectories.png draws.
+
+    Each row is the first predetermined reset of its cohort; the paired reference is the unsteered
+    baseline on that same reset. Positions integrate saved velocities from reset (see evidence.trajectory).
+    """
+    from .figures import trajectory_rows  # Lazy import keeps document rendering free of plotting state until needed.
+
+    rows = []
+    for cohort in (item for item in evidence["cohorts"] if item["id"] in ("validation", "fresh_audit")):
+        for row in trajectory_rows(cohort):
+            episode = json.loads((root / "site" / row["episodesUrl"]).read_text(encoding="utf-8"))["episodes"][0]
+            if episode["seed"] != cohort["seeds"][0]:
+                raise ValueError("Example episodes must be each cohort's first predetermined reset")
+            treated, baseline = episode["treated"], episode["baseline"]
+            delta = treated["summary"]["y_velocity"] - baseline["summary"]["y_velocity"]
+            rows.append([cohort["label"], f"seed {episode['seed']}", row["label"],
+                         number(treated["summary"]["y_velocity"], 3, True), number(delta, 3, True),
+                         number(treated["summary"]["x_velocity"], 3), number(treated["summary"]["effort"], 3),
+                         f"({number(treated['x'][-1], 1)}, {number(treated['y'][-1], 1)})", "yes" if treated["failed"] else "no"])
+    return markdown_table(["Cohort", "Reset", "Arm (strength)", "World-Y velocity m/s", "Δ vs same-reset baseline",
+                           "Forward velocity m/s", "Mean squared action", "Endpoint (X, Y) m", "Failed"], rows)
+
+
 def measurement_table(records: list[dict], *, include_baseline: bool = False) -> str:
     """Publish every original confirmed arm, including unsuccessful controls and denominators."""
     rows = []
@@ -52,14 +125,11 @@ def measurement_table(records: list[dict], *, include_baseline: bool = False) ->
                      "+0.00%" if baseline["effort"] else "undefined",
                      f"{round(baseline['failure'] * n)}/{n} (reference)", "reference"])
     for record in records:
-        effect = record["effect"]
-        baseline, treated, n = effect["baseline_means"], effect["treated_means"], effect["n_pairs"]
-        retention = number(100 * treated["speed"] / baseline["speed"], 2) + "%" if baseline["speed"] else "undefined"
-        effort = number(100 * (treated["effort"] / baseline["effort"] - 1), 2, True) + "%" if baseline["effort"] else "undefined"
-        rows.append([f"{record['vector']} ({record['alpha']:+g})", number(effect["effect"], 3, True),
-                     interval(effect["ci95"]), retention, effort,
-                     f"{round(baseline['failure'] * n)}/{n} → {round(treated['failure'] * n)}/{n}",
-                     "pass" if effect["gate"] else "fail"])
+        arm, n = arm_metrics(record), record["effect"]["n_pairs"]
+        rows.append([arm["label"], number(arm["effect"], 3, True), interval(record["effect"]["ci95"]),
+                     percent(arm["retention"]), percent(arm["effort"], True),
+                     f"{arm['baseline_failures']}/{n} → {arm['failures']}/{n}",
+                     "pass" if record["effect"]["gate"] else "fail"])
     return markdown_table(["Condition (strength)", "Δ world-Y m/s", "95% interval", "Forward speed retained",
                            "Squared-action change", "Failures baseline → treated", "Full gate"], rows)
 
@@ -221,6 +291,19 @@ def source_context(root: Path, evidence: dict) -> dict:
         base_yaw_deg=number(gait["circular_mean_yaw_deg"], 2, True),
         base_travel_deg=number(gait["mean_travel_angle_deg"], 2, True),
     )
+    # README summary, example and comparison fields: reductions of the same saved records, no new estimates.
+    dt = evidence["metadata"]["dt"]
+    audit_arms = {row["id"]: row["pairedEffect"] for row in cohort["conditions"]}
+    shuffled = arm_metrics(next(row for row in result["confirmation"] if row["vector"] == "lateral_shuffled"))
+    context.update(
+        control_rate=f"{1 / dt:g}", onset_seconds=f"{cfg['warmup'] * dt:g}", horizon_seconds=f"{cfg['max_steps'] * dt:g}",
+        turning_effect=number(audit_arms["turning__-0.1000"]["mean"], 3, True), turning_ci=interval(audit_arms["turning__-0.1000"]["ci95"]),
+        parallel_effect=number(audit_arms["heading_parallel__-0.1000"]["mean"], 3, True), parallel_ci=interval(audit_arms["heading_parallel__-0.1000"]["ci95"]),
+        orthogonal_effect=number(audit_arms["heading_orthogonal__-0.1000"]["mean"], 3, True), orthogonal_ci=interval(audit_arms["heading_orthogonal__-0.1000"]["ci95"]),
+        shuffled_effect=number(shuffled["effect"], 3, True), shuffled_retention=percent(shuffled["retention"]),
+        shuffled_failures=f"{shuffled['failures']}/{shuffled['n']}",
+        plain_comparison=plain_comparison(result["confirmation"]), example_table=example_table(root, evidence),
+    )
     return context
 
 
@@ -230,11 +313,15 @@ def replace_section(text: str, start: str, end: str, content: str) -> str:
     return text[:left] + content.rstrip() + "\n\n" + text[right:]
 
 
-def replace_readme_results(text: str, content: str) -> str:
-    """Retain explicit markers and all surrounding prose, rejecting an ambiguous boundary."""
-    start, end = "<!-- BEGIN GENERATED README RESULTS -->", "<!-- END GENERATED README RESULTS -->"
+def replace_readme_results(text: str, content: str, block: str = "RESULTS") -> str:
+    """Retain explicit markers and all surrounding prose, rejecting an ambiguous boundary.
+
+    `block` names one of README_BLOCKS; only that block's body changes, so hand-written prose and
+    media between blocks (including the camera videos) survive every rebuild byte for byte.
+    """
+    start, end = f"<!-- BEGIN GENERATED README {block} -->", f"<!-- END GENERATED README {block} -->"
     if text.count(start) != 1 or text.count(end) != 1 or text.index(start) >= text.index(end):
-        raise ValueError("README results markers must occur exactly once and in order")
+        raise ValueError(f"README {block.lower()} markers must occur exactly once and in order")
     left, right = text.index(start) + len(start), text.index(end)
     return text[:left] + "\n\n" + content.strip() + "\n\n" + text[right:]
 
@@ -249,7 +336,10 @@ def render_documents(root: Path, evidence: dict, output_root: Path | None = None
     template = lambda name: interpolate((template_root / name).read_text(encoding="utf-8"), context)
     read = lambda path: (root / path).read_text(encoding="utf-8")
     outputs = {}
-    outputs["README.md"] = replace_readme_results(read("README.md"), template("readme-results.md.in"))
+    readme = read("README.md")
+    for block in README_BLOCKS:
+        readme = replace_readme_results(readme, template(f"readme-{block.lower()}.md.in"), block=block)
+    outputs["README.md"] = readme
     outputs["docs/huggingface-model-card.md"] = replace_section(read("docs/huggingface-model-card.md"), "## Featured result:", "## Watch the same paired episode", template("featured.md.in").replace("## Featured experiment:", "## Featured result:", 1))
     outputs["docs/huggingface-model-card.md"] = replace_section(outputs["docs/huggingface-model-card.md"], "## Download and apply the vector", "## Research record", template("model-use.md.in"))
     outputs["docs/huggingface-model-card.md"] = re.sub(r"^\| `ant-classic-005`.*$", f"| `ant-classic-005` | World-Y effect on {context['n']} confirmation pairs and {context['fresh_n']} audit resets; original `confirmation_failed`; no formal replication |", outputs["docs/huggingface-model-card.md"], flags=re.MULTILINE)

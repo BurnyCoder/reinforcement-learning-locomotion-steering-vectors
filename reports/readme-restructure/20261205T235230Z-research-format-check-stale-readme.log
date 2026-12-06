@@ -1,0 +1,8 @@
+2026-12-05 23:52:35,671Z INFO Verified 6595 exact input files
+2026-12-05 23:52:42,854Z INFO Assembled validation: 89 conditions, 10 seeds
+2026-12-05 23:52:44,444Z INFO Assembled confirmation: 7 conditions, 30 seeds
+2026-12-05 23:53:22,724Z INFO Assembled fresh_audit: 251 conditions, 20 seeds
+2026-12-05 23:53:28,399Z INFO Rendered paper source=C:\Users\Happy\Documents\projects\rl-locomotion-steering-vectors\tmp\ant-publication\check-oadp5151\reports\paper.md output=C:\Users\Happy\Documents\projects\rl-locomotion-steering-vectors\tmp\ant-publication\check-oadp5151\reports\paper.pdf
+2026-12-05 23:53:28,982Z INFO Rendered paper source=C:\Users\Happy\Documents\projects\rl-locomotion-steering-vectors\tmp\ant-publication\check-oadp5151\reports\ant-classic-005-independent-audit.md output=C:\Users\Happy\Documents\projects\rl-locomotion-steering-vectors\tmp\ant-publication\check-oadp5151\reports\ant-classic-005-independent-audit.pdf
+2026-12-05 23:53:38,801Z ERROR Stale publication output: README.md
+check exit 1

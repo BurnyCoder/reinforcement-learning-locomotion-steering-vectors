@@ -14,6 +14,14 @@ Every primary/control arm evaluated in confirmation is shown at its own validati
 
 In plain language, the primary's measured mean shift is larger than the action bias and the displayed random controls, but it increases action effort. The shuffled-label direction has a still larger mean shift while sacrificing forward speed and increasing failures. None passes the full confirmation gate. These are descriptive comparisons, not tests of superiority between directions. See [the findings](reports/ant-classic-005-findings.md) for the physical-quality criteria.
 
+The same comparison against each control, with the comparison words computed from the displayed values (descriptive, not significance tests):
+
+{{plain_comparison}}
+
+![Validation strength sweeps for the lateral and turning extraction families, anchored at the exact zero-strength reference](reports/ant-publication/figures/strength-response.png)
+
+Strengths were chosen on this validation sweep and then locked, so the figure is selection data, not held-out evidence. Responses differ in sign and size across directions, and at some strengths random or shuffled controls respond as strongly as the labelled directions.
+
 ### Later audit and component ablations
 
 On a **separate cohort of {{fresh_n}} resets**, the locked primary produces **{{fresh_effect}} m/s {{fresh_ci}}** (paired BCa 95% interval). Failures increase from {{fresh_baseline_failures}}/{{fresh_n}} to {{fresh_failures}}/{{fresh_n}}. Its sign-dependent response has **Monte Carlo comparison rank {{random_p}}** against {{random_n}} norm-matched random directions. **Lateral-label specificity is unsupported:** the turning-derived direction has a stronger response. This audit consumed a previously reserved application cohort; it is not the formal replication split.
@@ -23,6 +31,10 @@ On a **separate cohort of {{fresh_n}} resets**, the locked primary produces **{{
 {{readme_audit_table}}
 
 For compactness, this table shows the baseline and **every negative-strength named arm**, including all heading-component ablations and the negative observation transformation; rows were not chosen by effect size. The primary and observation-transform intervals are saved paired BCa intervals. The remaining comparison intervals are descriptive paired percentile intervals, unadjusted for multiple comparisons. The [complete signed audit](reports/ant-classic-005-independent-audit.md), [control alignment audit](reports/scientific-rigor-audit.md), and [explorer]({{site}}) include both signs, random/shuffled ensembles, control cosines and odd/even responses. The baseline has no comparison interval.
+
+![Audit cohort: the primary's absolute odd world-Y response against random and shuffled ensembles, and odd versus even responses for every direction](reports/ant-publication/figures/specificity.png)
+
+Left: where the primary and named directions fall within the random and shuffled ensembles. Right: sign-dependent (odd) and sign-independent (even) world-Y responses; these components are not automatic labels for steering and disruption.
 
 ![Ant heading-component ablations and observation intervention with paired uncertainty](reports/ant-publication/figures/ablations.png)
 

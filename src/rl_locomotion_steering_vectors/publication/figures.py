@@ -17,6 +17,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 BLUE, ORANGE, GREEN, GRAY = "#2864b7", "#b95519", "#16816a", "#6e7480"
+# Local: arms drawn in trajectories.png. Global: the README example table reports these same episodes.
+# Ids absent from a cohort are simply skipped (e.g. random1 exists only in validation).
+TRAJECTORY_ARMS = ("baseline", "lateral__-0.1000", "turning__-0.1000", "lateral_random1__-0.1000", "heading_parallel__-0.1000", "heading_orthogonal__-0.1000")
+
+
+def trajectory_rows(cohort: dict) -> list[dict]:
+    """Select plotted arms by identity and sign only, never by measured outcome."""
+    return [row for row in cohort["conditions"] if row["id"] in TRAJECTORY_ARMS or (row["kind"] == "perception" and row["alpha"] < 0)]
 
 
 def _color(row: dict) -> str:
@@ -40,6 +48,14 @@ def _save(figure, path: Path) -> Path:
 def _comparison(rows: list[dict], title: str, path: Path) -> Path:
     """Show every chosen arm with its historical or explicitly descriptive paired interval."""
     figure, axis = plt.subplots(figsize=(8.6, max(3.4, .42 * len(rows) + 1.5)), layout="constrained")
+    draw_comparison(axis, rows)
+    figure.suptitle(title, fontsize=11.5)
+    figure.supxlabel("95% intervals; exact methods and all conditions in evidence.json. Failed episodes remain included.", fontsize=8)
+    return _save(figure, path)
+
+
+def draw_comparison(axis, rows: list[dict], labelsize: float = 8) -> None:
+    """Local: forest plot of paired world-Y changes on one axis. Global: reused by figures and summary images."""
     for index, row in enumerate(rows):
         value, interval = row["pairedEffect"]["mean"], row["pairedEffect"]["ci95"]
         color = _color(row)
@@ -51,10 +67,7 @@ def _comparison(rows: list[dict], title: str, path: Path) -> Path:
     axis.invert_yaxis()
     axis.axvline(0, color=GRAY, linewidth=.8, linestyle="--")
     axis.grid(axis="x", alpha=.18)
-    axis.tick_params(axis="y", labelsize=8)
-    figure.suptitle(title, fontsize=11.5)
-    figure.supxlabel("95% intervals; exact methods and all conditions in evidence.json. Failed episodes remain included.", fontsize=8)
-    return _save(figure, path)
+    axis.tick_params(axis="y", labelsize=labelsize)
 
 
 def _strength(evidence: dict, path: Path) -> Path:
@@ -86,6 +99,13 @@ def _specificity(evidence: dict, path: Path) -> Path:
     """Show all random/shuffle controls and mechanism directions on one common scale."""
     table = evidence["audit"]["fresh"]["directions"]
     figure, axes = plt.subplots(1, 2, figsize=(10.2, 4.3), layout="constrained")
+    draw_specificity(axes, table)
+    figure.suptitle("Fresh audit: sign-dependent response and sign-independent drift (including orthogonal ablation)")
+    return _save(figure, path)
+
+
+def draw_specificity(axes, table: dict, legend_size: float = 7) -> None:
+    """Local: odd-response histogram and odd/even scatter on two axes. Global: shared with the poster."""
     randoms = [item for name, item in table.items() if name.startswith("random")]
     shuffled = [item for name, item in table.items() if name.startswith("shuffled")]
     axes[0].hist([abs(item["odd"]) for item in randoms], bins=16, color=GRAY, edgecolor="white", label=f"Random directions (n={len(randoms)})")
@@ -102,20 +122,18 @@ def _specificity(evidence: dict, path: Path) -> Path:
             continue
         axes[0].axvline(abs(table[name]["odd"]), color=color, linewidth=1.5, linestyle="--" if "orthogonal" in name else "-", label=label)
         axes[1].scatter(table[name]["odd"], table[name]["even"], color=color, marker=marker, label=label, s=42, zorder=5)
-    axes[1].scatter([item["odd"] for item in randoms], [item["even"] for item in randoms], color=GRAY, s=11, alpha=.6, label="Random (n=99)")
-    axes[1].scatter([item["odd"] for item in shuffled], [item["even"] for item in shuffled], edgecolors=ORANGE, facecolors="none", marker="^", s=22, label="Shuffled (n=19)")
+    axes[1].scatter([item["odd"] for item in randoms], [item["even"] for item in randoms], color=GRAY, s=11, alpha=.6, label=f"Random (n={len(randoms)})")
+    axes[1].scatter([item["odd"] for item in shuffled], [item["even"] for item in shuffled], edgecolors=ORANGE, facecolors="none", marker="^", s=22, label=f"Shuffled (n={len(shuffled)})")
     axes[0].set(xlabel="Absolute odd world-Y response (m/s)", ylabel="Direction count")
     axes[0].set_xlim(right=max(abs(item["odd"]) for item in table.values()) * 1.08)
     axes[1].set(xlabel="Odd world-Y response (m/s)", ylabel="Even world-Y response (m/s)")
     axes[1].axhline(0, color=GRAY, linewidth=.7)
     axes[1].axvline(0, color=GRAY, linewidth=.7)
     # Place legends cleanly in top-right / upper-left empty quadrants so no line or data point is obscured.
-    axes[0].legend(fontsize=7, loc="upper right", framealpha=0.92, edgecolor="#d4dce2")
-    axes[1].legend(fontsize=7, loc="upper left", framealpha=0.92, edgecolor="#d4dce2")
+    axes[0].legend(fontsize=legend_size, loc="upper right", framealpha=0.92, edgecolor="#d4dce2")
+    axes[1].legend(fontsize=legend_size, loc="upper left", framealpha=0.92, edgecolor="#d4dce2")
     for axis in axes:
         axis.grid(alpha=.12)
-    figure.suptitle("Fresh audit: sign-dependent response and sign-independent drift (including orthogonal ablation)")
-    return _save(figure, path)
 
 
 def _reward(evidence: dict, path: Path) -> Path:
@@ -146,34 +164,42 @@ def _trajectories(evidence: dict, root: Path, path: Path) -> Path:
     """The first predetermined reset illustrates arms without selecting for visual success."""
     figure, axes = plt.subplots(1, 2, figsize=(10, 4.5), layout="constrained")
     for axis, cohort_id in zip(axes, ("validation", "fresh_audit")):
-        cohort = _cohort(evidence, cohort_id)
-        chosen = [row for row in cohort["conditions"] if row["id"] in ("baseline", "lateral__-0.1000", "turning__-0.1000", "lateral_random1__-0.1000", "heading_parallel__-0.1000", "heading_orthogonal__-0.1000") or (row["kind"] == "perception" and row["alpha"] < 0)]
-        for row in chosen:
-            shard = json.loads((root / "site" / row["episodesUrl"]).read_text(encoding="utf-8"))
-            arm = shard["episodes"][0]["treated"]
-            style = "--" if "orthogonal" in row["vector"] else "-"
-            axis.plot(arm["x"], arm["y"], label=row["label"], linewidth=1.3, color=_color(row), linestyle=style)
-            axis.plot(arm["x"][-1], arm["y"][-1], "x" if arm["failed"] else "o", color=_color(row), markersize=4)
-        axis.set(xlabel="World X displacement (m)", ylabel="World Y displacement (m)", title=f"{cohort_id}: predetermined seed {cohort['seeds'][0]}")
-        axis.set_aspect("equal", adjustable="datalim")
-        axis.legend(fontsize=6.5, frameon=False)
-        axis.grid(alpha=.15)
+        draw_trajectories(axis, _cohort(evidence, cohort_id), root)
     figure.supxlabel("Positions integrate saved velocities from reset; equal axis scale. Cross marks a failed episode endpoint.", fontsize=8)
     return _save(figure, path)
+
+
+def draw_trajectories(axis, cohort: dict, root: Path, legend_size: float = 6.5) -> None:
+    """Local: first predetermined reset of each plotted arm. Global: shared with summary images."""
+    for row in trajectory_rows(cohort):
+        shard = json.loads((root / "site" / row["episodesUrl"]).read_text(encoding="utf-8"))
+        arm = shard["episodes"][0]["treated"]
+        style = "--" if "orthogonal" in row["vector"] else "-"
+        axis.plot(arm["x"], arm["y"], label=row["label"], linewidth=1.3, color=_color(row), linestyle=style)
+        axis.plot(arm["x"][-1], arm["y"][-1], "x" if arm["failed"] else "o", color=_color(row), markersize=4)
+    axis.set(xlabel="World X displacement (m)", ylabel="World Y displacement (m)", title=f"{cohort['id']}: predetermined seed {cohort['seeds'][0]}")
+    axis.set_aspect("equal", adjustable="datalim")
+    axis.legend(fontsize=legend_size, frameon=False)
+    axis.grid(alpha=.15)
 
 
 def _architecture(path: Path) -> Path:
     """Explain the actual frozen-policy data flow, not a hypothetical training architecture."""
     figure, axis = plt.subplots(figsize=(9.5, 3.2), layout="constrained")
+    draw_architecture(axis)
+    figure.suptitle("Ant activation steering: policy weights frozen; publication reads saved evidence only")
+    return _save(figure, path)
+
+
+def draw_architecture(axis, fontsize: float = 9) -> None:
+    """Local: boxes-and-arrows data flow on one axis. Global: shared with the poster."""
     axis.set(xlim=(0, 10), ylim=(0, 3))
     axis.axis("off")
     labels = [(1.3, 2.1, "Saved fitting episodes\ncontrastive activation means"), (4.5, 2.1, "Frozen SAC actor\nfirst ReLU + alpha × vector"), (8, 2.1, "Saved paired evaluation\nworld-Y, reward, failures"), (4.5, .5, "Validation locks strength\nconfirmation tests the choice"), (8, .5, "Evidence + provenance\ntables, figures, explorer")]
     for x, y, text in labels:
-        axis.text(x, y, text, ha="center", va="center", fontsize=9, bbox={"boxstyle": "round,pad=0.6", "fc": "#eef4fa", "ec": BLUE})
+        axis.text(x, y, text, ha="center", va="center", fontsize=fontsize, bbox={"boxstyle": "round,pad=0.6", "fc": "#eef4fa", "ec": BLUE})
     for start, end in (((2.6, 2.1), (3.1, 2.1)), ((5.9, 2.1), (6.5, 2.1)), ((4.5, 1.55), (4.5, 1.0)), ((8, 1.55), (8, 1.0)), ((5.9, .5), (6.5, .5))):
         axis.annotate("", xy=end, xytext=start, arrowprops={"arrowstyle": "->", "color": GRAY})
-    figure.suptitle("Ant activation steering: policy weights frozen; publication reads saved evidence only")
-    return _save(figure, path)
 
 
 def _mechanistic_audit(evidence: dict, path: Path) -> Path:
@@ -239,7 +265,7 @@ def _mechanistic_audit(evidence: dict, path: Path) -> Path:
     for idx, val in enumerate(ranks):
         offset_y = 0.28 if idx == 0 else -0.22
         ax.text(val + 0.003, idx + offset_y, f"{val:.2f}", fontsize=8, color="#1a2634", va="center")
-    ax.set(yticks=y_pos, yticklabels=labels, xlabel="Comparison rank vs. 99 isotropic randoms", xlim=(0.0, 0.12), ylim=(-0.5, 2.45), title=f"C. P2 fragility: P(rank > 0.05) = {100 * p2f['prob_gt_threshold']:.1f}%")
+    ax.set(yticks=y_pos, yticklabels=labels, xlabel=f"Comparison rank vs. {sum(key.startswith('random') for key in evidence['audit']['fresh']['directions'])} isotropic randoms", xlim=(0.0, 0.12), ylim=(-0.5, 2.45), title=f"C. P2 fragility: P(rank > 0.05) = {100 * p2f['prob_gt_threshold']:.1f}%")
     ax.invert_yaxis()
     ax.legend(fontsize=7, frameon=False, loc="lower right")
     ax.grid(axis="x", alpha=0.15)
@@ -248,7 +274,7 @@ def _mechanistic_audit(evidence: dict, path: Path) -> Path:
     ax = axes[1, 1]
     ev_means = [r_even["mean"], s_even["mean"]]
     ev_cis = [r_even["two_way_ci95"], s_even["two_way_ci95"]]
-    ev_labels = [f"Random (n=99)\n{r_even['positive_directions']}/99 > 0", f"Shuffled (n=19)\n{s_even['positive_directions']}/19 > 0"]
+    ev_labels = [f"{name} (n={item['n_directions']})\n{item['positive_directions']}/{item['n_directions']} > 0" for name, item in (("Random", r_even), ("Shuffled", s_even))]
     for idx, (m, ci, col) in enumerate(zip(ev_means, ev_cis, (GRAY, ORANGE))):
         ax.plot(m, idx, "o", color=col, markersize=6)
         ax.hlines(idx, ci[0], ci[1], color=col, linewidth=2.2)
