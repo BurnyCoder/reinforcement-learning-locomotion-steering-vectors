@@ -8,10 +8,32 @@ from pathlib import Path
 import pytest
 
 from rl_locomotion_steering_vectors.publication.documents import (
-    audit_measurement_table, interpolate, measurement_table, render_documents,
-    replace_readme_results, source_context,
+    README_BLOCKS, audit_measurement_table, example_table, interpolate, measurement_table,
+    plain_comparison, render_documents, replace_readme_results, source_context,
 )
+from rl_locomotion_steering_vectors.publication.figures import trajectory_rows
+from rl_locomotion_steering_vectors.publication.halfcheetah import context as halfcheetah_context
 from scripts.build_ant_publication import compare_outputs
+
+REPOSITORY = Path(__file__).resolve().parents[1]
+# The three published camera movies must stay embedded as standalone GitHub attachment lines.
+VIDEO_IDS = ("9e0719a6-c15b-474e-b74e-3c5e70954e2a", "17286e19-c5a2-4ab9-96ab-f50444d494ca", "676ef6c8-ade4-4f85-a0b7-01d7fcdb86c9")
+
+
+def outside_generated_blocks(text: str) -> str:
+    """Local: drop generated block bodies. Global: compare only the hand-written README guide."""
+    for block in README_BLOCKS:
+        start, end = f"<!-- BEGIN GENERATED README {block} -->", f"<!-- END GENERATED README {block} -->"
+        text = text[:text.index(start) + len(start)] + text[text.index(end):]
+    return text
+
+
+def confirmation_row(vector: str, alpha: float, effect: float, speed: float, effort: float, failure: float) -> dict:
+    """Synthetic confirmation record sharing one baseline, for comparison-word tests."""
+    return {"vector": vector, "alpha": alpha, "effect": {
+        "effect": effect, "ci95": [effect - .1, effect + .1], "n_pairs": 10, "gate": False,
+        "baseline_means": {"speed": 2., "effort": .2, "failure": .1},
+        "treated_means": {"speed": speed, "effort": effort, "failure": failure}}}
 
 
 def test_interpolation_requires_explicit_evidence():
@@ -97,15 +119,51 @@ def test_readme_markers_preserve_surrounding_content():
     assert replace_readme_results(output, "## Renamed result heading\n\nnew results\n") == output
 
 
+@pytest.mark.parametrize("block", README_BLOCKS)
 @pytest.mark.parametrize("layout", ["missing", "start-only", "end-only", "duplicate-start", "duplicate-end", "reversed"])
-def test_readme_markers_reject_ambiguous_boundaries(layout):
+def test_readme_markers_reject_ambiguous_boundaries(layout, block):
     """A malformed marker contract must stop rendering rather than delete unrelated prose."""
-    start, end = "<!-- BEGIN GENERATED README RESULTS -->", "<!-- END GENERATED README RESULTS -->"
+    start, end = f"<!-- BEGIN GENERATED README {block} -->", f"<!-- END GENERATED README {block} -->"
     cases = {"missing": "manual text", "start-only": start, "end-only": end,
              "duplicate-start": start + start + end, "duplicate-end": start + end + end,
              "reversed": end + start}
-    with pytest.raises(ValueError, match="README results markers"):
-        replace_readme_results(cases[layout], "replacement")
+    with pytest.raises(ValueError, match=f"README {block.lower()} markers"):
+        replace_readme_results(cases[layout], "replacement", block=block)
+
+
+def test_named_readme_blocks_are_replaced_independently():
+    """Each named block changes only its own body, so videos between blocks are never rewritten."""
+    video = "\n\nhttps://github.com/user-attachments/assets/" + VIDEO_IDS[0] + "\n\n"
+    blocks = {name: f"<!-- BEGIN GENERATED README {name} -->\nold {name}\n<!-- END GENERATED README {name} -->" for name in README_BLOCKS}
+    source = "# Title" + video + video.join(blocks.values()) + "\n## Setup\n"
+    output = source
+    for name in README_BLOCKS:
+        output = replace_readme_results(output, f"new {name}", block=name)
+    assert all(f"new {name}" in output and f"old {name}" not in output for name in README_BLOCKS)
+    assert output.count(video.strip()) == source.count(video.strip()) == len(README_BLOCKS)
+    assert outside_generated_blocks(output) == outside_generated_blocks(source)
+    assert replace_readme_results(output, "new RESULTS") == output  # Default block remains RESULTS and is idempotent.
+
+
+def test_plain_comparison_words_follow_displayed_values():
+    """Better/worse wording is computed from the rounded values a reader sees, including ties."""
+    records = [confirmation_row("lateral", -.1, .4, 1.9, .3, .2),
+               confirmation_row("lateral_bias", .5, .1, 2., .2, .1),
+               confirmation_row("lateral_shuffled", -.2, .9, 1.9, .3, .2),
+               confirmation_row("lateral_random0", -.1, .4000001, 1.5, .1, .4)]
+    lines = plain_comparison(records).splitlines()
+    assert len(lines) == len(records) - 1 and not any("vs `lateral (" in line for line in lines)
+    bias, shuffled, random = lines
+    assert "larger world-Y shift (+0.400 vs +0.100 m/s)" in bias
+    assert "lower forward-speed retention (95.00% vs 100.00%)" in bias
+    assert "more added effort (+50.00% vs +0.00% squared action)" in bias
+    assert "more treated failures (2/10 vs 1/10)" in bias
+    assert "smaller world-Y shift" in shuffled and "the same forward-speed retention" in shuffled
+    assert "the same added effort" in shuffled and "the same treated failures (2/10 vs 2/10)" in shuffled
+    assert "the same world-Y shift (+0.400 vs +0.400 m/s)" in random  # Differences hidden by rounding are ties.
+    assert "higher forward-speed retention" in random and "fewer treated failures (2/10 vs 4/10)" in random
+    with pytest.raises(StopIteration):
+        plain_comparison(records[1:])
 
 
 @pytest.fixture
@@ -124,6 +182,10 @@ def publication_sources(tmp_path):
         "reports/hc-height-speed-003/results.json", "reports/hc-height-speed-004/results.json",
         "reports/hc-running-002/vector_diagnostics.json",
     ]
+    evidence = json.loads((repository / "reports/ant-publication/evidence.json").read_text(encoding="utf-8"))
+    # The concrete-example table reads the same predetermined episode shards as trajectories.png.
+    compact += ["site/" + row["episodesUrl"] for cohort in evidence["cohorts"]
+                if cohort["id"] in ("validation", "fresh_audit") for row in trajectory_rows(cohort)]
     for relative in compact:
         target = root / relative
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -134,7 +196,6 @@ def publication_sources(tmp_path):
             target = root / relative / source.name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
-    evidence = json.loads((repository / "reports/ant-publication/evidence.json").read_text(encoding="utf-8"))
     # Structural fixture values keep this mechanics test independent of a pending final publication build.
     for name in ("contact_wrench_clipping", "fresh_baseline_contact_wrench_clipping"):
         evidence["fitting"].setdefault(name, {"states": 4, "states_saturated": 2, "fraction": .5})
@@ -158,6 +219,40 @@ def test_readme_tables_preserve_saved_cohorts_and_intervals(publication_sources)
         if row["pairedEffect"]["ci95"]:
             endpoints = ", ".join(f"{value:.3f}" for value in row["pairedEffect"]["ci95"])
             assert f"[{endpoints}]" in table
+
+
+def test_example_table_reports_the_trajectory_figure_episodes(publication_sources):
+    """Concrete outputs come from the first predetermined reset of exactly the plotted arms."""
+    root, evidence = publication_sources
+    table = example_table(root, evidence)
+    expected = 0
+    for cohort in (item for item in evidence["cohorts"] if item["id"] in ("validation", "fresh_audit")):
+        for row in trajectory_rows(cohort):
+            episode = json.loads((root / "site" / row["episodesUrl"]).read_text(encoding="utf-8"))["episodes"][0]
+            assert episode["seed"] == cohort["seeds"][0]
+            treated, baseline = episode["treated"], episode["baseline"]
+            delta = treated["summary"]["y_velocity"] - baseline["summary"]["y_velocity"]
+            line = next(line for line in table.splitlines() if f"| seed {episode['seed']} | {row['label']} |" in line)
+            assert f"| {treated['summary']['y_velocity']:+.3f} | {delta:+.3f} |" in line
+            assert f"({treated['x'][-1]:.1f}, {treated['y'][-1]:.1f})" in line
+            assert line.endswith("| yes |" if treated["failed"] else "| no |")
+            expected += 1
+    assert len(table.splitlines()) == expected + 2
+
+
+def test_repository_readme_keeps_videos_and_every_figure():
+    """Regression: restructuring must never drop the camera movies or a generated visualization."""
+    readme = (REPOSITORY / "README.md").read_text(encoding="utf-8")
+    lines = readme.splitlines()
+    for video in VIDEO_IDS:
+        assert f"https://github.com/user-attachments/assets/{video}" in lines  # Standalone line renders a player.
+    evidence = json.loads((REPOSITORY / "reports/ant-publication/evidence.json").read_text(encoding="utf-8"))
+    for figure in evidence["figures"]:
+        assert f"]({figure['path']})" in readme
+    for image in ("reports/ant-publication/summary/overview-x.png", "reports/ant-publication/summary/poster.png"):
+        assert f"]({image})" in readme
+    assert all(f"<!-- BEGIN GENERATED README {block} -->" in readme for block in README_BLOCKS)
+    assert "Antigravity" not in readme and "AI statement" not in readme
 
 
 def test_real_templates_render_complete_pdfs_and_are_idempotent(publication_sources, tmp_path):
@@ -190,10 +285,10 @@ def test_real_templates_render_complete_pdfs_and_are_idempotent(publication_sour
     assert "Hypercurious Lab" in paper_text and "burian.lib@gmail.com" in paper_text and "Date: 2026-12-05" in paper_text
     assert "mechanistic-audit.png" in paper_text and "Antigravity" in paper_text
     assert "neurips-adversarial-review-2026-12-05.md" in (first / "docs/huggingface-model-card.md").read_text(encoding="utf-8")
-    before, after = "<!-- BEGIN GENERATED README RESULTS -->", "<!-- END GENERATED README RESULTS -->"
-    original_text = original_readme.decode("utf-8")
-    assert readme.split(before)[0] == original_text.split(before)[0]
-    assert readme.split(after)[1] == original_text.split(after)[1]
+    assert outside_generated_blocks(readme) == outside_generated_blocks(original_readme.decode("utf-8"))
+    assert context["example_table"] in readme and context["plain_comparison"] in readme
+    statuses = {**context, **halfcheetah_context(root)}  # render_documents merges the HalfCheetah fields the same way.
+    assert all(f"`{statuses[name]}`" in readme for name in ("hc001_status", "hc004_status", "status"))
     for relative in ("docs/huggingface-model-card.md", "reports/paper.md", "reports/ant-classic-005-independent-audit.md"):
         assert (first / relative).read_text(encoding="utf-8") == (root / relative).read_text(encoding="utf-8")
     assert context["fresh_effect"] in (first / "reports/ant-classic-005-independent-audit.md").read_text(encoding="utf-8")
@@ -208,7 +303,7 @@ def test_real_templates_render_complete_pdfs_and_are_idempotent(publication_sour
     assert "README.md" in compare_outputs(first, second, repeated)
 
 
-@pytest.mark.parametrize("template_name", ["featured.md.in", "readme-results.md.in"])
+@pytest.mark.parametrize("template_name", ["featured.md.in", *(f"readme-{block.lower()}.md.in" for block in README_BLOCKS)])
 def test_document_generation_rejects_missing_required_data_and_template(publication_sources, tmp_path, template_name):
     """Neither absent clipping evidence nor an absent template may yield a plausible partial publication."""
     root, evidence = publication_sources

@@ -1,0 +1,21 @@
+### Concrete inputs and outputs
+
+| What | Value |
+| --- | --- |
+| Input to the policy | {{observation_dim}}-dimensional `Ant-v5` observation at each control step ({{control_rate}} Hz) |
+| Intervention | `h₁ ← h₁ + α·v` after the actor's first ReLU ({{hidden_dim}} units). `‖v‖ = {{norm}}`, so `α = {{alpha}}` adds an offset of norm {{offset_norm}} |
+| Output | {{action_dim}}-dimensional action from the unchanged remaining actor layers |
+| Timing | Steering starts at step {{warmup}} ({{onset_seconds}} s). Episodes last at most {{max_steps}} steps ({{horizon_seconds}} s) |
+| Reference ("ground truth") | The unsteered baseline started from the identical reset. The target is a shift toward world +Y with forward speed and physical quality kept |
+
+```mermaid
+flowchart LR
+    OBS["Observation ({{observation_dim}})"] --> LIN["Linear"] --> RELU["ReLU: h₁ ({{hidden_dim}})"]
+    RELU --> ADD(("+"))
+    VEC["α · v, a fixed vector"] --> ADD
+    ADD --> REST["Remaining actor layers, frozen weights"] --> ACT["Action ({{action_dim}})"]
+```
+
+Each row is one episode from the first predetermined reset of its cohort: the same episodes as the trajectory figure above. The validation reset is the episode in the videos. Velocities and squared action are means over post-onset steps; endpoints integrate saved velocities from the reset. Single episodes illustrate the measurement, and a random control can also move far on one reset. The cohort tables under [Results](#results-and-limitations) carry the inference.
+
+{{example_table}}
