@@ -165,7 +165,7 @@ def unclipped_wrench_discrepancy(
     obs_linf = np.max(np.abs(diff_obs), axis=1)
     obs_l2 = np.linalg.norm(diff_obs, axis=1)
     differing = obs_linf > 1e-12
-    # Check states that had any planar raw channel exceeding 1.0 before rotation.
+    # Check states that had any planar raw channel at or exceeding 1.0 (>= CONTACT_LIMIT) before rotation.
     planar_clipped = np.any(np.abs(raw[:, :, [0, 1, 3, 4]]) >= CONTACT_LIMIT, axis=(1, 2))
     report: dict[str, Any] = {
         "delta_rad": float(delta),
@@ -772,7 +772,7 @@ def audit_live_runtime_and_physics(root: Path, raw_audit: dict[str, Any]) -> dic
     act_disp = hook_act - base_act
     disp_norms = np.linalg.norm(act_disp, axis=1)
 
-    # 2. Replay 4 key historical episodes (baseline + lateral -0.1) and verify exact reward formula (no reward hacking!).
+    # 2. Replay 8 key historical episodes (4 phase/seed pairs × 2 arms: baseline + lateral -0.1) and verify exact reward formula (no reward hacking!).
     replay_targets = [
         ("validation", 510000),
         ("confirmation", 520000),
@@ -803,9 +803,10 @@ def audit_live_runtime_and_physics(root: Path, raw_audit: dict[str, Any]) -> dic
                 }
             )
 
-    # 3. Verify Ant-v5 default reward & collect exact unclipped cfrc_ext across 10 existing audit baseline resets (540000-540009).
+    # 3. Verify Ant-v5 default reward across all 10,000 steps (10 resets × 1,000 steps) & collect unclipped cfrc_ext across the 9,000 post-onset states (540000-540009).
     obs_list, raw_cfrc_list = [], []
     reward_formula_max_err = 0.0
+    reward_formula_steps_checked = 0
     env_defaults: dict[str, Any] = {}
     with gym.make("Ant-v5") as env:
         unwrapped = env.unwrapped
@@ -829,6 +830,7 @@ def audit_live_runtime_and_physics(root: Path, raw_audit: dict[str, Any]) -> dic
                 obs, reward, terminated, truncated, info = env.step(action)
                 expected_r = float(info["reward_forward"] + info["reward_survive"] + info["reward_ctrl"] + info["reward_contact"])
                 reward_formula_max_err = max(reward_formula_max_err, abs(float(reward) - expected_r))
+                reward_formula_steps_checked += 1
                 if terminated or truncated:
                     break
 
@@ -981,7 +983,8 @@ def audit_live_runtime_and_physics(root: Path, raw_audit: dict[str, Any]) -> dic
         },
         "replays": replay_checks,
         "env_defaults": env_defaults,
-        "reward_formula_max_err_9000_steps": reward_formula_max_err,
+        "reward_formula_steps_checked": int(reward_formula_steps_checked),
+        "reward_formula_max_err_9000_steps": reward_formula_max_err,  # Legacy key name retained for schema compatibility; covers all reward_formula_steps_checked (10,000) steps.
         "unclipped_wrench_h1": wrench_h1,
         "unclipped_wrench_action": wrench_act,
         "action_bias_check": {"max_abs_diff_vs_saved": bias_max_diff, **action_phase_cancellation},
@@ -1021,6 +1024,9 @@ def run_full_independent_audit(root: Path) -> dict[str, Any]:
             *(root / "reports").glob("*.md"),
             *(root / "reports").glob("*/README.md"),
             *(root / "reports").glob("*/report.md"),
+            *(root / "reports/reviews").glob("*.md"),
+            root / "reports/fact-check-2026-10-29/kinematics-follow-up.md",
+            root / "reports/ant-publication/verification.md",
             root / "site/index.html",
         )
         if p.is_file()

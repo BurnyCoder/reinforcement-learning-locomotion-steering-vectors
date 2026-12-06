@@ -8,11 +8,11 @@ The independent reference calculations reproduce all **332 original validation/c
 
 | Experiment | Validation conditions | Confirmation conditions | Recorded outcome |
 | --- | ---: | ---: | --- |
+| ant-classic-005 | 88 | 6 | `confirmation_failed` |
 | hc-classic-001 | 0 | 0 | `extraction_rejected_before_validation` |
-| hc-running-002 | 120 | 0 | `no_validation_candidate` |
 | hc-height-speed-003 | 40 | 0 | `no_validation_candidate` |
 | hc-height-speed-004 | 72 | 6 | `confirmation_failed` |
-| ant-classic-005 | 88 | 6 | `confirmation_failed` |
+| hc-running-002 | 120 | 0 | `no_validation_candidate` |
 
 The [machine verification](verification.json) records every comparison. [Input hashes](inputs.json) preserve **9611 files**; none changed. Scalar comparisons use absolute tolerance 1e-10 and relative tolerance 1e-09. Reconstructed float32 vectors allow absolute error at most 1e-7; action-effort and planar-speed reductions allow 1e-10. Comparison ranks retain historical field names in immutable JSON; their interpretation is corrected below. Bootstrap procedures use the installed SciPy version recorded in [provenance](provenance.json), with explicit seeds and whole reset units.
 
@@ -46,21 +46,21 @@ Original Ant's protocol first enters Git after diagnostics began. The later audi
 
 ## Claim ledger and limits
 
-The [claim ledger](claims.json) inventories **693 original and added source files** and **6034 prose/comment blocks**, linking locations, evidence, check scope and disposition. File coverage includes derived images/PDFs, recorded JSON, logs and source. Classification is conservative: a source citation does not automatically verify a claim; a group disposition applies only to its stated checks. Any uncovered block remains explicitly unresolved.
+The [claim ledger](claims.json) inventories **693 original and added source files** and **6157 prose/comment blocks**, linking locations, evidence, check scope and disposition. File coverage includes derived images/PDFs, recorded JSON, logs and source. Classification is conservative: a source citation does not automatically verify a claim; a group disposition applies only to its stated checks. Any uncovered block remains explicitly unresolved.
 
 | Claim-block disposition | Blocks |
 | --- | ---: |
 | checked_and_qualified | 292 |
-| checked_saved_data_only | 83 |
-| checked_with_runtime_boundary | 146 |
-| corrected_and_qualified | 409 |
-| qualified | 52 |
-| qualified_correspondence | 167 |
-| qualified_historical_record | 1238 |
-| recomputed_with_limits | 541 |
-| screened_execution_or_static_check | 1367 |
+| checked_saved_data_only | 159 |
+| checked_with_runtime_boundary | 148 |
+| corrected_and_qualified | 484 |
+| qualified | 54 |
+| qualified_correspondence | 395 |
+| qualified_historical_record | 1096 |
+| recomputed_with_limits | 543 |
+| screened_execution_or_static_check | 1521 |
 | source_checked_runtime_unverified | 201 |
-| static_check_only | 1538 |
+| static_check_only | 1264 |
 
 Primary-source reading and project adaptations are recorded in [the scope/source registry](../../docs/fact-check-scope.json) and [sources](../../docs/sources.md). The visual/media record and [checks actually executed](checks.json) are separate from old test totals. Movie metadata and saved correspondence receipts can bind artifacts but do not independently establish every frame's state correspondence without replay. No such replay was performed.
 

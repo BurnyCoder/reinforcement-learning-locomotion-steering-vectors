@@ -1,0 +1,4 @@
+2026-12-06 20:51:56,739Z INFO Starting independent CPU-only fact-check (log=reports/reviews/logs/20261206T205156738436Z-factcheck-2026-12-06.log)
+2026-12-06 20:54:07,502Z INFO Verified 332 conditions across 5 experiments (max_effect_diff=0.00e+00)
+2026-12-06 20:57:46,318Z INFO Verified 5020 fresh audit episodes across 251 arms (max_arm_diff=0.00e+00)
+2026-12-06 20:58:26,224Z INFO Verified CPU-only live physics: 10000 reward steps (max_err=8.88e-16), 1400/9000 wrench diffs

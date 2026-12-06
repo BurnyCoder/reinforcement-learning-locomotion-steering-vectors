@@ -81,7 +81,7 @@ def test_media_checks_continue_after_missing_attachment_and_pin_the_readme(monke
     assert len(result["videos"]) == 3 and result["videos"][0]["status"] == "error"  # Retain the missing attachment and both independent later checks.
     assert result["readme"]["git_revision"] == "c" * 40 and result["readme_video_players"] == featured_count  # Keep successful rendering evidence despite the earlier failure.
     assert result["readme_expected_video_players"] == featured_count
-    assert f"https://raw.githubusercontent.com/{audit.REPO}/{'c' * 40}/README.md" in requested  # Expectations and rendering must use the same resolved commit.
+    assert f"https://raw.githubusercontent.com/{audit.GITHUB_REPO}/{'c' * 40}/README.md" in requested  # Expectations and rendering must use the same resolved commit.
     assert requested[-1].endswith("/tree/" + "c" * 40) and "PRIVATE" not in json.dumps(result)  # The rendered page is pinned and signed URLs remain absent.
 
 

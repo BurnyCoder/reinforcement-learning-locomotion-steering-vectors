@@ -16,7 +16,8 @@ from pathlib import Path
 import numpy as np
 
 from ..analysis import _summary
-from .inputs import canonical_json, write_json
+from .halfcheetah import input_hashes as halfcheetah_input_hashes
+from .inputs import canonical_json, sha256, write_json
 
 METRICS = ("x_velocity", "y_velocity", "planar_speed", "height", "yaw_rate", "effort", "inversion", "bad_contact", "reward", "saturation")
 ALIASES = {"speed": "x_velocity", "lateral": "y_velocity", "turning": "yaw_rate"}
@@ -121,14 +122,14 @@ def _reward_windows(episodes: dict, warmup: int, window: int = 100) -> list[dict
     return output
 
 
-def _saved_effect(row: dict | None, audit: dict, cohort: str, condition: str, observed: dict) -> dict:
+def _saved_effect(row: dict | None, audit: dict, cohort: str, condition: str, observed: dict, *, primary_condition: str = "lateral__-0.1000") -> dict:
     """Reuse historical intervals exactly where their estimand is world-Y velocity."""
     stored = None
     if row and row["behavior"] == "lateral":
         effect = row["effect"]
         stored = {"mean": effect["effect"], "ci95": effect["ci95"], "ci_method": "saved paired percentile, 2000 resamples; unadjusted", "source": "original results.json", "gate": effect["gate"]}
     if cohort == "fresh_audit":
-        primary = condition == "lateral__-0.1000"
+        primary = condition == primary_condition
         perception = condition.startswith("perceived_heading__")
         if primary or perception:
             effect = audit["fresh"]["P1"] if primary else audit["fresh"]["M2"]["minus_delta_arm" if "__-" in condition else "plus_delta_arm"]
@@ -179,6 +180,8 @@ def build_evidence(root: Path, verified: dict, *, output_root: Path | None = Non
     selection = read("reports/ant-classic-005/selection.json")
     audit = read("reports/ant-classic-005-independent-audit/audit.json")
     directions = read("reports/ant-classic-005-independent-audit/directions.json")
+    selected = next(item for item in selection["conditions"] if item["vector"] == "lateral" and item["role"] == "candidate")
+    primary_condition = f"lateral__{selected['alpha']:+.4f}"
     warmup = int(manifest["config"]["warmup"])
     outputs, cohorts = [], []
     fresh = audit["fresh"]
@@ -198,7 +201,7 @@ def build_evidence(root: Path, verified: dict, *, output_root: Path | None = Non
             episodes = baseline if name == "baseline" else _load_condition(root, folder / name, seeds, registered)
             vector, strength = name.rsplit("__", 1) if "__" in name else ("baseline", "0")
             observed = paired_summary(baseline, episodes, warmup=warmup)
-            effect = _saved_effect(row_map.get(name), audit, cohort_id, name, observed)
+            effect = _saved_effect(row_map.get(name), audit, cohort_id, name, observed, primary_condition=primary_condition)
             if name == "baseline":
                 effect = {"mean": 0.0, "ci95": None, "ci_method": "reference arm; no comparison interval", "source": "saved baseline episodes", "gate": None}
             metrics = _means(episodes, warmup, base_metrics["x_velocity"])
@@ -243,23 +246,25 @@ def build_evidence(root: Path, verified: dict, *, output_root: Path | None = Non
             fresh_saturation = _saturation(baseline, warmup)
             fresh_clipping = _contact_clipping(baseline, warmup)
     fitting = _load_condition(root, root / "runs/ant-classic-005/episodes/fit/baseline", manifest["seed_splits"]["fit"], registered, observations=True)
-    selected = next(item for item in selection["conditions"] if item["vector"] == "lateral" and item["role"] == "candidate")
     review_path = root / "reports/reviews/audit-2026-12-05.json"
     review_data = json.loads(review_path.read_text(encoding="utf-8")) if review_path.is_file() else None
+    aux_hashes: dict[str, str] = halfcheetah_input_hashes(root)
+    if review_path.is_file():
+        aux_hashes["reports/reviews/audit-2026-12-05.json"] = sha256(review_path)
     limitations = [
         "One frozen checkpoint; no evidence of training-seed or real-robot generalization",
         "Heading-related evidence; exact equivalence/unique mediation unestablished; lateral-label specificity is unsupported",
     ]
     if review_data is not None:
-        # Format review bounds directly from saved audit JSON rather than hand-typed prose constants.
+        # Format review bounds directly from saved audit JSON at two decimals to match README/paper tables.
         manifold = review_data["live"]["activation_manifold"]
         p2_frag = review_data["raw"]["fresh_audit"]["p2_fragility"]
         shuf_even = review_data["raw"]["fresh_audit"]["shuffled_even_summary"]
         limitations.append(
             f"On-manifold vs. isotropic null confound (top-50 PC energy "
-            f"{manifold['named_vectors']['lateral']['pc_energy']['50'] * 100:.1f}% vs. "
-            f"{manifold['random_group']['pc50_mean'] * 100:.1f}%); P2 rank {p2_frag['observed_rank']:.2f} has "
-            f"{p2_frag['prob_gt_threshold'] * 100:.1f}% bootstrap exceedance and ITT rank "
+            f"{manifold['named_vectors']['lateral']['pc_energy']['50'] * 100:.2f}% vs. "
+            f"{manifold['random_group']['pc50_mean'] * 100:.2f}%); P2 rank {p2_frag['observed_rank']:.2f} has "
+            f"{p2_frag['prob_gt_threshold'] * 100:.2f}% bootstrap exceedance and ITT rank "
             f"{review_data['raw']['fresh_audit']['p2_itt_rank']:.2f}; shuffled-19 even drift is "
             f"{shuf_even['mean']:+.3f} m/s [{shuf_even['two_way_ci95'][0]:+.3f}, {shuf_even['two_way_ci95'][1]:+.3f}]"
         )
@@ -268,12 +273,13 @@ def build_evidence(root: Path, verified: dict, *, output_root: Path | None = Non
         "Fresh audit consumed the convention-reserved application cohort",
         "Additional publication intervals are descriptive and unadjusted; no new selection or simulation",
     ])
+    review_date = review_data["audit_date"] if review_data is not None else "2026-12-05"
     metadata = {
         "title": "Ant world-Y velocity steering", "status": original["status"],
         "coordinate": "world-Y ground-plane velocity (m/s)",
         "estimand": "Equal-episode mean of available post-onset velocities; prefix-only episodes receive zero and remain failed pairs",
         "warmup": warmup, "dt": float(next(iter(fitting.values()))["dt"]),
-        "featured": {"cohort": "confirmation", "condition": f"lateral__{selected['alpha']:+.4f}"},
+        "featured": {"cohort": "confirmation", "condition": primary_condition},
         "reward_curve_definition": (
             "At endpoint t each displayed reward is the mean of the preceding block of up to 10 transitions; t=0 has no reward. "
             "Positions integrate original saved velocities at block endpoints. Curves stop at the recorded episode end; total_return sums all original rewards."
@@ -282,27 +288,33 @@ def build_evidence(root: Path, verified: dict, *, output_root: Path | None = Non
         "source_links": [
             {"label": "Original numerical results", "url": REPO_URL + "/blob/main/reports/ant-classic-005/results.json"},
             {"label": "Independent audit and preregistration", "url": REPO_URL + "/blob/main/reports/ant-classic-005-independent-audit.md"},
-            {"label": "Independent 2026-12-05 NeurIPS-style adversarial review", "url": REPO_URL + "/blob/main/reports/reviews/neurips-adversarial-review-2026-12-05.md"},
+            {"label": f"Independent {review_date} NeurIPS-style adversarial review", "url": REPO_URL + f"/blob/main/reports/reviews/neurips-adversarial-review-{review_date}.md"},
+            {"label": "Independent 2026-12-06 CPU-only fact-check & citation audit", "url": REPO_URL + "/blob/main/reports/reviews/independent-fact-check-2026-12-06.md"},
             {"label": "Pinned steering vectors", "url": "https://huggingface.co/BurnyCoder/rl-locomotion-steering-vectors/blob/1cd00cfcce13bcb86f1c370a71889ce6d34c278e/experiments/ant-classic-005/vectors.npz"},
             {"label": "Fixed-camera paired video", "url": "https://github.com/user-attachments/assets/9e0719a6-c15b-474e-b74e-3c5e70954e2a"},
         ],
     }
+    provenance = {key: value for key, value in verified.items() if key != "files"}
+    provenance["auxiliary_repo_inputs"] = aux_hashes
     evidence = {
         "schema_version": 1, "metadata": metadata,
-        "provenance": {key: value for key, value in verified.items() if key != "files"},
+        "provenance": provenance,
         "cohorts": cohorts,
         "fitting": {"saturation": _saturation(fitting, warmup), "fresh_baseline_saturation": fresh_saturation},
         "audit": audit, "fresh_audit": fresh, "directions": directions,
         "original_results": original, "original_manifest": manifest, "selection": selection,
     }
     if review_data is not None:
-        # Retain compact verified summary fields from the independent 2026-12-05 audit without bloating site JSON.
+        # Retain compact verified summary fields from the independent audit without bloating site JSON.
+        primary_conf = review_data["raw"]["ant_confirmation"][primary_condition]
         evidence["independent_review"] = {
             "audit_date": review_data["audit_date"],
+            "replays_checked": len(review_data["live"]["replays"]),
+            "reward_steps_checked": int(review_data["live"].get("reward_formula_steps_checked", 10_000)),
             "confirmation_itt": {
-                "y_velocity_itt_mean": review_data["raw"]["ant_confirmation"]["lateral__-0.1000"]["y_velocity_itt_mean"],
-                "y_velocity_itt_ci95": review_data["raw"]["ant_confirmation"]["lateral__-0.1000"]["y_velocity_itt_ci95"],
-                "x_distance_retention_pct": review_data["raw"]["ant_confirmation"]["lateral__-0.1000"]["x_distance_retention_pct"],
+                "y_velocity_itt_mean": primary_conf["y_velocity_itt_mean"],
+                "y_velocity_itt_ci95": primary_conf["y_velocity_itt_ci95"],
+                "x_distance_retention_pct": primary_conf["x_distance_retention_pct"],
             },
             "p2_fragility": review_data["raw"]["fresh_audit"]["p2_fragility"],
             "p2_itt_rank": review_data["raw"]["fresh_audit"]["p2_itt_rank"],

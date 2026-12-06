@@ -282,7 +282,7 @@ def test_real_templates_render_complete_pdfs_and_are_idempotent(publication_sour
     assert "mechanistic-audit.png" in readme and "neurips-adversarial-review-2026-12-05.md" in readme
     assert "Antigravity" not in readme  # AI statement belongs in the paper only, never README.md.
     paper_text = (first / "reports/paper.md").read_text(encoding="utf-8")
-    assert "Hypercurious Lab" in paper_text and "burian.lib@gmail.com" in paper_text and "Date: 2026-12-05" in paper_text
+    assert "Hypercurious Lab" in paper_text and "burian.lib@gmail.com" in paper_text and "Date: 2026-12-06" in paper_text
     assert "mechanistic-audit.png" in paper_text and "Antigravity" in paper_text
     assert "neurips-adversarial-review-2026-12-05.md" in (first / "docs/huggingface-model-card.md").read_text(encoding="utf-8")
     assert outside_generated_blocks(readme) == outside_generated_blocks(original_readme.decode("utf-8"))

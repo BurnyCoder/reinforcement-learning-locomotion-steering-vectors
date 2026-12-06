@@ -1,6 +1,6 @@
 """Local: read explicit .env settings; global: serialize the complete protocol.
 
-Sources: https://bbc2.github.io/python-dotenv/ ; https://docs.python.org/3.12/library/dataclasses.html
+Sources: https://saurabh-kumar.com/python-dotenv/ ; https://github.com/theskumar/python-dotenv ; https://docs.python.org/3.12/library/dataclasses.html
 https://docs.python.org/3.12/library/math.html#math.isfinite
 https://docs.python.org/3.12/library/string.html#format-specification-mini-language
 """

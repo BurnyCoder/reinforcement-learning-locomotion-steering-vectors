@@ -101,16 +101,16 @@ def _network(axis, context: dict, size: float) -> None:
     axis.axis("off")
     axis.set(xlim=(0, 1), ylim=(0, 1))
     axis.text(0, 1, "Architecture", transform=axis.transAxes, ha="left", va="top", fontsize=size + 2, fontweight="bold", color=BLUE)
-    box = {"boxstyle": "round,pad=0.35", "fc": "#eef4fa", "ec": BLUE}
+    box = {"boxstyle": "round,pad=0.32", "fc": "#eef4fa", "ec": BLUE}
     rows = [(.76, f"Observation ({context['observation_dim']})"), (.585, f"Linear → ReLU: h₁ ({context['hidden_dim']})"),
             (.41, "+"), (.235, "Remaining actor layers (frozen)"), (.06, f"Action ({context['action_dim']})")]
     for y, label in rows:
-        axis.text(.36, y, label, ha="center", va="center", fontsize=size, bbox={**box, "boxstyle": "circle,pad=0.2"} if label == "+" else box)
+        axis.text(.31, y, label, ha="center", va="center", fontsize=size - .2, bbox={**box, "boxstyle": "circle,pad=0.2"} if label == "+" else box)
     for (top, _), (bottom, _) in zip(rows, rows[1:]):
-        axis.annotate("", xy=(.36, bottom + .05), xytext=(.36, top - .05), arrowprops={"arrowstyle": "->", "color": GRAY})
-    axis.text(.8, .41, f"strength × vector\n(α = {context['alpha']}, ‖v‖ = {context['norm']})", ha="center", va="center",
-              fontsize=size - .8, bbox={**box, "fc": "#fbf1e6", "ec": ORANGE})
-    axis.annotate("", xy=(.4, .41), xytext=(.61, .41), arrowprops={"arrowstyle": "->", "color": ORANGE})
+        axis.annotate("", xy=(.31, bottom + .05), xytext=(.31, top - .05), arrowprops={"arrowstyle": "->", "color": GRAY})
+    axis.text(.74, .41, f"strength × vector\n(α = {context['alpha']}, ‖v‖ = {context['norm']})", ha="center", va="center",
+              fontsize=size - 1.1, bbox={"boxstyle": "round,pad=0.26", "fc": "#fbf1e6", "ec": ORANGE})
+    axis.annotate("", xy=(.35, .41), xytext=(.53, .41), arrowprops={"arrowstyle": "->", "color": ORANGE})
 
 
 def _draw_lateral_time(axis, cohort: dict, root: Path, warmup_seconds: float, legend_size: float) -> None:
@@ -161,14 +161,14 @@ def _poster(context: dict, evidence: dict, root: Path, path: Path) -> Path:
     Every panel is its own subfigure, so text panels are not squeezed by neighbouring tick labels.
     """
     figure = plt.figure(figsize=(14, 9), layout="constrained")
-    header, body = figure.subfigures(2, 1, height_ratios=[.1, 1])
-    head = header.add_subplot()
-    head.axis("off")
-    head.text(.5, .98, "Causal activation steering in frozen RL locomotion policies",
-              transform=head.transAxes, ha="center", va="top", fontsize=24, fontweight="bold", color="#13202d")
-    head.text(.5, .02, f"Libor “Burny” Burian · Hypercurious Lab · {REPO}",
-              transform=head.transAxes, ha="center", va="bottom", fontsize=11, color=GRAY)
-    columns = body.subfigures(1, 4, width_ratios=[1, 1.15, 1.2, 1], wspace=.02)
+    # Place the poster banner in fixed figure coordinates rather than a constrained top subfigure so
+    # Matplotlib's kiwisolver tie-breaking cannot shift the subtitle line across PYTHONHASHSEED values.
+    figure.get_layout_engine().set(rect=(0.0, 0.0, 1.0, 0.905))
+    figure.text(.5, .982, "Causal activation steering in frozen RL locomotion policies",
+                ha="center", va="top", fontsize=24, fontweight="bold", color="#13202d")
+    figure.text(.5, .922, f"Libor “Burny” Burian · Hypercurious Lab · {REPO}",
+                ha="center", va="bottom", fontsize=11, color=GRAY)
+    columns = figure.subfigures(1, 4, width_ratios=[1, 1.15, 1.2, 1], wspace=.02)
     for column, color in zip(columns, ("#f3f7fb", "#f4f8f6", "#f8f5f2", "#faf3f2")):
         column.set_facecolor(color)
 
@@ -219,7 +219,7 @@ def _poster(context: dict, evidence: dict, root: Path, path: Path) -> Path:
 
 def build_summary_images(evidence: dict, output_root: Path, root: Path) -> list[Path]:
     """Build both README summary images from saved evidence; episode shards are read from output_root."""
-    context = source_context(root, evidence)
+    context = source_context(root, evidence, shard_root=output_root, include_example_table=False)
     context.update(halfcheetah_context(root))
     folder = output_root / "reports/ant-publication/summary"
     return [_overview(context, evidence, output_root, folder / "overview-x.png"), _poster(context, evidence, output_root, folder / "poster.png")]

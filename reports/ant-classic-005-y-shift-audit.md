@@ -1,6 +1,6 @@
 # Ant 005 world-Y shift: label specificity, generic drift and mechanism
 
-**Erratum, 2026-10-29:** The [independent saved-data check](fact-check-2026-10-29/report.md) verifies original effects and later audit comparisons. Historical power calculations and test records here are attributed results unless explicitly recomputed there. Random/shuffled ranks require an exchangeability null for calibrated p-values; matched norm alone is insufficient. Original numbers and decisions are preserved.
+**Erratum, 2026-10-29 & 2026-12-06:** The [2026-10-29 independent saved-data check](fact-check-2026-10-29/report.md), [2026-12-05 NeurIPS-style adversarial review](reviews/neurips-adversarial-review-2026-12-05.md), and [2026-12-06 CPU fact-check](reviews/independent-fact-check-2026-12-06.md) verify original effects and later audit comparisons. Historical power calculations and test records here are attributed results unless explicitly recomputed there. Random/shuffled ranks require an exchangeability null for calibrated p-values; matched norm alone is insufficient, and isotropic draws lie off the low-effective-rank activation manifold. Original numbers and decisions are preserved.
 
 **Historical saved-data audit.** The [original narrative snapshot](https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/fc8cf6337e92fbbe0fba9746671e0afd55b8149c/reports/ant-classic-005-y-shift-audit.md) preserves the earlier wording; its numerical artifacts are unchanged. The [current generated findings](ant-classic-005-findings.md) incorporate later evidence and interpretation corrections. For regeneration without replay, use [saved-evidence publication](../docs/methodology.md#saved-evidence-publication). The later observation comparator also has a [clipped-wrench limitation](../docs/methodology.md#calibration-controls-and-fresh-evaluation); no exact physical-state equivalence or sole semantic mediator is established.
 
@@ -37,7 +37,7 @@ The [audit script](../scripts/audit_ant005_specificity.py) runs three named phas
    - The isotropic-random comparison supports specificity only weakly: rank 1 of 7 at |α| = 0.1, p = 1/7.
 2. **The selected validation shift has an uncertain sign-independent component.** The original sign-count argument for a generic drift was invalid because directions share one baseline; the correction below supersedes it.
    - *Later correction* ([mechanism audit](ant-classic-005-mechanism-audit.md) §3): every one of these even parts shares a single baseline, so they are not separate pieces of evidence. Resampled jointly, the generic drift is +0.074 [−0.027, +0.164] m/s at |α| = 0.05 and +0.108 [+0.020, +0.187] at 0.1. The quarter (26%) has an interval of about [8%, 39%].
-3. **The measured path change accompanies a bounded heading offset.** On average the direction of travel rotates by +3.84°. The time course does not show a continuing turn, and the aggregate body-relative comparison does not support sidestepping toward +Y. Individual paths still wander, as the seed-510000 movie shows.
+3. **The measured path change accompanies a finite-horizon heading offset.** On average the direction of travel rotates by +3.84°. The observed 1,000-step time course does not show a continuing turn, and the aggregate body-relative comparison does not support sidestepping toward +Y (finite-horizon geometry does not establish bounded long-run behavior; see [kinematics follow-up](fact-check-2026-10-29/kinematics-follow-up.md)). Individual paths still wander, as the seed-510000 movie shows.
    - *Later correction* ([mechanism audit](ant-classic-005-mechanism-audit.md) §1–2): the torso turns +5.23°, more than the path does, so the rotation is not rigid. Seen from the torso, the direction of travel shifts −1.39° [−2.03, −0.85].
 
 ## 1. The turning contrast moves world Y more than the lateral contrast
@@ -62,7 +62,7 @@ Its yaw-rate response is negligible: the recorded turning effect at −0.1 is +0
 
 What this means:
 - Two nearly orthogonal contrast directions, fitted on different labels, both shift world Y. The one fitted on the *wrong* label shifts it more.
-- So the effect does not identify a lateral-specific direction. At |α| = 0.1 all four contrast-derived directions (two primaries, two shuffles) have larger |odd| world-Y responses (0.338–0.596 m/s) than every isotropic draw (at most 0.209). They lie in the dominant activation subspace, whose participation ratio the rigor audit measured at 7.45.
+- So the effect does not identify a lateral-specific direction. At |α| = 0.1 all four contrast-derived directions (two primaries, two shuffles) have larger |odd| world-Y responses (0.338–0.596 m/s) than every isotropic draw (at most 0.209). They lie in the dominant activation subspace, whose window-mean covariance participation ratio the rigor audit measured at 7.45 (the timestep-level participation ratio across all 53,409 post-onset fitting states is 12.63/256; see [audit-2026-12-05.json](reviews/audit-2026-12-05.json)).
 - This sharpens the rigor audit's "partly specific" verdict. At the selected magnitude the vector exceeds the six measured isotropic draws, but not other contrast-derived directions; that small reference set does not establish a population-level specificity claim.
 
 **Falsifier.** The specificity reading would have been strengthened if other-label contrast directions had responded less than the primary. They responded more.
@@ -71,7 +71,7 @@ What this means:
 
 The rigor audit noted, as unexplained, that all three lateral-family random directions share the primary's odd sign. The turning family contributes three more isotropic draws, with the same norm and the same seeds. Their odd world-Y responses at |α| = 0.1 are −0.138, +0.053 and +0.045: mixed signs and small. Across all six draws, signs agree with the primary four times out of six. That is consistent with chance; the earlier three-of-three result had probability 1/8.
 
-Treating the six as exchangeable reference directions gives a rank test on |odd| (`isotropic_rank_tests`; p = (1 + #reference ≥ observed)/(k + 1), Barnard's Monte Carlo test):
+Treating the six as exchangeable reference directions gives a rank test on |odd| (`isotropic_rank_tests`; p = (1 + #reference ≥ observed)/(k + 1), Barnard's Monte Carlo test as reviewed in [Myllymäki et al., 2017](https://arxiv.org/abs/1307.0239)):
 
 | \|α\| | Primary \|odd\| | Largest isotropic \|odd\| | Rank p (1 of 7 is 0.143) |
 | --- | ---: | ---: | ---: |
@@ -86,9 +86,9 @@ With six reference directions, p cannot fall below 1/7. Reaching p ≤ 0.05 need
 
 The even part is positive in **17 of 18** non-shuffled entries at |α| ≤ 0.1. Those entries cover both primaries, the six isotropic directions and the action bias. The single exception is the lateral primary at 0.05 (−0.005). Many individual even intervals include zero. The original inference of a generic drift from this sign count was incorrect because the entries share a baseline; the joint-seed analysis below supersedes that inference.
 
-*Later correction* ([mechanism audit](ant-classic-005-mechanism-audit.md) §3): consistency of sign across directions is not independent evidence. All 18 entries subtract the same ten baseline episodes, whose mean (+0.125 m/s) is below the confirmation baseline (+0.181 m/s). Averaging within seed and resampling seeds jointly gives +0.074 [−0.027, +0.164] m/s at |α| = 0.05 and +0.108 [+0.020, +0.187] m/s at 0.1. The generic drift is therefore unsupported at 0.05 and marginal at 0.1.
+*Later correction* ([mechanism audit](ant-classic-005-mechanism-audit.md) §3): consistency of sign across directions is not independent evidence. All 18 entries subtract the same ten baseline episodes, whose mean (+0.125 m/s) is below the confirmation baseline (+0.181 m/s over the `n = 29` post-onset pairs excluding prefix-only seed 520025). Averaging within seed and resampling seeds jointly gives +0.074 [−0.027, +0.164] m/s at |α| = 0.05 and +0.108 [+0.020, +0.187] m/s at 0.1. The generic drift is therefore unsupported at 0.05 and marginal at 0.1.
 
-The baseline already drifts that way: +0.125 m/s in validation and +0.175 m/s in confirmation. For the locked condition, the even part is +0.142 of the +0.545 m/s validation effect, about 26%. The rest is the sign-dependent part, −(−0.403) = +0.403.
+The baseline already drifts that way: +0.125 m/s in validation and +0.175 m/s in confirmation (`n = 30` including the prefix-zero seed 520025). For the locked condition, the even part is +0.142 of the +0.545 m/s validation effect, about 26%. The rest is the sign-dependent part, −(−0.403) = +0.403.
 
 Confirmation ran only α = −0.1, so it cannot separate the two parts on fresh resets. The selected random controls' confirmation effects, +0.15 to +0.25 m/s, are consistent with this drift plus their chance-aligned odd parts.
 
@@ -107,7 +107,7 @@ The phase `heading_time_course` uses the thirty confirmation pairs, with locked 
 What the table shows:
 - After a one-off yaw transient in the first 100 steps, the heading offset stays within roughly 4–7° and does not grow.
 - If the onset yaw rate of +0.0174 rad/s had persisted, heading would have drifted about 45° by step 1000.
-- The intervention therefore shifts the heading the closed-loop policy holds. It does not make the Ant turn continuously.
+- The intervention therefore shifts the heading over the observed 1,000-step horizon rather than inducing a uniform continuing turn; finite-horizon geometry does not establish that the heading offset stays bounded at longer horizons ([kinematics follow-up](fact-check-2026-10-29/kinematics-follow-up.md)).
 
 The direction of net post-onset travel rotates by **+3.84°** [+3.01, +4.58]: median +3.75°, 28 of 29 pairs positive, sign-flip p = 5×10⁻⁶ (the 200,000-flip floor). This is the most direct summary of the path shift, because it needs no torso-orientation convention.
 

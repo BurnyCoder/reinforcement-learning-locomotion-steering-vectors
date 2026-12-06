@@ -150,7 +150,13 @@ def audit_measurement_table(records: list[dict], *, negative_only: bool = False)
     return markdown_table(["Audit arm", "Δ world-Y m/s", "95% interval", "Forward speed retained", "Squared-action change", "Failures"], rows)
 
 
-def source_context(root: Path, evidence: dict) -> dict:
+def source_context(
+    root: Path,
+    evidence: dict,
+    *,
+    shard_root: Path | None = None,
+    include_example_table: bool = True,
+) -> dict:
     """Bind named prose fields to the original results and later audit, with explicit cohorts."""
     read = lambda path: json.loads((root / path).read_text(encoding="utf-8"))
     result = read("reports/ant-classic-005/results.json")
@@ -198,7 +204,6 @@ def source_context(root: Path, evidence: dict) -> dict:
         audit_seed_first=fresh["seeds"][0], audit_seed_last=fresh["seeds"][-1],
         replication_first=min(manifest["seed_splits"]["replication"]), replication_last=max(manifest["seed_splits"]["replication"]),
         source_revision=read("reports/ant-publication/inputs.json")["revision"],
-        clipping_table="", fresh_table="",
         rank_qualification=("These ranks describe comparisons with the specified control ensembles. Treating them as calibrated p-values requires exchangeability under an explicit null; norm matching alone does not make a label-derived, selected primary exchangeable with random directions. See [statistical assumptions](" + GIT + "docs/methodology.md#statistical-assumptions-and-rank-interpretation)."),
     )
     context["cohort_table"] = markdown_table(["Cohort", "Seeds", "Role"], [
@@ -235,8 +240,10 @@ def source_context(root: Path, evidence: dict) -> dict:
         clipping_rows.append([label, value["states_saturated"], value["states"], number(value["fraction"] * 100, 2) + "%"])
     context["clipping_table"] = markdown_table(["Saved cohort", "States with clipped planar wrench component", "Post-onset states", "Pooled fraction"], clipping_rows)
     context["evidence_json"] = "[generated evidence](" + GIT + "reports/ant-publication/evidence.json)"
-    # Bind 2026-12-05 independent audit diagnostics directly from saved evidence so zero prose numbers are hand-typed.
-    review = evidence["independent_review"]
+    # Bind independent audit diagnostics directly from saved evidence so zero prose numbers are hand-typed.
+    review = evidence.get("independent_review")
+    if review is None:
+        raise ValueError("independent_review evidence is required to render publication documents")
     p2_frag = review["p2_fragility"]
     shuf_even = review["shuffled_even_summary"]
     wrench_h1 = review["unclipped_wrench_h1"]
@@ -245,9 +252,17 @@ def source_context(root: Path, evidence: dict) -> dict:
     manifold = review["activation_manifold"]
     ols = review["multi_axis_ols"]
     gait = review["baseline_gait_asymmetry"]
+    review_date = review["audit_date"]
     context.update(
-        review_date=review["audit_date"],
-        review_url=GIT + "reports/reviews/neurips-adversarial-review-2026-12-05.md",
+        publication_date="2026-12-06",
+        review_date=review_date,
+        review_rel=f"reviews/neurips-adversarial-review-{review_date}.md",
+        review_path=f"reports/reviews/neurips-adversarial-review-{review_date}.md",
+        review_json_path=f"reports/reviews/audit-{review_date}.json",
+        review_url=GIT + f"reports/reviews/neurips-adversarial-review-{review_date}.md",
+        factcheck_2026_12_06_url=GIT + "reports/reviews/independent-fact-check-2026-12-06.md",
+        replay_n=review.get("replays_checked", 8),
+        reward_steps_n=f"{review.get('reward_steps_checked', 10_000):,}",
         conf_itt_mean=number(review["confirmation_itt"]["y_velocity_itt_mean"], 3, True),
         conf_itt_ci=interval(review["confirmation_itt"]["y_velocity_itt_ci95"]),
         conf_xdist_ret=number(review["confirmation_itt"]["x_distance_retention_pct"], 2),
@@ -287,22 +302,27 @@ def source_context(root: Path, evidence: dict) -> dict:
         turn_cos_omega=number(review["feature_gradients"]["omega_z"]["cos_turning"], 3, True),
         shuf_ols_r2=number(ols["shuffled19_g_quat_g_vel_g_omega"]["in_sample_r2"], 3),
         shuf_ols_loo_r2=number(ols["shuffled19_g_quat_g_vel_g_omega"]["loo_r2"], 3),
-        rand_ols_loo_r2=number(ols["random99_g_yaw_g_omega"]["loo_r2"], 3),
+        # Match 3-predictor (g_quat, g_vel, g_omega) on randoms; keep 2-predictor (g_yaw, g_omega) E1 separate.
+        rand_ols_loo_r2=number(ols["random99_g_quat_g_vel_g_omega"]["loo_r2"], 3, True),
+        rand_2axis_ols_loo_r2=number(ols["random99_g_yaw_g_omega"]["loo_r2"], 3),
         base_yaw_deg=number(gait["circular_mean_yaw_deg"], 2, True),
         base_travel_deg=number(gait["mean_travel_angle_deg"], 2, True),
     )
     # README summary, example and comparison fields: reductions of the same saved records, no new estimates.
     dt = evidence["metadata"]["dt"]
     audit_arms = {row["id"]: row["pairedEffect"] for row in cohort["conditions"]}
+    neg_tag = f"{-abs(selected['alpha']):+.4f}"
     shuffled = arm_metrics(next(row for row in result["confirmation"] if row["vector"] == "lateral_shuffled"))
+    effective_shard_root = shard_root if shard_root is not None and (shard_root / "site/data/episodes").is_dir() else root
     context.update(
         control_rate=f"{1 / dt:g}", onset_seconds=f"{cfg['warmup'] * dt:g}", horizon_seconds=f"{cfg['max_steps'] * dt:g}",
-        turning_effect=number(audit_arms["turning__-0.1000"]["mean"], 3, True), turning_ci=interval(audit_arms["turning__-0.1000"]["ci95"]),
-        parallel_effect=number(audit_arms["heading_parallel__-0.1000"]["mean"], 3, True), parallel_ci=interval(audit_arms["heading_parallel__-0.1000"]["ci95"]),
-        orthogonal_effect=number(audit_arms["heading_orthogonal__-0.1000"]["mean"], 3, True), orthogonal_ci=interval(audit_arms["heading_orthogonal__-0.1000"]["ci95"]),
+        turning_effect=number(audit_arms[f"turning__{neg_tag}"]["mean"], 3, True), turning_ci=interval(audit_arms[f"turning__{neg_tag}"]["ci95"]),
+        parallel_effect=number(audit_arms[f"heading_parallel__{neg_tag}"]["mean"], 3, True), parallel_ci=interval(audit_arms[f"heading_parallel__{neg_tag}"]["ci95"]),
+        orthogonal_effect=number(audit_arms[f"heading_orthogonal__{neg_tag}"]["mean"], 3, True), orthogonal_ci=interval(audit_arms[f"heading_orthogonal__{neg_tag}"]["ci95"]),
         shuffled_effect=number(shuffled["effect"], 3, True), shuffled_retention=percent(shuffled["retention"]),
         shuffled_failures=f"{shuffled['failures']}/{shuffled['n']}",
-        plain_comparison=plain_comparison(result["confirmation"]), example_table=example_table(root, evidence),
+        plain_comparison=plain_comparison(result["confirmation"]),
+        example_table=example_table(effective_shard_root, evidence) if include_example_table else "",
     )
     return context
 
@@ -329,7 +349,7 @@ def replace_readme_results(text: str, content: str, block: str = "RESULTS") -> s
 def render_documents(root: Path, evidence: dict, output_root: Path | None = None) -> list[Path]:
     """Render generated sections into the requested tree; --check uses a temporary output tree."""
     destination = output_root or root
-    context = source_context(root, evidence)
+    context = source_context(root, evidence, shard_root=destination)
     from .halfcheetah import context as halfcheetah_context
     context.update(halfcheetah_context(root))
     template_root = root / "docs/publication"
@@ -342,7 +362,7 @@ def render_documents(root: Path, evidence: dict, output_root: Path | None = None
     outputs["README.md"] = readme
     outputs["docs/huggingface-model-card.md"] = replace_section(read("docs/huggingface-model-card.md"), "## Featured result:", "## Watch the same paired episode", template("featured.md.in").replace("## Featured experiment:", "## Featured result:", 1))
     outputs["docs/huggingface-model-card.md"] = replace_section(outputs["docs/huggingface-model-card.md"], "## Download and apply the vector", "## Research record", template("model-use.md.in"))
-    outputs["docs/huggingface-model-card.md"] = re.sub(r"^\| `ant-classic-005`.*$", f"| `ant-classic-005` | World-Y effect on {context['n']} confirmation pairs and {context['fresh_n']} audit resets; original `confirmation_failed`; no formal replication |", outputs["docs/huggingface-model-card.md"], flags=re.MULTILINE)
+    outputs["docs/huggingface-model-card.md"] = re.sub(r"^\| `ant-classic-005`.*$", f"| `ant-classic-005` | World-Y effect on {context['n']} confirmation pairs and {context['fresh_n']} audit resets; original `{context['status']}`; no formal replication |", outputs["docs/huggingface-model-card.md"], flags=re.MULTILINE)
     outputs["reports/ant-classic-005-findings.md"] = template("findings.md.in")
     outputs["reports/ant-classic-005-independent-audit.md"] = template("independent.md.in")
     outputs["reports/ant-publication-completion.md"] = template("completion.md.in")
@@ -353,6 +373,7 @@ def render_documents(root: Path, evidence: dict, output_root: Path | None = None
         count=1,
         flags=re.MULTILINE,
     )
+    paper = re.sub(r"^Date: .*$", f"Date: {context['publication_date']}", paper, count=1, flags=re.MULTILINE)
     paper = replace_section(paper, "## Abstract", "## 1. Research question", template("abstract.md.in"))
     paper = replace_section(paper, "## 4. HalfCheetah:", "## 5. Ant:", template("paper-halfcheetah.md.in"))
     paper = replace_section(paper, "## 5. Ant:", "## 9. Reproducibility", template("paper-ant.md.in"))

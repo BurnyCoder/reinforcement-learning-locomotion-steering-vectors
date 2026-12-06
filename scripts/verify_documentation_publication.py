@@ -22,7 +22,9 @@ from urllib.request import Request, urlopen  # Local: perform public HTTP reads;
 from huggingface_hub import HfApi  # Local: use the supported repository inventory; global: pin the exact public revision.
 from rl_locomotion_steering_vectors.storage import save_json, start_logging, utc_now  # Local: reuse serialization and logging; global: avoid a second artifact framework.
 
-REPO = "BurnyCoder/rl-locomotion-steering-vectors"  # Local: identify the authorized public repository; global: keep the check scoped.
+HF_REPO = "BurnyCoder/rl-locomotion-steering-vectors"  # Local: identify the authorized public Hugging Face repository; global: keep the check scoped.
+GITHUB_REPO = "BurnyCoder/reinforcement-learning-locomotion-steering-vectors"  # Local: canonical GitHub repository slug after rename; global: avoid 301 redirects in API/raw checks.
+REPO = HF_REPO  # Backward-compatible alias for Hub checks.
 BASELINE = "d0cd2c07e3641531c39037223eb98e309f44c4dc"  # Local: identify pre-correction artifacts; global: keep original evidence immutable.
 BUNDLES = ("hc-classic-001", "hc-running-002", "hc-height-speed-003", "hc-height-speed-004", "ant-classic-005")  # Local: enumerate the five scientific bundles; global: never misclassify paper_assets as an experiment.
 MEDIA = ("676ef6c8-ade4-4f85-a0b7-01d7fcdb86c9", "17286e19-c5a2-4ab9-96ab-f50444d494ca", "9e0719a6-c15b-474e-b74e-3c5e70954e2a")  # Local: retain the three published attachments; global: verify the actual featured videos.
@@ -71,13 +73,13 @@ def verify_media(github_revision: str = "main") -> dict:
         except Exception as error:  # Local: isolate unavailable media; global: still check remaining attachments and README.
             row.update(safe_error(error))  # Local: omit error text and headers; global: never persist temporary access tokens.
         videos.append(row)  # Local: retain every promised attachment; global: do not drop failed checks.
-    readme = {"url": f"https://api.github.com/repos/{REPO}/commits/{quote(github_revision, safe='')}"}  # Local: resolve the requested GitHub ref; global: separate README identity from the Hub's revision.
+    readme = {"url": f"https://api.github.com/repos/{GITHUB_REPO}/commits/{quote(github_revision, safe='')}"}  # Local: resolve the requested GitHub ref; global: separate README identity from the Hub's revision.
     players = expected_players = None  # Local: distinguish unavailable source/rendering from zero players; global: avoid invented verification results.
     try:
         with urlopen(readme["url"], timeout=60) as response:  # Local: read public commit metadata; global: resolve a moving ref once without credentials.
             revision = json.load(response)["sha"]  # Local: keep only the immutable commit; global: exclude unrelated metadata from the evidence.
-        readme.update(git_revision=revision, url=f"https://github.com/{REPO}/tree/{revision}")  # Local: pin the rendered tree; global: make the README check reproducible after later pushes.
-        readme["source_url"] = f"https://raw.githubusercontent.com/{REPO}/{revision}/README.md"  # Local: bind expectations to the same commit; global: support historical and concise README layouts.
+        readme.update(git_revision=revision, url=f"https://github.com/{GITHUB_REPO}/tree/{revision}")  # Local: pin the rendered tree; global: make the README check reproducible after later pushes.
+        readme["source_url"] = f"https://raw.githubusercontent.com/{GITHUB_REPO}/{revision}/README.md"  # Local: bind expectations to the same commit; global: support historical and concise README layouts.
         with urlopen(readme["source_url"], timeout=60) as response:
             source = response.read().decode("utf-8")
         expected_players = len(re.findall(r"^https://github\.com/user-attachments/assets/[0-9a-fA-F-]+$", source.replace("\r\n", "\n"), re.MULTILINE))  # Local: count standalone attachment URLs; global: ordinary camera links do not promise embedded players.

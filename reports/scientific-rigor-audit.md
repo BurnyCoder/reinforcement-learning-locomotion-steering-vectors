@@ -89,7 +89,7 @@ What this shows:
 
 Why this happens:
 - Isotropic 256-dimensional directions have cosine SD 1/√256 = 0.0625.
-- Shuffled contrasts lie in the span of centered window means, as does the primary. The saved covariance participation ratios, (Σλ)²/Σλ², are 7.45 for Ant and 3.30 for HalfCheetah. These describe variance concentration, not matrix rank or guaranteed confinement to leading principal components. Small nonzero eigenvalues can coexist with a small participation ratio; [numerical rank](https://numpy.org/doc/1.26/reference/generated/numpy.linalg.matrix_rank.html) is a different quantity.
+- Shuffled contrasts lie in the span of centered window means, as does the primary. The saved window-mean covariance participation ratios, (Σλ)²/Σλ², are 7.45 for Ant and 3.30 for HalfCheetah (distinct from Ant's timestep-level participation ratio of 12.63/256 across all 53,409 post-onset fitting states in [audit-2026-12-05.json](reviews/audit-2026-12-05.json)). These describe variance concentration, not matrix rank or guaranteed confinement to leading principal components. Small nonzero eigenvalues can coexist with a small participation ratio; [numerical rank](https://numpy.org/doc/1.26/reference/generated/numpy.linalg.matrix_rank.html) is a different quantity.
 - The reported reshuffle experiment measures substantial overlap for these families. Sharing a span alone does not guarantee large overlap with the primary.
 
 Consequences:
@@ -127,12 +127,12 @@ The 004 calibration passes and locked −31.89% confirmation slowdown therefore 
 
 By contrast, two responses are genuinely bidirectional:
 - **Ant world-Y velocity.** At |α| = 0.1 the odd part is −0.403 m/s against an even part of +0.142 m/s.
-- **HalfCheetah torso height.** At |α| = 0.05 the odd part is +4.5 cm and the even part rounds to 0.0 cm. The tested random and shuffled height controls' odd parts are at most 1.9 cm in magnitude at |α| ≤ 0.1. This is a descriptive comparison with the small selected control set, not an established label-specificity result. It was never confirmed, because its speed cost exceeded the 10% allowance.
+- **HalfCheetah torso height.** At |α| = 0.05 the odd part is +4.5 cm and the even part rounds to 0.0 cm. The tested random and shuffled height controls' odd parts are at most 1.92 cm in magnitude at |α| ≤ 0.1 (`height_shuffled` at `|α| = 0.05` has `|odd| = 1.921 cm` in [rigor-audit.json](scientific-rigor-audit/rigor-audit.json)). This is a descriptive comparison with the small selected control set, not an established label-specificity result. It was never confirmed, because its speed cost exceeded the 10% allowance.
 
 ## 5. Post hoc hypothesis: reward-aligned behaviors respond quadratically
 
 The pattern above has a compact explanation. It was **formulated after seeing these data** and requires a fresh test.
-- Assume, additionally, that the evaluated deterministic policy is a local maximizer of a twice-differentiable return function **along this activation-intervention path**. Then the first derivative vanishes and the second is non-positive, giving R(α) ≈ R(0) + ½R″(0)α² ([second-order necessary conditions](https://ee.iitm.ac.in/uday/notes/opt/uo.html); Nocedal & Wright, *Numerical Optimization*, 2nd ed., ch. 2). Training with SAC/TQC does not establish these assumptions for deterministic evaluation or for hidden-state perturbations.
+- Assume, additionally, that the evaluated deterministic policy is a local maximizer of a twice-differentiable return function **along this activation-intervention path**. Then the first derivative vanishes and the second is non-positive, giving R(α) ≈ R(0) + ½R″(0)α² ([second-order necessary conditions](https://ee.iitm.ac.in/uday/notes/opt/uo.html); [Nocedal & Wright, *Numerical Optimization*, 2nd ed., 2006, ch. 2](https://doi.org/10.1007/978-0-387-40065-5)). Training with SAC/TQC does not establish these assumptions for deterministic evaluation or for hidden-state perturbations.
 - Forward velocity is one component of the environment reward, alongside control costs and, for Ant, health/contact terms ([HalfCheetah](https://gymnasium.farama.org/environments/mujoco/half_cheetah/), [Ant](https://gymnasium.farama.org/environments/mujoco/ant/)). A local maximum of total return does not imply a local maximum of velocity alone.
 - A descriptor absent as an explicit reward term can still affect return through dynamics, survival and action costs. Under an additional rigid planar-rotation approximation with fixed speed, the forward component contains cos θ; the experiments do not establish that all effects of heading enter only through this term.
 
@@ -161,7 +161,7 @@ Each is a short qualifying statement linked to this report. No data, thresholds 
 - [Experiment register](experiments.md): audit entry, hypothesis verdict and new terms.
 - [Ant findings](ant-classic-005-findings.md) and [004 findings](hc-height-speed-004-findings.md): one qualifying paragraph each.
 - [Paper](paper.md) / [PDF](paper.pdf):
-  - §4.2 control interpretation;
+  - §4 control interpretation;
   - §6 wording ("promising practical lateral intervention" replaced);
   - a §8 paragraph summarizing sections 2–5.
 - [Sources](../docs/sources.md): randomization-test and optimality references.

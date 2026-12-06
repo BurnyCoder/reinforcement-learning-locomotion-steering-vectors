@@ -121,9 +121,9 @@ def window_means(values, length: int, windows) -> np.ndarray:
 
 
 def rank_pvalue(observed: float, reference) -> float:
-    """Local: one-sided Monte Carlo rank test. Global: compare one vector's response with exchangeable random directions."""
+    """Local: one-sided Monte Carlo comparison rank. Global: calibrated as a p-value only when observed and reference statistics are exchangeable under the null."""
     reference = np.asarray(reference, dtype=float)  # Statistics of the comparison directions.
-    return (1 + int(np.sum(reference >= observed - 1e-12))) / (len(reference) + 1)  # Barnard's exact-level rule; ties count as extreme, which is conservative.
+    return (1 + int(np.sum(reference >= observed - 1e-12))) / (len(reference) + 1)  # Phipson & Smyth (2010) / Barnard rank arithmetic; ties count as extreme.
 
 
 def pairs_for_power(sd: float, delta: float, alpha: float = 0.05, power: float = 0.8) -> int:

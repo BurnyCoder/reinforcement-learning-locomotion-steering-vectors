@@ -12177,12 +12177,12 @@
   },
   "protocols": {
     "reports/ant-classic-005-independent-audit-preregistration.md": {
-      "current_sha256": "365f62f7d21e04087373cc30248e62b4d05e119ce479ac8b4a736b278de702ac",
+      "current_sha256": "54c57eb8296dfd8b50721c8c56e7f7b79a021530f66b5b8a2738935864ef09c7",
       "first_git_record": "ea11e757326b06ac54c7dddc2d9bf328ce1b9a41|2026-10-16T16:25:40+02:00|2026-10-16T16:25:40+02:00",
       "limitation": "Git dates do not prove push time or absence of unrecorded prior observations"
     },
     "reports/ant-classic-005-preregistration.md": {
-      "current_sha256": "ae528f9400b3fbca21212aaf0ca2df9dbd0564afd00ccf890a0aa792d002913c",
+      "current_sha256": "bdd8eb3bdc2c98dfcae0fafc5692527966bbe51cc3f1410477a3cd0d7a645f1b",
       "first_git_record": "23774522cd6fbd69a986c8a09b18b55266918372|2026-09-08T01:57:51+02:00|2026-09-08T01:57:51+02:00",
       "limitation": "Git dates do not prove push time or absence of unrecorded prior observations"
     },

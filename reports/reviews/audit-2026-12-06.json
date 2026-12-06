@@ -1,0 +1,471 @@
+{
+  "audit_date": "2026-12-06",
+  "cpu_live_physics": {
+    "any_requires_grad": false,
+    "cos_g_quat_g_vel": -0.5240251688945112,
+    "cuda_available": false,
+    "ols": {
+      "random99_2axis": {
+        "in_sample_r2": 0.05448578233419887,
+        "loo_r2": -0.011526473531066062
+      },
+      "random99_3axis": {
+        "in_sample_r2": 0.09378891452642169,
+        "loo_r2": 0.007197686778156465
+      },
+      "shuffled19_3axis": {
+        "in_sample_r2": 0.7468718441651563,
+        "loo_r2": 0.5987795270657017
+      }
+    },
+    "parameters_unchanged": true,
+    "post_onset_wrench_states": 9000,
+    "reward_formula_max_err": 8.881784197001252e-16,
+    "reward_steps_checked": 10000,
+    "wrench_act_dir_cos": 0.9984786274250065,
+    "wrench_act_rel_diff": 0.11377355033343294,
+    "wrench_fraction_differing": 0.15555555555555556,
+    "wrench_h1_dir_cos": 0.9970510221305637,
+    "wrench_h1_rel_diff": 0.14934482817944728,
+    "wrench_states_differing": 1400
+  },
+  "five_experiments": {
+    "ant_confirmation": {
+      "lateral__-0.1000": {
+        "baseline_failures": 4,
+        "baseline_reward": 6.2393715860850785,
+        "ci95": [
+          0.3080324277139172,
+          0.4912674960807787
+        ],
+        "effect_mean": 0.4023786944449476,
+        "effort_change_pct": 17.836964736509376,
+        "itt_mean": 0.386848671744367,
+        "speed_retention_pct": 96.82746534085578,
+        "treated_failures": 4,
+        "treated_reward": 5.864425645797957,
+        "x_distance_retention_pct": 97.49921327513445
+      },
+      "lateral_bias__+0.5000": {
+        "baseline_failures": 4,
+        "baseline_reward": 6.2393715860850785,
+        "ci95": [
+          0.07585779066433108,
+          0.1972397436799929
+        ],
+        "effect_mean": 0.1343917100686539,
+        "effort_change_pct": 1.2091689722131482,
+        "itt_mean": 0.13731500652942852,
+        "speed_retention_pct": 99.40401016657508,
+        "treated_failures": 1,
+        "treated_reward": 6.190544929210474,
+        "x_distance_retention_pct": 104.68799868420838
+      },
+      "lateral_random0__-0.0500": {
+        "baseline_failures": 4,
+        "baseline_reward": 6.2393715860850785,
+        "ci95": [
+          0.09492336294154978,
+          0.217243588825493
+        ],
+        "effect_mean": 0.15549830499367878,
+        "effort_change_pct": -4.575460777651541,
+        "itt_mean": 0.1498985293109427,
+        "speed_retention_pct": 97.90178712324703,
+        "treated_failures": 3,
+        "treated_reward": 6.15351006329497,
+        "x_distance_retention_pct": 100.3308783160421
+      },
+      "lateral_random1__-0.1000": {
+        "baseline_failures": 4,
+        "baseline_reward": 6.2393715860850785,
+        "ci95": [
+          0.19463132706364275,
+          0.31103378893982914
+        ],
+        "effect_mean": 0.2528177661875453,
+        "effort_change_pct": 7.339533731802672,
+        "itt_mean": 0.19604938120461218,
+        "speed_retention_pct": 95.71657790285336,
+        "treated_failures": 7,
+        "treated_reward": 5.8966312873779465,
+        "x_distance_retention_pct": 86.69851371177168
+      },
+      "lateral_random2__-0.0500": {
+        "baseline_failures": 4,
+        "baseline_reward": 6.2393715860850785,
+        "ci95": [
+          0.08919678363857565,
+          0.21873801726627046
+        ],
+        "effect_mean": 0.1547247703641529,
+        "effort_change_pct": -6.219228262146991,
+        "itt_mean": 0.12186199718537653,
+        "speed_retention_pct": 96.30900263442287,
+        "treated_failures": 9,
+        "treated_reward": 6.069536373469567,
+        "x_distance_retention_pct": 91.34132668743511
+      },
+      "lateral_shuffled__-0.2000": {
+        "baseline_failures": 4,
+        "baseline_reward": 6.2393715860850785,
+        "ci95": [
+          0.7705655465935645,
+          0.9797429463617205
+        ],
+        "effect_mean": 0.8903884209697999,
+        "effort_change_pct": 14.117923321746373,
+        "itt_mean": 0.7431133011632888,
+        "speed_retention_pct": 88.31027535855455,
+        "treated_failures": 9,
+        "treated_reward": 5.362577210191287,
+        "x_distance_retention_pct": 77.73507856525157
+      }
+    },
+    "ant_cos_lateral_shuffled": 0.5987604635619059,
+    "ant_cos_lateral_turning": 0.11443554498576672,
+    "ant_lateral_norm": 5.1513495445251465,
+    "ant_lateral_offset_norm": 0.5151349544525147,
+    "checkpoints": {
+      "ant": {
+        "actual_sha256": "dea0e6dbb847776ac9e91dc8b7df5ba975742924eb55831d2da08a0abc786ca2",
+        "expected_sha256": "dea0e6dbb847776ac9e91dc8b7df5ba975742924eb55831d2da08a0abc786ca2",
+        "matches": true,
+        "path": "artifacts/base/ant/ant-v5-SAC-medium.zip"
+      },
+      "halfcheetah": {
+        "actual_sha256": "8231919095d5a35a2b799e865e968feca535d5af3f40a4b092947c70a976b7e1",
+        "expected_sha256": "8231919095d5a35a2b799e865e968feca535d5af3f40a4b092947c70a976b7e1",
+        "matches": true,
+        "path": "artifacts/base/halfcheetah/halfcheetah-v5-TQC-medium.zip"
+      }
+    },
+    "experiments": {
+      "ant-classic-005": {
+        "confirmation": 6,
+        "status": "confirmation_failed",
+        "validation": 88
+      },
+      "hc-classic-001": {
+        "confirmation": 0,
+        "status": "extraction_rejected_before_validation",
+        "validation": 0
+      },
+      "hc-height-speed-003": {
+        "confirmation": 0,
+        "status": "no_validation_candidate",
+        "validation": 40
+      },
+      "hc-height-speed-004": {
+        "confirmation": 6,
+        "status": "confirmation_failed",
+        "validation": 72
+      },
+      "hc-running-002": {
+        "confirmation": 0,
+        "status": "no_validation_candidate",
+        "validation": 120
+      }
+    },
+    "failure_mismatches": 0,
+    "max_abs_ci_diff": 0.0,
+    "max_abs_effect_diff": 0.0,
+    "max_hc_speed_gain_pct": 0.40424202858313674,
+    "onset_mismatches": 0,
+    "total_conditions_checked": 332,
+    "total_hc_conditions": 238
+  },
+  "fresh_ant_audit": {
+    "M1_rank": 0.21,
+    "P1_bca_ci95_saved_seed": [
+      0.34562006865850214,
+      0.5917185274627369
+    ],
+    "P1_mean": 0.462103030743214,
+    "P1_positive_pairs": 19,
+    "P1_wilcoxon_p": 3.814697265625e-06,
+    "P2_boot_ci95_indep": [
+      0.02,
+      0.1
+    ],
+    "P2_boot_exceed_gt_005_indep": 0.4785,
+    "P2_itt_rank": 0.06,
+    "P2_matched_horizon_rank": 0.04,
+    "P2_rank": 0.05,
+    "S1_rank": 0.4,
+    "failure_mismatches": 0,
+    "manifold": {
+      "n_post_onset_states": 53409,
+      "neg_post_relu_all_53409": 0.4682886428317325,
+      "neg_post_relu_stride9_5935": 0.46838734730412807,
+      "participation_ratio": 12.626105007735882,
+      "pc50_lateral": 0.9297285916128306,
+      "pc50_random_mean": 0.1931277899648601,
+      "pc50_shuffled_mean": 0.9055033653778518,
+      "pc50_turning": 0.9799928979046479,
+      "top50_variance_fraction": 0.9242060291738661
+    },
+    "max_abs_arm_diff_vs_saved": 0.0,
+    "n_arms": 251,
+    "n_episodes": 5020,
+    "named_directions": {
+      "heading_axis_renorm": {
+        "even": 0.04533627349150948,
+        "failures": [
+          2,
+          2
+        ],
+        "minus_mean": 0.5512549537578375,
+        "odd": -0.505918680266328,
+        "plus_mean": -0.4605824067748185
+      },
+      "heading_orthogonal": {
+        "even": 0.07304208999480673,
+        "failures": [
+          2,
+          2
+        ],
+        "minus_mean": 0.009972510608010611,
+        "odd": 0.0630695793867961,
+        "plus_mean": 0.13611166938160282
+      },
+      "heading_orthogonal_renorm": {
+        "even": 0.1520010379428714,
+        "failures": [
+          8,
+          14
+        ],
+        "minus_mean": -0.13070681321014338,
+        "odd": 0.2827078511530147,
+        "plus_mean": 0.4347088890958862
+      },
+      "heading_parallel": {
+        "even": 0.04923085946076404,
+        "failures": [
+          4,
+          1
+        ],
+        "minus_mean": 0.5696652746187443,
+        "odd": -0.5204344151579802,
+        "plus_mean": -0.4712035556972161
+      },
+      "lateral": {
+        "even": 0.06559178910180223,
+        "failures": [
+          2,
+          2
+        ],
+        "minus_mean": 0.462103030743214,
+        "odd": -0.3965112416414118,
+        "plus_mean": -0.33091945253960964
+      },
+      "turning": {
+        "even": -0.017984623550528538,
+        "failures": [
+          1,
+          0
+        ],
+        "minus_mean": 0.5680519160140307,
+        "odd": -0.5860365395645593,
+        "plus_mean": -0.6040211631150877
+      }
+    },
+    "onset_mismatches": 0,
+    "perception_arms": {
+      "minus": {
+        "bca_ci95_indep": [
+          0.8176267452586576,
+          0.9995269358002754
+        ],
+        "failures": 0,
+        "mean": 0.9034672104359174,
+        "positive_pairs": 20
+      },
+      "plus": {
+        "bca_ci95_indep": [
+          -0.9972614622171555,
+          -0.8156563958109364
+        ],
+        "failures": 0,
+        "mean": -0.9133789643719444,
+        "positive_pairs": 0
+      }
+    },
+    "random_even": {
+      "mean": 0.033581034726793614,
+      "n_directions": 99,
+      "owen_two_way_ci95_indep": [
+        -0.03184259817016666,
+        0.10127333079924397
+      ],
+      "positive_directions": 77
+    },
+    "shuffled_even": {
+      "mean": 0.09226343020469913,
+      "n_directions": 19,
+      "owen_two_way_ci95_indep": [
+        0.019749345113365457,
+        0.1676501487712783
+      ],
+      "positive_directions": 19
+    }
+  },
+  "generated_utc": "2026-12-06T21:24:16.108842+00:00",
+  "independent_seed": 20261206,
+  "links_and_citations": {
+    "all_files_scanned": 244,
+    "broken_github_main_anchors": [],
+    "broken_heading_anchors": [],
+    "broken_local_links": [],
+    "crossref_dois": {
+      "10.1007/978-0-387-40065-5": {
+        "authors": [
+          "Nocedal",
+          "Wright"
+        ],
+        "ok": true,
+        "title": "Numerical Optimization",
+        "year": 2006
+      },
+      "10.1080/01621459.1987.10478410": {
+        "authors": [
+          "Efron"
+        ],
+        "ok": true,
+        "title": "Better Bootstrap Confidence Intervals",
+        "year": 1987
+      },
+      "10.1080/01621459.1990.10474928": {
+        "authors": [
+          "Romano"
+        ],
+        "ok": true,
+        "title": "On the Behavior of Randomization Tests without a Group Invariance Assumption",
+        "year": 1990
+      },
+      "10.1214/07-AOAS122": {
+        "authors": [
+          "Owen"
+        ],
+        "ok": true,
+        "title": "The pigeonhole bootstrap",
+        "year": 2007
+      },
+      "10.1287/mnsc.38.6.884": {
+        "authors": [
+          "Glasserman",
+          "Yao"
+        ],
+        "ok": true,
+        "title": "Some Guidelines and Guarantees for Common Random Numbers",
+        "year": 1992
+      },
+      "10.2202/1544-6115.1585": {
+        "authors": [
+          "Phipson",
+          "Smyth"
+        ],
+        "ok": true,
+        "title": "Permutation P-values Should Never Be Zero: Calculating Exact P-values When Permutations Are Randomly Drawn",
+        "year": 2010
+      },
+      "10.2307/3001968": {
+        "authors": [
+          "Wilcoxon"
+        ],
+        "ok": true,
+        "title": "Individual Comparisons by Ranking Methods",
+        "year": 1945
+      }
+    },
+    "external_http_200": 374,
+    "external_non_200": [
+      {
+        "error": "HTTP Error 403: Forbidden",
+        "files": [
+          "docs/sources.md",
+          "README.md",
+          "reports/ant-classic-005-independent-audit-preregistration.md"
+        ],
+        "status": 403,
+        "url": "https://doi.org/10.1080/01621459.1987.10478410"
+      },
+      {
+        "error": "HTTP Error 403: Forbidden",
+        "files": [
+          "docs/sources.md",
+          "reports/ant-classic-005-mechanism-audit.md",
+          "reports/fact-check-2026-10-29/claims.json"
+        ],
+        "status": 403,
+        "url": "https://doi.org/10.1080/01621459.1990.10474928"
+      },
+      {
+        "error": "HTTP Error 403: Forbidden",
+        "files": [
+          "docs/sources.md",
+          "reports/ant-classic-005-mechanism-audit.md",
+          "reports/fact-check-2026-10-29/claims.json"
+        ],
+        "status": 403,
+        "url": "https://doi.org/10.1287/mnsc.38.6.884"
+      },
+      {
+        "error": "",
+        "files": [
+          "docs/publication/independent.md.in",
+          "docs/sources.md",
+          "reports/ant-classic-005-independent-audit.md"
+        ],
+        "status": 202,
+        "url": "https://doi.org/10.2202/1544-6115.1585"
+      },
+      {
+        "error": "HTTP Error 404: Not Found",
+        "files": [
+          "reports/fact-check-2026-10-29/claims.json",
+          "reports/fact-check-2026-10-29/claims.json",
+          "reports/paper.md"
+        ],
+        "status": 404,
+        "url": "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/reviews/audit-2026-12-06.json"
+      },
+      {
+        "error": "HTTP Error 404: Not Found",
+        "files": [
+          "docs/huggingface-model-card.md",
+          "docs/huggingface-model-card.md",
+          "reports/ant-publication/evidence.json"
+        ],
+        "status": 404,
+        "url": "https://github.com/BurnyCoder/reinforcement-learning-locomotion-steering-vectors/blob/main/reports/reviews/independent-fact-check-2026-12-06.md"
+      }
+    ],
+    "external_url_count": 380,
+    "markdown_files_scanned": 46,
+    "missing_scope_paths": [],
+    "pdf_link_parity": {
+      "reports/ant-classic-005-independent-audit.pdf": {
+        "markdown_external_urls": 11,
+        "missing_in_pdf": [],
+        "pages": 6,
+        "pdf_uri_annotations": 11
+      },
+      "reports/fact-check-2026-10-29/report.pdf": {
+        "markdown_external_urls": 1,
+        "missing_in_pdf": [],
+        "pages": 3,
+        "pdf_uri_annotations": 1
+      },
+      "reports/paper.pdf": {
+        "markdown_external_urls": 67,
+        "missing_in_pdf": [],
+        "pages": 14,
+        "pdf_uri_annotations": 67
+      }
+    },
+    "stale_github_slug_markdown_files": [],
+    "uncited_paper_references": []
+  },
+  "schema_version": 1
+}

@@ -18,7 +18,7 @@ import numpy as np
 
 BLUE, ORANGE, GREEN, GRAY = "#2864b7", "#b95519", "#16816a", "#6e7480"
 # Local: arms drawn in trajectories.png. Global: the README example table reports these same episodes.
-# Ids absent from a cohort are simply skipped (e.g. random1 exists only in validation).
+# Ids absent from a cohort are skipped (e.g. heading_parallel/heading_orthogonal exist only in fresh_audit).
 TRAJECTORY_ARMS = ("baseline", "lateral__-0.1000", "turning__-0.1000", "lateral_random1__-0.1000", "heading_parallel__-0.1000", "heading_orthogonal__-0.1000")
 
 
@@ -114,6 +114,7 @@ def draw_specificity(axes, table: dict, legend_size: float = 7) -> None:
         ("lateral", "Primary (lateral)", BLUE, "o"),
         ("turning", "Other label (turning)", ORANGE, "s"),
         ("heading_parallel", "Heading parallel", "#2a9d8f", "*"),
+        ("heading_orthogonal", "Heading orthogonal", "#1f7a8c", "v"),
         ("heading_axis_renorm", "Heading axis renorm", GREEN, "P"),
         ("heading_orthogonal_renorm", "Orthogonal renorm", "#8e3a80", "D"),
     )
@@ -223,13 +224,26 @@ def _mechanistic_audit(evidence: dict, path: Path) -> Path:
     ax.bar(x - 0.18, lat_cos, width=0.35, color=BLUE, label="lateral")
     ax.bar(x + 0.18, turn_cos, width=0.35, color=ORANGE, label="turning")
     ax.axhline(0, color=GRAY, linewidth=0.8)
-    ax.set(xticks=x, xticklabels=block_labels, ylabel="Cosine with first-ReLU gradient", ylim=(-0.85, 1.05), title="A. Observation-block alignment (cos(g_quat, g_vel) = -0.52)")
+    ax.set(
+        xticks=x,
+        xticklabels=block_labels,
+        ylabel="Cosine with first-ReLU gradient",
+        ylim=(-0.85, 1.05),
+        title=f"A. Block cosines (cos(g_quat, g_vel) = {rev['jacobian_decomposition']['pairwise_cosines']['quat__vs__vel']:+.2f})",
+    )
     ax.legend(fontsize=7.5, frameon=False, loc="lower right")
     ax.grid(axis="y", alpha=0.15)
 
     # Panel B: Activation-manifold top-50 PC energy (on-manifold vs. isotropic randoms).
     ax = axes[0, 1]
-    groups = ["lateral", "turning", "heading\nparallel", "heading\north.", "shuffled\n(n=19)", "random\n(n=99)"]
+    groups = [
+        "lateral",
+        "turning",
+        "heading\nparallel",
+        "heading\north.",
+        f"shuffled\n(n={man['shuffled_group']['n']})",
+        f"random\n(n={man['random_group']['n']})",
+    ]
     pc50 = [
         100 * man["named_vectors"]["lateral"]["pc_energy"]["50"],
         100 * man["named_vectors"]["turning"]["pc_energy"]["50"],
@@ -250,7 +264,13 @@ def _mechanistic_audit(evidence: dict, path: Path) -> Path:
     label_tops = [pc50[0], pc50[1], pc50[2], pc50[3], shuf_max, rand_max]
     for bar, val, top in zip(bars, pc50, label_tops):
         ax.text(bar.get_x() + bar.get_width() / 2, top + 2.2, f"{val:.1f}%", ha="center", va="bottom", fontsize=7.5)
-    ax.set(xticks=np.arange(len(groups)), xticklabels=groups, ylabel="Vector energy in top-50 PCs (%)", ylim=(0, 114), title=f"B. Activation manifold (PR = {man['participation_ratio']:.1f}/256)")
+    ax.set(
+        xticks=np.arange(len(groups)),
+        xticklabels=groups,
+        ylabel="Vector energy in top-50 PCs (%)",
+        ylim=(0, 116),
+        title=f"B. Top-50 PC energy (PR={man['participation_ratio']:.1f}/{man['dimension']}; min–max)",
+    )
     ax.grid(axis="y", alpha=0.15)
 
     # Panel C: P2 comparison-rank fragility across estimands & 10,000 seed resamples.
@@ -280,11 +300,17 @@ def _mechanistic_audit(evidence: dict, path: Path) -> Path:
         ax.hlines(idx, ci[0], ci[1], color=col, linewidth=2.2)
         ax.text(m, idx - 0.22, f"{m:+.3f} [{ci[0]:+.3f}, {ci[1]:+.3f}]", ha="center", fontsize=7.5)
     ax.axvline(0, color=GRAY, linestyle="--", linewidth=0.9)
-    ax.set(yticks=[0, 1], yticklabels=ev_labels, xlabel="Sign-independent even world-Y shift (m/s, two-way 95% CI)", ylim=(-0.6, 1.5), title="D. On-manifold positive even drift missed by S2")
+    ax.set(
+        yticks=[0, 1],
+        yticklabels=ev_labels,
+        xlabel="Even world-Y shift (m/s; 10k Owen 2-way 95% CI)",
+        ylim=(-0.6, 1.5),
+        title="D. On-manifold even drift (seed 20261205)",
+    )
     ax.invert_yaxis()
     ax.grid(axis="x", alpha=0.15)
 
-    figure.suptitle("Independent 2026-12-05 audit: observation-block structure, manifold mismatch, P2 fragility & even drift")
+    figure.suptitle(f"Independent {rev['audit_date']} audit: observation-block structure, manifold mismatch, P2 fragility & even drift")
     return _save(figure, path)
 
 
