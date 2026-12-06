@@ -63,6 +63,8 @@ CONTROLS = ("Controls: norm-matched random and shuffled-label directions, consta
 BUILT_ON = ("Builds on contrastive activation addition (Panickssery et al., 2024) and activation steering of an RL "
             "maze policy (Mini et al., 2023). Uses Baukit forward hooks, Stable-Baselines3, Gymnasium and MuJoCo. "
             "Sources and adaptations: docs/sources.md.")
+QUESTION = ("Question: can adding one fixed vector to a frozen reward-trained policy's hidden activations steer "
+            "where it walks, and at what cost to effort, reward and reliability?")
 MOTIVATION = ("LLMs are increasingly trained with RL from verifiable rewards, and RL can teach behaviours no human "
               "demonstrated. Can we find and steer what reward-only RL agents represent? We start with the simplest "
               "case: a MuJoCo locomotion policy and activation steering.")
@@ -85,12 +87,30 @@ def _compact(axis, size: float) -> None:
     axis.title.set_size(size + .8)
 
 
-def _steps(axis, context: dict, size: float, width: int) -> None:
-    """Local: numbered method steps plus the measured network shapes. Global: same text in both images."""
-    network = (f"Network: observation ({context['observation_dim']}) → Linear → ReLU ({context['hidden_dim']}) "
-               f"+ strength × vector → remaining actor layers → action ({context['action_dim']})")
-    lines = [f"{index}. {step}" for index, step in enumerate(METHOD_STEPS, 1)] + [network, CONTROLS]
+def _steps(axis, context: dict, size: float, width: int, *, network: bool = True) -> None:
+    """Local: numbered method steps, optionally with the measured network shapes as text. Global: same steps in both images."""
+    shapes = (f"Network: observation ({context['observation_dim']}) → Linear → ReLU ({context['hidden_dim']}) "
+              f"+ strength × vector → remaining actor layers → action ({context['action_dim']})")
+    lines = [f"{index}. {step}" for index, step in enumerate(METHOD_STEPS, 1)] + ([shapes] if network else []) + [CONTROLS]
     _text_panel(axis, "How it works", lines, BLUE, size=size, width=width, bullet="")
+
+
+def _network(axis, context: dict, size: float) -> None:
+    """Local: vertical block diagram of the steered actor. Global: the poster's architecture panel, with
+    dimensions from saved evidence; it mirrors the README's network Mermaid diagram."""
+    axis.axis("off")
+    axis.set(xlim=(0, 1), ylim=(0, 1))
+    axis.text(0, 1, "Architecture", transform=axis.transAxes, ha="left", va="top", fontsize=size + 2, fontweight="bold", color=BLUE)
+    box = {"boxstyle": "round,pad=0.35", "fc": "#eef4fa", "ec": BLUE}
+    rows = [(.76, f"Observation ({context['observation_dim']})"), (.585, f"Linear → ReLU: h₁ ({context['hidden_dim']})"),
+            (.41, "+"), (.235, "Remaining actor layers (frozen)"), (.06, f"Action ({context['action_dim']})")]
+    for y, label in rows:
+        axis.text(.36, y, label, ha="center", va="center", fontsize=size, bbox={**box, "boxstyle": "circle,pad=0.2"} if label == "+" else box)
+    for (top, _), (bottom, _) in zip(rows, rows[1:]):
+        axis.annotate("", xy=(.36, bottom + .05), xytext=(.36, top - .05), arrowprops={"arrowstyle": "->", "color": GRAY})
+    axis.text(.8, .41, f"strength × vector\n(α = {context['alpha']}, ‖v‖ = {context['norm']})", ha="center", va="center",
+              fontsize=size - .8, bbox={**box, "fc": "#fbf1e6", "ec": ORANGE})
+    axis.annotate("", xy=(.4, .41), xytext=(.61, .41), arrowprops={"arrowstyle": "->", "color": ORANGE})
 
 
 def _draw_lateral_time(axis, cohort: dict, root: Path, warmup_seconds: float, legend_size: float) -> None:
@@ -111,11 +131,12 @@ def _draw_lateral_time(axis, cohort: dict, root: Path, warmup_seconds: float, le
 def _overview(context: dict, evidence: dict, root: Path, path: Path) -> Path:
     """Local: 16:9 single-image summary for an X/Twitter post. Global: method, result, controls, failures."""
     figure = plt.figure(figsize=(12, 6.75), layout="constrained")
-    header, middle, bottom = figure.subfigures(3, 1, height_ratios=[.19, 1.4, .95])
+    header, middle, bottom = figure.subfigures(3, 1, height_ratios=[.27, 1.4, .87])
     head = header.add_subplot()
     head.axis("off")
     head.text(0, .95, "Steering a frozen reward-trained RL policy by adding a vector to its hidden activations",
               transform=head.transAxes, ha="left", va="top", fontsize=15.5, fontweight="bold", color="#13202d")
+    head.text(0, .5, QUESTION, transform=head.transAxes, ha="left", va="center", fontsize=10.5, color="#13202d")
     head.text(0, .0, f"Ant-v5 SAC policy · no retraining, no behavioral cloning · world-Y ground-plane velocity, not body-relative sidestepping · {REPO}",
               transform=head.transAxes, ha="left", va="bottom", fontsize=8.6, color=GRAY)
     steps, time_panel, forest_panel = middle.subfigures(1, 3, width_ratios=[.95, 1.1, 1.15])
@@ -151,9 +172,10 @@ def _poster(context: dict, evidence: dict, root: Path, path: Path) -> Path:
     for column, color in zip(columns, ("#f3f7fb", "#f4f8f6", "#f8f5f2", "#faf3f2")):
         column.set_facecolor(color)
 
-    motivation, method, sources = columns[0].subfigures(3, 1, height_ratios=[.48, 1.1, .42], facecolor="none")
+    motivation, method, network, sources = columns[0].subfigures(4, 1, height_ratios=[.45, .87, .56, .4], facecolor="none")
     _text_panel(motivation.add_subplot(), "Motivation", [MOTIVATION], "#13202d", size=9.2, width=40, bullet="")
-    _steps(method.add_subplot(), context, 9.2, 40)
+    _steps(method.add_subplot(), context, 9.2, 40, network=False)
+    _network(network.add_subplot(), context, 8)
     _text_panel(sources.add_subplot(), "Built on", [BUILT_ON], GRAY, size=8.2, width=44, bullet="")
 
     headline, time_panel, forest_panel = columns[1].subfigures(3, 1, height_ratios=[.5, 1, 1.05], facecolor="none")
