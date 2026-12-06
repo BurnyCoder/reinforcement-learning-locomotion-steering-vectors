@@ -3,7 +3,27 @@
 These are display reductions of recorded results, independently checked by factcheck.
 No production estimator or policy is executed here.
 """
+import hashlib
 import json
+
+HALFCHEETAH_INPUTS = (
+    "reports/hc-classic-001/results.json",
+    "reports/hc-running-002/results.json",
+    "reports/hc-running-002/vector_diagnostics.json",
+    "reports/hc-height-speed-003/results.json",
+    "reports/hc-height-speed-004/results.json",
+)
+
+
+def input_hashes(root) -> dict[str, str]:
+    """Record SHA256 hashes of the five HalfCheetah summary JSONs read from the repository checkout."""
+    hashes = {}
+    for relative in HALFCHEETAH_INPUTS:
+        path = root / relative
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing required HalfCheetah summary input: {relative}")
+        hashes[relative] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashes
 
 
 def context(root):

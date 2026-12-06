@@ -181,7 +181,7 @@ def _write_markdown(path, title, timestamp, sections, images):
     path.write_text("\n".join(lines), encoding="utf-8", newline="\n")  # Match committed LF bytes on Windows and Unix for reproducible saved-data checks.
 
 
-def _write_pdf(path, title, timestamp, sections, images):
+def _write_pdf(path, title, timestamp, sections, images, *, invariant: bool = False):
     """Local: lay out the same report with ReportLab. Global: produce a portable research artifact."""
     styles = getSampleStyleSheet()  # Local: reuse documented typography defaults; global: keep the renderer compact.
     styles["Heading2"].keepWithNext = True  # Local: keep headings with their following paragraph or figure; global: avoid orphaned section labels at page boundaries.
@@ -200,7 +200,7 @@ def _write_pdf(path, title, timestamp, sections, images):
             story.extend([Spacer(1, 6), table, Spacer(1, 8)])  # Local: space table boundaries; global: separate evidence from surrounding prose.
     for behavior, image in images:  # Local: append the exact exported figures; global: maintain identical plotted data across formats.
         story.extend([Paragraph(escape(f"Validation strength response: {behavior}"), styles["Heading2"]), Image(str(image), width=490, height=252)])  # Local: preserve the figure aspect ratio; global: avoid distorted curves.
-    document = SimpleDocTemplate(str(path), pagesize=A4, rightMargin=40, leftMargin=40, topMargin=38, bottomMargin=40, title=title, author="Libor “Burny” Burian")  # Keep PDF author metadata consistent with the paper's named author.
+    document = SimpleDocTemplate(str(path), pagesize=A4, rightMargin=40, leftMargin=40, topMargin=38, bottomMargin=40, title=title, author="Libor “Burny” Burian", invariant=1 if invariant else 0)  # Deterministic PDF IDs/timestamps when an explicit publication date is supplied (https://docs.reportlab.com/reportlab/userguide/ch5_platypus/).
     document.build(story, onFirstPage=_page_number, onLaterPages=_page_number)  # Local: delegate pagination to Platypus; global: render all rows without manual page clipping.
 
 
@@ -221,9 +221,10 @@ def write_report(run_dir: Path, *, timestamp: str | None = None, notice: str | N
     if notice:
         sections.insert(0, ("Interpretation erratum", notice, None))
     images = _strength_plots(run_dir, results.get("validation", []))  # Local: plot measured validation only; global: avoid held-out selection leakage.
+    explicit_timestamp = timestamp is not None  # Deterministic PDF bytes require invariant=1 when callers pin the date.
     timestamp = timestamp or datetime.now(timezone.utc).isoformat(timespec="seconds")  # Explicit dates allow deterministic saved-data publication; ordinary run exports retain their render time.
     title = f"RL locomotion steering: {run_dir.name}"  # Local: name the run; global: distinguish experiment artifacts.
     _write_markdown(run_dir / "report.md", title, timestamp, sections, images)  # Local: save reviewable text; global: retain a reproducible companion artifact.
-    _write_pdf(run_dir / "report.pdf", title, timestamp, sections, images)  # Local: save the shareable report; global: use the same evidence as Markdown.
+    _write_pdf(run_dir / "report.pdf", title, timestamp, sections, images, invariant=explicit_timestamp)  # Local: save the shareable report; global: use the same evidence as Markdown.
     LOGGER.info("Wrote experiment reports: %s and %s", run_dir / "report.md", run_dir / "report.pdf")  # Local: log output paths; global: include reporting in the execution record.
     return run_dir / "report.pdf"  # Local: return the primary artifact; global: let CLI callers announce the report.
