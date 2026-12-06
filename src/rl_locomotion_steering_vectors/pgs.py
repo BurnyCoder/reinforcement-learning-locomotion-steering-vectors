@@ -102,7 +102,7 @@ def episode_credits(episodes: list[dict], *, warmup: int = 100, max_steps: int =
         velocity = np.asarray(episode["x_velocity"], dtype=np.float64)[warmup:]  # Use measured post-prefix speed, excluding upstream reward and startup motion.
         if len(velocity) > horizon or not np.isfinite(velocity).all():  # Do not silently crop or remove invalid physical outcomes.
             raise ValueError("PGS episode speed exceeds its horizon or is nonfinite")  # Invalid records need correction rather than selective omission.
-        rewards[index, :len(velocity)] = velocity / horizon  # Default reward is vx/900, so episode return is fixed-horizon average forward speed.
+        rewards[index, :len(velocity)] = velocity / horizon  # Reward is vx/(max_steps - warmup) (vx/900 at default 1000/100), so episode return is fixed-horizon average forward speed.
     returns = np.cumsum(rewards[:, ::-1], axis=1)[:, ::-1].copy()  # Adapt the authors' reverse reward recurrence at gamma=1 without crossing episode boundaries.
     baseline = (returns.sum(axis=0, keepdims=True) - returns) / (count - 1)  # Other episodes provide a per-time baseline independent of this episode's sampled action.
     return returns, returns - baseline  # Full padded matrices retain early failures in the episode denominator.

@@ -5,7 +5,7 @@ reports/readme-restructure/check_links.py. This scoped evidence checker uses
 stdlib path/URL handling and performs HEAD requests only; it never reads remote
 response bodies or records redirect targets. It does not evaluate source claims.
 Sources: https://docs.python.org/3.12/library/urllib.request.html and
-https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/section-links
+https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#section-links
 """
 from __future__ import annotations
 

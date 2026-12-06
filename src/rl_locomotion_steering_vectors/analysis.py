@@ -157,7 +157,7 @@ negative controls, not a formal exchangeability test for correlated windows.
         raise ValueError(f"unknown behavior; expected one of {list(METRICS)}")  # Fail visibly on an experiment specification typo.
     table = window_table(episodes, warmup=warmup, minimum_speed_fraction=minimum_speed_fraction)  # Apply the configured onset and fitting-only locomotion eligibility rule once.
     scale = _activation_rms(episodes, table)  # Use timestep variability, not only the variance of window means.
-    diagnostics = {"windows": table["stats"], "activation_rms": scale, "rms_convention": f"episode-balanced eligible timestep RMS about episode-balanced mean; full 100-step windows after {warmup}-step warmup", "seed": seed, "behaviors": {}, "vectors": {}}  # Metadata contains all scaling and exclusion decisions.
+    diagnostics = {"windows": table["stats"], "activation_rms": scale, "rms_convention": f"episode-balanced eligible timestep RMS about episode-balanced mean; full {table['stats']['window']}-step windows after {warmup}-step warmup", "seed": seed, "behaviors": {}, "vectors": {}}  # Metadata contains all scaling and exclusion decisions.
     vectors = {}  # Only supported finite directions are returned for rollout intervention.
     eligible = {name: value[table["eligible"]] for name, value in table.items() if isinstance(value, np.ndarray)}  # Excluded windows remain in diagnostics but cannot affect extraction.
     for behavior in dict.fromkeys(behaviors):

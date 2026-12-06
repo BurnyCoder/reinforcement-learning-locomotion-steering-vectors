@@ -92,9 +92,9 @@ def analyze_fresh(directions: dict) -> dict:
     primary_odd, _ = fresh.parts(PRIMARY)  # Per-seed odd parts of the primary.
 
     p1 = _primary(fresh)  # Replication.
-    p2_p = rank_p_value(abs(table[PRIMARY]["odd"]), abs_odd(randoms))  # Specificity against isotropic directions.
+    p2_p = rank_p_value(abs(table[PRIMARY]["odd"]), abs_odd(randoms))  # Descriptive rank against isotropic directions; p-value calibration requires exchangeability (docs/methodology.md).
     best_arm_p = rank_p_value(table[PRIMARY]["minus_arm"], np.array([max(table[n]["minus_arm"], table[n]["plus_arm"]) for n in randoms]))  # Locked arm vs each random's better arm.
-    adjusted = holm([p1["sign_flip_p"], p2_p])  # Family-wise control over the two primary tests.
+    adjusted = holm([p1["sign_flip_p"], p2_p])  # Holm arithmetic over P1/P2; family-wise guarantee requires valid calibrated input p-values.
     p2 = {"primary_abs_odd": abs(table[PRIMARY]["odd"]), "primary_odd_tests": paired_tests(primary_odd, BOOTSTRAP_SEED),
           "random_abs_odd_quantiles": np.quantile(abs_odd(randoms), [0.5, 0.9, 0.95, 0.99]).tolist(), "rank_p": p2_p,
           "best_arm_rank_p": best_arm_p, "holm_adjusted": {"P1": float(adjusted[0]), "P2": float(adjusted[1])}, "falsified": bool(adjusted[1] > 0.05)}  # P2 result.

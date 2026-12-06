@@ -70,7 +70,7 @@ def cross_family_world_y(reader, checks):
             difference = np.sign(mine.mean()) * mine - np.sign(primary.mean()) * primary  # Magnitude of each direction's odd response along its own sign.
             entry["magnitudes"][str(magnitude)]["abs_odd_minus_primary"] = {"mean": float(difference.mean()), "ci95": percentile_interval(difference, seed=SEEDS["validation"])}  # Positive: larger sign-dependent world-Y response than the primary.
     ranks = {str(magnitude): {"primary_abs_odd": abs(float(odd[(PRIMARY, magnitude)].mean())), "isotropic_abs_odd": {name: abs(float(odd[(name, magnitude)].mean())) for name in ISOTROPIC},
-                              "rank_pvalue": rank_pvalue(abs(float(odd[(PRIMARY, magnitude)].mean())), [abs(float(odd[(name, magnitude)].mean())) for name in ISOTROPIC])} for magnitude in MAGNITUDES}  # Exchangeable-direction rank test among seven.
+                              "rank_pvalue": rank_pvalue(abs(float(odd[(PRIMARY, magnitude)].mean())), [abs(float(odd[(name, magnitude)].mean())) for name in ISOTROPIC])} for magnitude in MAGNITUDES}  # Descriptive rank among seven directions; p-value calibration requires exchangeability.
     small = [entry["magnitudes"][str(magnitude)]["even"] for name, entry in output.items() if not name.endswith("shuffled") for magnitude in (0.05, 0.1)]  # Primaries, isotropic draws and action bias at |alpha| <= 0.1.
     return {"directions": output, "isotropic_rank_tests": ranks, "positive_even_count_non_shuffled_abs_alpha_le_0_1": [int(np.sum(np.array(small) > 0)), len(small)], "n_resets": len(base)}  # Interpreted in the report.
 

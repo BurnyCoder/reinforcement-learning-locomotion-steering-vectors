@@ -28,7 +28,7 @@ def build_directions(model) -> dict:
     saved = load_arrays(SOURCE_RUN / "vectors.npz")  # Evaluated vectors.
     primary = saved[PRIMARY].astype(np.float64)  # Primary direction.
     norm = float(np.linalg.norm(primary))  # Fitting activation RMS (all saved vectors share it).
-    g_yaw = perceived_heading_gradient(model, states)  # Activation change per radian of perceived +y rotation.
+    g_yaw = perceived_heading_gradient(model, states)  # Activation change per radian of perceived +yaw (world +z axis) rotation.
     g_omega = feature_gradient(model, states, OMEGA_Z_INDEX, OMEGA_EPSILON)  # Activation change per rad/s of perceived yaw rate.
     parallel, orthogonal = decompose(primary, g_yaw)  # Primary = heading component + remainder.
     directions = {PRIMARY: primary, OTHER_LABEL: saved[OTHER_LABEL].astype(np.float64),

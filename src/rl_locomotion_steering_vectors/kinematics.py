@@ -38,6 +38,7 @@ def pair_kinematics(baseline: dict, treated: dict, warmup: int = 100, window: in
     Travel-angle differences use the shortest signed angle in [-180, 180).
     Heading trends need two windows and are expressed per 100 simulation steps,
     regardless of the chosen window length. Recorded timesteps must agree.
+    delta_y_displacement integrates each arm over its own post-onset horizon.
     """
     if warmup < 0 or window <= 0:
         raise ValueError("warmup must be nonnegative and window must be positive")
