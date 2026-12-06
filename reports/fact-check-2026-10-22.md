@@ -20,7 +20,7 @@ The following were reproduced from raw episodes:
 - **Ant 005 confirmation:** +0.40238 m/s [0.30803, 0.49127] (seed 720); 96.83% retention; 4/30 failures in each arm on different seeds; seed 520025 ending at step 34 in all seven arms; effort +17.84%; reward falls; all control effects, failures and cosines.
 - **Ant validation:** 88 conditions with 11 passes.
 - **Ant path measures:** displacement +17.41 m [12.81, 21.65]; matched horizon +0.392; travel angle +3.84°; torso yaw +5.23°; body-relative −1.39°.
-- **Ant fresh-seed audit:** 5,020 episodes; +0.462 [0.343, 0.587]; rank p = 0.05 (4 of 99 random directions); 7 of 19 shuffles; drift +0.034; ±δ perception arms +0.904/−0.913.
+- **Ant fresh-seed audit:** 5,020 episodes; +0.462 [0.343, 0.587]; rank p = 0.05 (4 of 99 random directions); 7 of 19 shuffles; drift +0.034; ∓δ perception arms +0.903/−0.913 (`-0.160876rad` → `+0.903467`, `+0.160876rad` → `-0.913379` in [audit.json](ant-classic-005-independent-audit/audit.json); *[2026-12-06 correction: earlier text had typo `±δ` and `+0.904`]*).
 - **HalfCheetah:** all 238 conditions (002: 120; 003: 40; 004: 72 + 6), the 001 sensitivity numbers, and the 002 contact timeline.
 - **Other:** checkpoint metadata (seed 0; 5.92M/8.77M timesteps); `paper.pdf` and the HC report PDFs against their Markdown.
 
@@ -65,7 +65,7 @@ The main session also re-simulated validation seed 510000 in a fresh process for
   - The unlogged "1.10 s" smoke timing is marked as such. A logged re-measurement gave 1.20–1.25 s.
 - **Reshuffle null.** The mean |cos| range 0.24–0.52 is Monte Carlo. An independent 300-draw rerun (seed 77) gave 0.24–0.53; methodology now says "about 0.24–0.53".
 - **`paper_build.md`.** Edition bullets were out of order: the 56- and 54-link counts sat together, and the E6 bullets sat under E8. It also had stale "no list support" and a wrong PDF location. It is now chronological, with E10 added.
-- **`audit_ant005_independent.py`.** The default `--workers 12` exhausted memory; the default and usage are now 6.
+- **`audit_ant005_independent.py`.** The default `--workers 12` stopped after 7/124 directions (earlier attributed to memory exhaustion without a logged error message; *[2026-12-06 note: committed logs record only the interruption and 6-worker retry]*); the default and usage are now 6.
 
 ## Sources added or corrected
 
@@ -113,7 +113,7 @@ The corrected card (`docs/huggingface-model-card.md`) adds the fresh-seed result
 ## Learnings
 
 - **Sign conventions and "aligned" percentages.** These propagated through several documents because each later audit quoted the previous one's prose. Recomputing from raw data, not from audit JSON, exposed them.
-- **Monte Carlo floors.** A floor reported as an exact p-value looks more precise than it is. Report "p ≤ 1/(B+1)", or say "floor".
+- **Monte Carlo floors.** A floor reported as an exact p-value looks more precise than it is. *[2026-12-06 correction: the earlier recommendation here to "Report p ≤ 1/(B+1)" was mathematically incorrect—`(0+1)/(B+1)` is a Monte Carlo point estimate at its floor, not an upper confidence bound on the exact p-value; report it as a floor estimate per [`AGENTS.md`](../AGENTS.md) and [methodology](../docs/methodology.md#statistical-assumptions-and-rank-interpretation).]*
 - **Reserved cohorts.** The application cohort is implied by a convention, not written to the manifest, so seed-disjointness checks miss it. Any future audit or application should list every reserved range explicitly.
 - **External mirrors.** Hugging Face mirrors do not update with the GitHub docs; they must be refreshed whenever the docs change.
 - **Line anchors.** Relative `#L` anchors break when comments add lines. Edits here kept the line counts of anchored files unchanged, and pinned permalinks were preferred where they existed.

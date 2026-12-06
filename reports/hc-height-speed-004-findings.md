@@ -1,6 +1,8 @@
 # hc-height-speed-004: smaller steering passes calibration, fails confirmation
 
-Six primary strengths passed validation, but the locked choice **−0.02 failed confirmation**: it reduced mean speed **31.89%** while producing physical failures in **10 of 30 episodes**. The run stopped at `confirmation_failed`; replication and application episodes were not collected. Two control conditions passed the confirmation pilot gates, and are retained in the complete evidence. This experiment does not establish a replicated useful primary intervention.
+**Verification boundary, 2026-10-29 & 2026-12-06:** All 72 validation and six confirmation conditions, imported vectors, selection, and gates were independently recomputed from raw saved episodes in the [2026-10-29 saved-data check](fact-check-2026-10-29/report.md) and [2026-12-06 CPU fact-check](reviews/independent-fact-check-2026-12-06.md). No new policy rollouts were run.
+
+Six primary strengths passed validation, but the locked choice **−0.02 failed confirmation** ([saved results](hc-height-speed-004/results.json)): it reduced mean speed **31.89%** while producing physical failures in **10 of 30 episodes**. The run stopped at `confirmation_failed`; replication and application episodes were not collected. Two control conditions passed the confirmation pilot gates, and are retained in the complete evidence. This experiment does not establish a replicated useful primary intervention.
 
 The [artifact bundle](hc-height-speed-004/README.md) contains every one of the 72 validation and six confirmation conditions, the PDF, vectors, action-bias comparator, locked selection, and provenance. The [locally dated protocol record](hc-height-speed-004-preregistration.md) preserves the hypothesis and thresholds; its first Git record precedes this run's validation. It is not an independent registration. The [documentation audit](documentation-audit.md) gives exact timestamp and terminology qualifications.
 
@@ -24,7 +26,7 @@ The experiment reuses [CAA's additive contrast idea](https://arxiv.org/abs/2312.
 | Speed gate | At least 5% absolute change with an interval excluding zero and at least half baseline forward speed retained |
 | Quality | Existing episode-level physical failure and episode-averaged inversion/contact criteria; no more than five percentage points increase in any quality measure |
 | Selection | Largest absolute useful effect, preferring a smaller absolute strength only when within 5% of that best effect |
-| Execution | Four CPU workers; one Torch thread each; code commit `2377452`; full software/configuration in the manifest |
+| Execution | Four CPU workers; one Torch thread each; manifest `code_commit` `2377452` (recorded retrospectively after manifest preparation; see [bundle README](hc-height-speed-004/README.md)); full software/configuration in the [manifest](hc-height-speed-004/manifest.json) |
 
 Once a primary setting passed calibration, the pipeline derived a constant action-bias comparator from the original fitting observations. Its stored scale makes the largest positive grid strength, +0.04, reproduce the fitted mean action displacement, and the same signed grid tests it. Consequently, validation contains **60 activation conditions plus 12 action-bias conditions**, each evaluated on the same paired seed set. Confirmation follows the immutable [selection](hc-height-speed-004/selection.json), saved at **2026-09-08 00:03:15 UTC**, rather than choosing a new condition after viewing held-out outcomes.
 

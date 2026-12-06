@@ -8,7 +8,7 @@ Use the pinned Ant checkpoint `de5978d34b0118341df2b0a30232c5d2bfcb148e`, seed o
 
 Validation seeds are 510000–510009, confirmation 520000–520029, and replication 530000–530029. If diagnostics or fitting are unsuitable, record the failure before consuming later splits. The hypothesis, intervention choices, and any revision must remain explicit; failed evaluation episodes are retained. A practical application for a successful lateral or turning intervention will require a separately locked target and fresh episodes.
 
-Sources: [official Ant environment documentation](https://gymnasium.farama.org/environments/mujoco/ant/) and [upstream checkpoint](https://huggingface.co/farama-minari/Ant-v5-SAC-medium). The checkpoint/runtime source audit already established the 105-observation, eight-action interface and two 256-unit actor layers. This run reuses the existing simulator, measurement, extraction, and evaluation code.
+Sources: [official Ant environment documentation](https://gymnasium.farama.org/environments/mujoco/ant/) and [upstream checkpoint](https://huggingface.co/farama-minari/Ant-v5-SAC-medium/tree/de5978d34b0118341df2b0a30232c5d2bfcb148e). The checkpoint/runtime source audit already established the 105-observation, eight-action interface and two 256-unit actor layers. This run reuses the existing simulator, measurement, extraction, and evaluation code.
 
 ## Diagnostic review and expansion
 

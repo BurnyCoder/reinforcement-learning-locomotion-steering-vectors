@@ -1,6 +1,8 @@
 # hc-height-speed-003: coarse speed control fails physical quality
 
-The unchanged height-derived vector caused substantial slowdown on fresh validation episodes, but **all eight primary strengths failed the physical-quality gate**. The positive strengths +0.05, +0.1, and +0.2 retained more than half the baseline forward speed, yet produced physical failures in two, one, and two of ten episodes respectively. None qualified for selection. Two random-control settings passed validation. No confirmation, replication, or application episodes were collected.
+**Verification boundary, 2026-10-29 & 2026-12-06:** All 40 validation conditions, imported vectors, and gates were independently recomputed from raw saved episodes in the [2026-10-29 saved-data check](fact-check-2026-10-29/report.md) and [2026-12-06 CPU fact-check](reviews/independent-fact-check-2026-12-06.md). No new policy rollouts were run.
+
+The unchanged height-derived vector caused substantial slowdown on fresh validation episodes, but **all eight primary strengths failed the physical-quality gate** ([saved results](hc-height-speed-003/results.json)). The positive strengths +0.05, +0.1, and +0.2 retained more than half the baseline forward speed, yet produced physical failures in two, one, and two of ten episodes respectively. None qualified for selection. Two random-control settings passed validation. No confirmation, replication, or application episodes were collected.
 
 The [complete bundle](hc-height-speed-003/README.md) contains all 40 measured conditions, a strength-response figure, PDF, exact vectors, and their source mapping. This report explains why the new target was tested and what the result changes.
 
@@ -27,7 +29,7 @@ No diagnostic or fitting episodes were recollected. The 16 diagnostic and 64 fit
 | Useful speed threshold | At least 5% absolute change, interval excluding zero, and at least 50% of baseline forward speed retained |
 | Quality | Episode physical failure plus episode-averaged inversion/contact; maximum five-percentage-point increase in each metric, using the corrected rule already established before this run |
 | Uncertainty | 2,000 paired-episode percentile bootstrap resamples, seed 710 |
-| Execution | Four CPU workers, one Torch thread each; code commit `6600176`; pinned software in the manifest |
+| Execution | Four CPU workers, one Torch thread each; manifest `code_commit` `6600176` (recorded retrospectively after manifest preparation; see [bundle README](hc-height-speed-003/README.md)); pinned software in the [manifest](hc-height-speed-003/manifest.json) |
 
 Keeping the original grid isolates the change of target and tests whether 002's promising observations recur on different resets. Failure, contact, and inversion definitions were not relaxed. The project classifies physical failure because [HalfCheetah's own termination behavior](https://gymnasium.farama.org/environments/mujoco/half_cheetah/#episode-end) does not detect unsuccessful locomotion. The exact operational thresholds are project pilot choices described in [methodology](../docs/methodology.md).
 
