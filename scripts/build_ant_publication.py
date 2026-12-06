@@ -21,9 +21,10 @@ from rl_locomotion_steering_vectors.publication.inputs import canonical_json, va
 
 
 def generate(root: Path, verified: dict, output_root: Path) -> list[Path]:
-    """Keep orchestration thin: evidence, figures, documents and matching public JSON."""
+    """Keep orchestration thin: evidence, figures, documents, README summary images and matching public JSON."""
     from reportlab import rl_config
     from rl_locomotion_steering_vectors.publication.documents import render_documents
+    from rl_locomotion_steering_vectors.publication.summary import build_summary_images
 
     rl_config.invariant = 1  # ReportLab fixes PDF timestamps/IDs for byte-stable regeneration.
     evidence, outputs = build_evidence(root, verified, output_root=output_root)
@@ -31,6 +32,7 @@ def generate(root: Path, verified: dict, output_root: Path) -> list[Path]:
     evidence["provenance"].pop("derived_evidence_sha256", None)
     evidence["provenance"]["derived_evidence_sha256"] = hashlib.sha256(canonical_json(evidence)).hexdigest()
     outputs.extend(render_documents(root, evidence, output_root=output_root))
+    outputs.extend(build_summary_images(evidence, output_root, root))  # README presentations; not listed in evidence.
     for relative in ("reports/ant-publication/evidence.json", "site/data/ant005.json"):
         outputs.append(write_json(output_root / relative, evidence))
     return outputs

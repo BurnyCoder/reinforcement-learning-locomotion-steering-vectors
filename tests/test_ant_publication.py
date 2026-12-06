@@ -1,5 +1,6 @@
 """Saved-data publication contracts; synthetic arrays test mechanics, not steering efficacy."""
 
+import copy
 import hashlib
 import io
 import json
@@ -170,6 +171,33 @@ def test_download_retries_are_bounded_and_redirect_details_are_not_exposed(tmp_p
     assert len(calls) == 3 and "public/episode.npz" in str(caught.value)
     assert "secret" not in str(caught.value) and "signed.example" not in str(caught.value)
     assert list((tmp_path / ".cache/ant-inputs").iterdir()) == []
+
+
+def test_summary_images_reuse_publication_context(tmp_path):
+    """The X/Twitter and poster images use landscape layouts and only evidence-formatted numbers."""
+    from PIL import Image
+    from rl_locomotion_steering_vectors.publication.documents import source_context
+    from rl_locomotion_steering_vectors.publication.figures import trajectory_rows
+    from rl_locomotion_steering_vectors.publication.summary import build_summary_images, headline_lines
+
+    root = Path(__file__).resolve().parents[1]
+    evidence = json.loads((root / "reports/ant-publication/evidence.json").read_text(encoding="utf-8"))
+    figures_before = copy.deepcopy(evidence["figures"])
+    for cohort in (item for item in evidence["cohorts"] if item["id"] in ("validation", "fresh_audit")):
+        for row in trajectory_rows(cohort):
+            target = tmp_path / "site" / row["episodesUrl"]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((root / "site" / row["episodesUrl"]).read_bytes())
+    paths = build_summary_images(evidence, tmp_path, root)
+    assert {path.name for path in paths} == {"overview-x.png", "poster.png"}
+    assert all(path.parent == tmp_path / "reports/ant-publication/summary" for path in paths)
+    sizes = {path.name: Image.open(path).size for path in paths}
+    assert abs(sizes["overview-x.png"][0] / sizes["overview-x.png"][1] - 16 / 9) < .01
+    assert abs(sizes["poster.png"][0] / sizes["poster.png"][1] - 140 / 90) < .01  # NeurIPS 2026 landscape poster shape.
+    assert evidence["figures"] == figures_before  # Summary composites never alter evidence.json.
+    context = source_context(root, evidence)
+    text = "\n".join(headline_lines(context))
+    assert all(context[name] in text for name in ("effect", "ci", "status", "fresh_effect", "fresh_ci", "effort_change"))
 
 
 def test_publication_figures_anchor_zero_include_both_signs_and_mechanistic_audit(tmp_path):
