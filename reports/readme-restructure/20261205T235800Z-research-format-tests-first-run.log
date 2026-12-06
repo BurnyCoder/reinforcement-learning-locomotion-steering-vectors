@@ -1,0 +1,59 @@
+........................................................................ [ 26%]
+.........F.............................................................. [ 53%]
+........................................................................ [ 80%]
+...................................................                      [100%]
+================================== FAILURES ===================================
+_________ test_real_templates_render_complete_pdfs_and_are_idempotent _________
+
+publication_sources = (WindowsPath('C:/Users/Happy/Documents/projects/rl-locomotion-steering-vectors/.cache/pytest/3164/test_real_templates_...figures/reward.png'}, {'name': 'trajectories', 'path': 'reports/ant-publication/figures/trajectories.png'}, ...], ...})
+tmp_path = WindowsPath('C:/Users/Happy/Documents/projects/rl-locomotion-steering-vectors/.cache/pytest/3164/test_real_templates_render_com0')
+
+    def test_real_templates_render_complete_pdfs_and_are_idempotent(publication_sources, tmp_path):
+        """Exercise the full renderer with real compact inputs, then the same check comparison used by CLI."""
+        root, evidence = publication_sources
+        first, second = tmp_path / "first", tmp_path / "second"
+        original_readme = (root / "README.md").read_bytes()
+        context = source_context(root, evidence)
+        outputs = render_documents(root, evidence, output_root=first)
+        assert (root / "README.md").read_bytes() == original_readme
+        paths = {path.relative_to(first).as_posix() for path in outputs}
+        assert {"README.md", "docs/huggingface-model-card.md", "reports/paper.md", "reports/paper.pdf",
+                "reports/ant-classic-005-independent-audit.md", "reports/ant-classic-005-independent-audit.pdf"} <= paths
+        for path in outputs:
+            if path.suffix == ".pdf":
+                data = path.read_bytes()
+                assert data.startswith(b"%PDF-") and data.rstrip().endswith(b"%%EOF")
+            else:
+                text = path.read_text(encoding="utf-8")
+                assert "{{" not in text and "}}" not in text
+        readme = (first / "README.md").read_text(encoding="utf-8")
+        assert context["effect"] in readme
+        assert context["readme_confirmation_table"] in readme and context["readme_audit_table"] in readme
+        assert "confirmation_failed" in readme and "world-Y" in readme
+        assert "clip(R clip(f))" in readme and "clip(R f)" in readme
+        assert "application" in readme and "body-relative" in readme
+        assert "mechanistic-audit.png" in readme and "neurips-adversarial-review-2026-12-05.md" in readme
+        assert "Antigravity" not in readme  # AI statement belongs in the paper only, never README.md.
+        paper_text = (first / "reports/paper.md").read_text(encoding="utf-8")
+        assert "Hypercurious Lab" in paper_text and "burian.lib@gmail.com" in paper_text and "Date: 2026-12-05" in paper_text
+        assert "mechanistic-audit.png" in paper_text and "Antigravity" in paper_text
+        assert "neurips-adversarial-review-2026-12-05.md" in (first / "docs/huggingface-model-card.md").read_text(encoding="utf-8")
+        assert outside_generated_blocks(readme) == outside_generated_blocks(original_readme.decode("utf-8"))
+        assert context["example_table"] in readme and context["plain_comparison"] in readme
+>       assert all(f"`{context[name]}`" in readme for name in ("hc001_status", "hc004_status", "status"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ant_publication_documents.py:289: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+.0 = <tuple_iterator object at 0x000001F7687282E0>
+
+>   assert all(f"`{context[name]}`" in readme for name in ("hc001_status", "hc004_status", "status"))
+                   ^^^^^^^^^^^^^
+E   KeyError: 'hc001_status'
+
+tests\test_ant_publication_documents.py:289: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_ant_publication_documents.py::test_real_templates_render_complete_pdfs_and_are_idempotent
+1 failed, 266 passed in 70.91s (0:01:10)
+exit 1

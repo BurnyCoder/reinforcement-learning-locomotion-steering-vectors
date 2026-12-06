@@ -1,0 +1,8 @@
+2026-12-06 00:04:51,493Z INFO Verified 6595 exact input files
+2026-12-06 00:04:58,554Z INFO Assembled validation: 89 conditions, 10 seeds
+2026-12-06 00:05:00,216Z INFO Assembled confirmation: 7 conditions, 30 seeds
+2026-12-06 00:05:41,203Z INFO Assembled fresh_audit: 251 conditions, 20 seeds
+2026-12-06 00:05:48,238Z INFO Rendered paper source=C:\Users\Happy\Documents\projects\rl-locomotion-steering-vectors\tmp\ant-publication\check-28sr7a9r\reports\paper.md output=C:\Users\Happy\Documents\projects\rl-locomotion-steering-vectors\tmp\ant-publication\check-28sr7a9r\reports\paper.pdf
+2026-12-06 00:05:48,828Z INFO Rendered paper source=C:\Users\Happy\Documents\projects\rl-locomotion-steering-vectors\tmp\ant-publication\check-28sr7a9r\reports\ant-classic-005-independent-audit.md output=C:\Users\Happy\Documents\projects\rl-locomotion-steering-vectors\tmp\ant-publication\check-28sr7a9r\reports\ant-classic-005-independent-audit.pdf
+2026-12-06 00:06:04,864Z INFO All 368 publication outputs match their saved-data regeneration
+exit 0
