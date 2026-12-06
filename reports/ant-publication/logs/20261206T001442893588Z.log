@@ -1,0 +1,142 @@
+2026-12-06 00:14:44,045Z INFO Downloading pinned evidence paper/build_paper.py at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:44,046Z INFO Downloading pinned evidence README.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:44,046Z INFO Downloading pinned evidence paper/paper.pdf at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:44,047Z INFO Downloading pinned evidence paper/paper.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:44,518Z INFO Verified published document paper/build_paper.py
+2026-12-06 00:14:44,522Z INFO Downloading pinned evidence paper/paper_build.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:44,527Z INFO Verified published document README.md
+2026-12-06 00:14:44,531Z INFO Downloading pinned evidence documentation/experiments/ant-classic-005-causal-audit.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:44,564Z INFO Verified published document paper/paper.md
+2026-12-06 00:14:44,569Z INFO Downloading pinned evidence documentation/experiments/ant-classic-005-diagnostics.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:44,931Z INFO Verified published document paper/paper_build.md
+2026-12-06 00:14:44,935Z INFO Downloading pinned evidence documentation/experiments/ant-classic-005-findings.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:44,957Z INFO Verified published document documentation/experiments/ant-classic-005-diagnostics.md
+2026-12-06 00:14:44,960Z INFO Downloading pinned evidence documentation/experiments/ant-classic-005-independent-audit-preregistration.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:44,982Z INFO Verified published document documentation/experiments/ant-classic-005-causal-audit.md
+2026-12-06 00:14:44,987Z INFO Downloading pinned evidence documentation/experiments/ant-classic-005-independent-audit.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:45,004Z INFO Verified published document paper/paper.pdf
+2026-12-06 00:14:45,024Z INFO Downloading pinned evidence documentation/experiments/ant-classic-005-independent-audit.pdf at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:45,306Z INFO Verified published document documentation/experiments/ant-classic-005-independent-audit-preregistration.md
+2026-12-06 00:14:45,310Z INFO Downloading pinned evidence documentation/experiments/ant-classic-005-mechanism-audit.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:45,333Z INFO Verified published document documentation/experiments/ant-classic-005-findings.md
+2026-12-06 00:14:45,338Z INFO Downloading pinned evidence documentation/experiments/ant-classic-005-preregistration.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:45,376Z INFO Verified published document documentation/experiments/ant-classic-005-independent-audit.md
+2026-12-06 00:14:45,379Z INFO Downloading pinned evidence documentation/experiments/ant-classic-005-y-shift-audit.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:45,603Z INFO Verified published document documentation/experiments/ant-classic-005-independent-audit.pdf
+2026-12-06 00:14:45,606Z INFO Downloading pinned evidence documentation/experiments/experiments.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:45,724Z INFO Verified published document documentation/experiments/ant-classic-005-preregistration.md
+2026-12-06 00:14:45,728Z INFO Downloading pinned evidence documentation/experiments/ant-publication-completion.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:45,731Z INFO Verified published document documentation/experiments/ant-classic-005-mechanism-audit.md
+2026-12-06 00:14:45,735Z INFO Downloading pinned evidence documentation/experiments/fact-check-2026-10-22.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:45,798Z INFO Verified published document documentation/experiments/ant-classic-005-y-shift-audit.md
+2026-12-06 00:14:45,801Z INFO Downloading pinned evidence documentation/experiments/scientific-rigor-audit.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:45,987Z INFO Verified published document documentation/experiments/experiments.md
+2026-12-06 00:14:45,992Z INFO Downloading pinned evidence documentation/experiments/documentation-audit.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:46,100Z INFO Verified published document documentation/experiments/ant-publication-completion.md
+2026-12-06 00:14:46,105Z INFO Verified published document documentation/experiments/fact-check-2026-10-22.md
+2026-12-06 00:14:46,105Z INFO Downloading pinned evidence documentation/experiments/hc-classic-001-diagnostics.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:46,108Z INFO Downloading pinned evidence documentation/experiments/hc-running-002-findings.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:46,169Z INFO Verified published document documentation/experiments/scientific-rigor-audit.md
+2026-12-06 00:14:46,172Z INFO Downloading pinned evidence documentation/experiments/hc-running-002-validation-inspection.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:46,454Z INFO Verified published document documentation/experiments/hc-running-002-findings.md
+2026-12-06 00:14:46,456Z INFO Verified published document documentation/experiments/hc-classic-001-diagnostics.md
+2026-12-06 00:14:46,458Z INFO Downloading pinned evidence documentation/experiments/hc-height-speed-003-findings.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:46,459Z INFO Downloading pinned evidence documentation/experiments/hc-height-speed-004-findings.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:46,487Z INFO Verified published document documentation/experiments/documentation-audit.md
+2026-12-06 00:14:46,491Z INFO Downloading pinned evidence documentation/methodology.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:46,531Z INFO Verified published document documentation/experiments/hc-running-002-validation-inspection.md
+2026-12-06 00:14:46,535Z INFO Downloading pinned evidence documentation/sources.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:46,803Z INFO Verified published document documentation/experiments/hc-height-speed-003-findings.md
+2026-12-06 00:14:46,807Z INFO Downloading pinned evidence documentation/ant-publication.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:46,820Z INFO Verified published document documentation/experiments/hc-height-speed-004-findings.md
+2026-12-06 00:14:46,823Z INFO Downloading pinned evidence documentation/ant-videos.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:46,857Z INFO Verified published document documentation/methodology.md
+2026-12-06 00:14:46,861Z INFO Downloading pinned evidence documentation/pgs-adaptation.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:46,908Z INFO Verified published document documentation/sources.md
+2026-12-06 00:14:46,912Z INFO Downloading pinned evidence documentation/fact-check-scope.json at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:47,168Z INFO Verified published document documentation/ant-publication.md
+2026-12-06 00:14:47,172Z INFO Downloading pinned evidence documentation/fact-check-2026-10-29/inputs.json at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:47,225Z INFO Verified published document documentation/pgs-adaptation.md
+2026-12-06 00:14:47,230Z INFO Downloading pinned evidence documentation/fact-check-2026-10-29/verification.json at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:47,234Z INFO Verified published document documentation/ant-videos.md
+2026-12-06 00:14:47,239Z INFO Downloading pinned evidence documentation/fact-check-2026-10-29/provenance.json at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:47,270Z INFO Verified published document documentation/fact-check-scope.json
+2026-12-06 00:14:47,277Z INFO Downloading pinned evidence documentation/fact-check-2026-10-29/claims.json at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:48,030Z INFO Verified published document documentation/fact-check-2026-10-29/provenance.json
+2026-12-06 00:14:48,034Z INFO Downloading pinned evidence documentation/fact-check-2026-10-29/report.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:48,097Z INFO Verified published document documentation/fact-check-2026-10-29/inputs.json
+2026-12-06 00:14:48,103Z INFO Downloading pinned evidence documentation/fact-check-2026-10-29/report.pdf at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:48,219Z INFO Verified published document documentation/fact-check-2026-10-29/verification.json
+2026-12-06 00:14:48,225Z INFO Downloading pinned evidence documentation/fact-check-2026-10-29/checks.json at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:48,491Z INFO Verified published document documentation/fact-check-2026-10-29/report.pdf
+2026-12-06 00:14:48,494Z INFO Downloading pinned evidence documentation/fact-check-2026-10-29/media.json at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:48,589Z INFO Verified published document documentation/fact-check-2026-10-29/checks.json
+2026-12-06 00:14:48,595Z INFO Downloading pinned evidence documentation/fact-check-2026-10-29/kinematics-follow-up.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:48,678Z INFO Verified published document documentation/fact-check-2026-10-29/report.md
+2026-12-06 00:14:48,682Z INFO Downloading pinned evidence documentation/fact-check-2026-10-29/kinematics-follow-up.json at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:48,904Z INFO Verified published document documentation/fact-check-2026-10-29/media.json
+2026-12-06 00:14:48,909Z INFO Downloading pinned evidence documentation/reviews/neurips-adversarial-review-2026-12-05.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:48,913Z INFO Verified published document documentation/fact-check-2026-10-29/claims.json
+2026-12-06 00:14:48,921Z INFO Downloading pinned evidence documentation/reviews/audit-2026-12-05.json at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:49,016Z INFO Verified published document documentation/fact-check-2026-10-29/kinematics-follow-up.md
+2026-12-06 00:14:49,022Z INFO Downloading pinned evidence experiments/hc-classic-001/report.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:49,061Z INFO Verified published document documentation/fact-check-2026-10-29/kinematics-follow-up.json
+2026-12-06 00:14:49,065Z INFO Downloading pinned evidence experiments/hc-classic-001/report.pdf at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:49,270Z INFO Verified published document documentation/reviews/neurips-adversarial-review-2026-12-05.md
+2026-12-06 00:14:49,273Z INFO Downloading pinned evidence experiments/hc-running-002/report.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:49,303Z INFO Verified published document documentation/reviews/audit-2026-12-05.json
+2026-12-06 00:14:49,307Z INFO Downloading pinned evidence experiments/hc-running-002/report.pdf at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:49,381Z INFO Verified published document experiments/hc-classic-001/report.md
+2026-12-06 00:14:49,385Z INFO Downloading pinned evidence experiments/hc-running-002/strength_response_1.png at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:49,408Z INFO Verified published document experiments/hc-classic-001/report.pdf
+2026-12-06 00:14:49,412Z INFO Downloading pinned evidence experiments/hc-running-002/strength_response_2.png at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:49,636Z INFO Verified published document experiments/hc-running-002/report.md
+2026-12-06 00:14:49,642Z INFO Downloading pinned evidence experiments/hc-running-002/strength_response_3.png at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:49,809Z INFO Verified published document experiments/hc-running-002/report.pdf
+2026-12-06 00:14:49,813Z INFO Downloading pinned evidence experiments/hc-height-speed-003/report.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:49,814Z INFO Verified published document experiments/hc-running-002/strength_response_1.png
+2026-12-06 00:14:49,817Z INFO Downloading pinned evidence experiments/hc-height-speed-003/report.pdf at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:49,859Z INFO Verified published document experiments/hc-running-002/strength_response_2.png
+2026-12-06 00:14:49,862Z INFO Downloading pinned evidence experiments/hc-height-speed-003/strength_response_1.png at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:50,072Z INFO Verified published document experiments/hc-running-002/strength_response_3.png
+2026-12-06 00:14:50,074Z INFO Downloading pinned evidence experiments/hc-height-speed-004/report.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:50,204Z INFO Verified published document experiments/hc-height-speed-003/report.md
+2026-12-06 00:14:50,207Z INFO Downloading pinned evidence experiments/hc-height-speed-004/report.pdf at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:50,251Z INFO Verified published document experiments/hc-height-speed-003/report.pdf
+2026-12-06 00:14:50,256Z INFO Downloading pinned evidence experiments/hc-height-speed-004/strength_response_1.png at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:50,301Z INFO Verified published document experiments/hc-height-speed-003/strength_response_1.png
+2026-12-06 00:14:50,306Z INFO Downloading pinned evidence experiments/ant-classic-005/report.md at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:50,440Z INFO Verified published document experiments/hc-height-speed-004/report.md
+2026-12-06 00:14:50,445Z INFO Downloading pinned evidence experiments/ant-classic-005/report.pdf at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:50,646Z INFO Verified published document experiments/hc-height-speed-004/strength_response_1.png
+2026-12-06 00:14:50,652Z INFO Downloading pinned evidence experiments/ant-classic-005/strength_response_1.png at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:50,665Z INFO Verified published document experiments/ant-classic-005/report.md
+2026-12-06 00:14:50,667Z INFO Verified published document experiments/hc-height-speed-004/report.pdf
+2026-12-06 00:14:50,671Z INFO Downloading pinned evidence experiments/ant-classic-005/strength_response_2.png at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:50,676Z INFO Downloading pinned evidence publication/inputs.json at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:50,906Z INFO Verified published document experiments/ant-classic-005/report.pdf
+2026-12-06 00:14:50,910Z INFO Downloading pinned evidence publication/evidence.json at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:51,027Z INFO Verified published document experiments/ant-classic-005/strength_response_1.png
+2026-12-06 00:14:51,032Z INFO Downloading pinned evidence paper/ant-publication/figures/confirmation.png at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:51,040Z INFO Verified published document experiments/ant-classic-005/strength_response_2.png
+2026-12-06 00:14:51,042Z INFO Downloading pinned evidence paper/ant-publication/figures/ablations.png at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:51,319Z INFO Verified published document publication/inputs.json
+2026-12-06 00:14:51,325Z INFO Downloading pinned evidence paper/ant-publication/figures/strength-response.png at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:51,438Z INFO Verified published document paper/ant-publication/figures/confirmation.png
+2026-12-06 00:14:51,443Z INFO Downloading pinned evidence paper/ant-publication/figures/specificity.png at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:51,598Z INFO Verified published document paper/ant-publication/figures/ablations.png
+2026-12-06 00:14:51,602Z INFO Downloading pinned evidence paper/ant-publication/figures/reward.png at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:51,785Z INFO Verified published document paper/ant-publication/figures/strength-response.png
+2026-12-06 00:14:51,789Z INFO Downloading pinned evidence paper/ant-publication/figures/trajectories.png at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:51,889Z INFO Verified published document paper/ant-publication/figures/specificity.png
+2026-12-06 00:14:51,894Z INFO Downloading pinned evidence paper/ant-publication/figures/architecture.png at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:52,011Z INFO Verified published document publication/evidence.json
+2026-12-06 00:14:52,016Z INFO Downloading pinned evidence paper/ant-publication/figures/mechanistic-audit.png at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:52,212Z INFO Verified published document paper/ant-publication/figures/reward.png
+2026-12-06 00:14:52,217Z INFO Downloading pinned evidence paper/paper_assets/ant-lateral-validation.png at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:52,327Z INFO Verified published document paper/ant-publication/figures/architecture.png
+2026-12-06 00:14:52,331Z INFO Downloading pinned evidence paper/paper_assets/ant-topdown-validation.png at abc6201c18f588146bc78bb5c36ff2344e5f4141 (attempt 1)
+2026-12-06 00:14:52,335Z INFO Verified published document paper/ant-publication/figures/trajectories.png
+2026-12-06 00:14:52,551Z INFO Verified published document paper/ant-publication/figures/mechanistic-audit.png
+2026-12-06 00:14:52,591Z INFO Verified published document paper/paper_assets/ant-lateral-validation.png
+2026-12-06 00:14:52,689Z INFO Verified published document paper/paper_assets/ant-topdown-validation.png
